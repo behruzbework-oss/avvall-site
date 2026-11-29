@@ -119,15 +119,38 @@ h1,h2,h3,p{margin:0}
 .xgo .xsvg,.xgo .xtags,.xmode .xsvg,.xmode .xtags{opacity:0;transition:opacity .15s}
 .xsvg,.xtags{transition:opacity .4s}
 .xblk button{font-size:13px}
-@media (max-width:760px){
- .xfoot{flex-wrap:wrap;justify-content:center;bottom:calc(var(--pad) + env(safe-area-inset-bottom))}
- .xfoot .x360{order:1}.xfoot .xdots{order:2}.xfoot .xblk{order:0;width:100%;justify-content:space-between}
- .xmodes{position:fixed;left:var(--pad);right:var(--pad);top:62px;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
- .xmodes::-webkit-scrollbar{display:none}
- .xmodes button{padding:0 11px}
- .xar{top:auto;bottom:118px;transform:none}.xar:hover,.xar:active{transform:none}
- .xtag{height:28px;font-size:12px}
- .xsidep{bottom:calc(var(--pad) + 104px);max-height:36dvh}
+.xwrap.mob{display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;touch-action:pan-y}
+.mob .xview{position:relative;flex:0 0 auto;height:min(50dvh,calc(100vw*1.1));overflow:hidden;border-radius:0 0 26px 26px;background:#0d0f0e}
+.mob .xview .xbg{inset:-30px}
+.mob .xvtop,.mob .xvbot{position:absolute;left:0;right:0;pointer-events:none;z-index:2}
+.mob .xvtop{top:0;height:96px;background:linear-gradient(rgba(0,0,0,.45),transparent)}
+.mob .xvbot{bottom:0;height:120px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.xmhead{position:absolute;z-index:5;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));display:flex;align-items:center;gap:10px}
+.xmlogo svg{width:18px;height:18px}.xmt{display:flex;flex-direction:column;line-height:1.15;text-shadow:0 1px 8px rgba(0,0,0,.4)}.xmt b{font-size:15px;font-weight:500}.xmt small{font-size:12px;color:var(--gold)}
+.mob .xar{top:auto;bottom:14px;transform:none;width:44px;height:44px}.mob .xar.l{left:12px}.mob .xar.r{right:12px}
+.mob .xar:hover,.mob .xar:active{transform:scale(.95)}
+.xmname{position:absolute;z-index:4;left:64px;right:64px;bottom:18px;display:flex;flex-direction:column;align-items:center;gap:8px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.xmname b{font-size:16px;font-weight:500}.mob .xdots{height:22px;padding:0 10px;gap:8px}
+.mob .xtag{height:26px;font-size:12px;padding:0 9px 0 3px}.mob .xtag i{width:20px;height:20px;font-size:12px}
+.xsheet{flex:1 0 auto;padding:14px 14px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+.xsec h3{font-size:12px;font-weight:500;color:var(--mute);margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;letter-spacing:.01em}
+.xsec h3 span{font-weight:400}
+.mob .xmodes{display:flex;width:100%;height:auto;overflow-x:auto;scrollbar-width:none;padding:4px;gap:4px;border-radius:16px}
+.mob .xmodes::-webkit-scrollbar{display:none}
+.mob .xmodes button{flex:1 0 auto;height:36px;border-radius:12px;font-size:13px;padding:0 8px}
+.xbcards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.xbcards button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:16px;background:var(--glass2);border:1px solid rgba(255,255,255,.08);color:inherit;text-align:left;transition:background .2s,border-color .2s}
+.xbcards button b{font-size:16px;font-weight:500}.xbcards button small{font-size:12px;color:var(--free)}
+.xbcards button.on{background:rgba(217,182,115,.16);border-color:var(--gold)}
+.xfgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.xfgrid>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:50px;border-radius:14px;background:var(--glass2);border:1px solid rgba(255,255,255,.08);color:inherit;text-decoration:none;transition:background .15s,border-color .15s}
+.xfgrid>* b{font-size:18px;font-weight:500}.xfgrid>* small{font-size:11px;color:var(--mute)}
+.xfgrid .wide{grid-column:span 1;flex-direction:column;gap:1px}
+.xfgrid button.on{background:rgba(217,182,115,.2);border-color:var(--gold)}
+.xgo2{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:6px;height:48px;border-radius:16px;background:var(--gold);color:#161a18;font-weight:500;text-decoration:none;transition:opacity .2s}
+.xgo2.off{opacity:.35;pointer-events:none}.xgo2 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.xhint{font-size:13px;color:var(--mute);line-height:1.5;margin:0}
+.xfl.pin{fill:rgba(217,182,115,.5);stroke:#fff;pointer-events:auto}
 }
 
 .xv{opacity:0;transition:opacity .12s,filter .5s ease}
@@ -135,7 +158,6 @@ h1,h2,h3,p{margin:0}
 .xmode .xs{filter:blur(8px) brightness(.9);transition:filter .18s}
 .xs{transition:filter .35s ease}
 .xmodes button{font-size:13px}
-@media (max-width:760px){.xmodes{position:fixed;left:var(--pad);right:var(--pad);top:58px;overflow-x:auto;justify-content:space-between}}
 .xland .xv{opacity:0;filter:blur(6px);transition:opacity .35s ease,filter .35s ease}
 .xs{transition:filter .4s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .xland .xs{animation:xin .38s ease}
@@ -338,43 +360,64 @@ function vExt(){
   const L=(p,m)=>`ext/L${p}${m}.mp4${v}`,PO=(p,m)=>`ext/P${p}${m}.webp${v}`;
   const hots=()=>{const P=EXT.poly[cur]||{},F=EXTFL[cur]||{};return Object.keys(P).map(b=>`<g class="xb${b==blk?' sel':''}" data-xb="${b}"><polygon class="xhot" data-xb="${b}" tabindex="0" role="button" aria-label="${b}-blok" points="${P[b].map(q=>q.join(',')).join(' ')}"/>${Object.keys(F[b]||{}).map(f=>F[b][f].map(pl=>`<polygon class="xfl" data-xb="${b}" data-f="${f}" role="link" aria-label="${b}-blok, ${f}-qavat" points="${pl.map(q=>q.join(',')).join(' ')}"/>`).join('')).join('')}</g>`).join('')};
   const tags=()=>{const P=EXT.poly[cur]||{};return Object.keys(P).map(b=>{const q=P[b];let x=0,t=1e9;for(const p of q){x+=p[0];t=Math.min(t,p[1])}x/=q.length;return `<button class="pill glass chip xtag" data-xb="${b}" style="left:${x/19.2}%;top:${(t+90)/10.8}%"><i>${b}</i>blok</button>`}).join('')};
-  app.innerHTML=`<div class="xwrap"><div class="xbg" id="xbg" style="background-image:url(${PO(cur,md)})"></div>
-    <div class="xstage" id="xst"><video id="xa" class="xs" muted playsinline autoplay loop preload="auto" poster="${PO(cur,md)}" src="${L(cur,md)}"></video>
+  const mob=innerWidth<=760;let selF=null;
+  const modesH=`<div class="seg glass xmodes" role="group" aria-label="Vaqt va ob-havo">${EXT.modes.map((x,k)=>`<button data-xm="${k}" class="${k==md?'on':''}">${x[0]}</button>`).join('')}</div>`;
+  const dotsH=`<div class="pill glass xdots" role="group" aria-label="Nuqtalar">${EXT.names.map((n,k)=>`<button data-xp="${k}" class="${k==cur?'on':''}" aria-label="${n}" title="${n}"></button>`).join('')}</div>`;
+  const arrH=`<button class="xar l glass" id="xl" aria-label="Chapga aylanish"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="xar r glass" id="xr" aria-label="O'ngga aylanish"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`;
+  const stageH=`<div class="xstage" id="xst"><video id="xa" class="xs" muted playsinline autoplay loop preload="auto" poster="${PO(cur,md)}" src="${L(cur,md)}"></video>
       <video id="xv" class="xv" muted playsinline preload="auto"></video>
-      <svg class="xsvg" viewBox="0 0 1920 1080" id="xsvg">${hots()}</svg><div class="xtags" id="xtags">${tags()}</div></div>
+      <svg class="xsvg" viewBox="0 0 1920 1080" id="xsvg">${hots()}</svg><div class="xtags" id="xtags">${tags()}</div></div>`;
+  if(mob){
+    app.innerHTML=`<div class="xwrap mob"><div class="xview" id="xview"><div class="xbg" id="xbg" style="background-image:url(${PO(cur,md)})"></div>${stageH}
+      <div class="xvtop"></div><div class="xvbot"></div>
+      <header class="xmhead"><span class="xmlogo pill glass ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l4 4-4 4-4-4zM12 14l4 4-4 4-4-4zM2 12l4-4 4 4-4 4zM14 12l4-4 4 4-4 4z"/></svg></span><span class="xmt"><b>Siyovush House</b><small>360° ko'rish</small></span></header>
+      ${arrH}<div class="xmname"><b id="xn">${EXT.names[cur]}</b>${dotsH}</div></div>
+      <section class="xsheet"><div class="xsec"><h3>Vaqt va ob-havo</h3>${modesH}</div>
+        <div class="xsec"><h3>Blokni tanlang</h3><div class="xblk xbcards">${BL.map(b=>{const c=count(b);return `<button data-xb="${b}" class="${b==blk?'on':''}"><b>${b}-blok</b><small>${c.free} bo'sh</small></button>`}).join('')}</div></div>
+        <div class="xsec" id="xmf"></div></section>
+      <div class="pill glass xtip" id="xtip"></div></div>`;
+  }else{
+  app.innerHTML=`<div class="xwrap"><div class="xbg" id="xbg" style="background-image:url(${PO(cur,md)})"></div>
+    ${stageH}
     <div class="xfade"></div>
-    <header class="bar"><a class="pill glass ico" href="#" aria-label="Binoga qaytish">‹</a>${BRAND}<span class="sp"></span>
-      <div class="seg glass xmodes" role="group" aria-label="Vaqt va ob-havo">${EXT.modes.map((x,k)=>`<button data-xm="${k}" class="${k==md?'on':''}">${x[0]}</button>`).join('')}</div></header>
-    <button class="xar l glass" id="xl" aria-label="Chapga aylanish"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="xar r glass" id="xr" aria-label="O'ngga aylanish"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    <div class="xfoot"><span class="pill glass x360"><b>360°</b> ko'rish</span>
-      <div class="pill glass xdots" role="group" aria-label="Nuqtalar">${EXT.names.map((n,k)=>`<button data-xp="${k}" class="${k==cur?'on':''}" aria-label="${n}" title="${n}"></button>`).join('')}</div>
+    <header class="bar">${BRAND}<a class="pill glass" href="#parking">Parking</a><span class="sp"></span>${modesH}</header>
+    ${arrH}
+    <div class="xfoot"><span class="pill glass x360"><b>360°</b> ko'rish</span>${dotsH}
       <div class="seg glass xblk" role="group" aria-label="Blok">${BL.map(b=>`<button data-xb="${b}" class="${b==blk?'on':''}">${b}-blok</button>`).join('')}</div>
       <span class="pill glass xname" id="xn">${EXT.names[cur]}</span></div>
-    <div id="xside"></div><div class="pill glass xtip" id="xtip"></div></div>`;
+    <div id="xside"></div><div class="pill glass xtip" id="xtip"></div></div>`;}
   const vid=$('xv'),st=$('xst');
-  const fitx=()=>{if(!$('xst'))return;const W=innerWidth,H=innerHeight,port=W<H*0.9;let sc=port?Math.max(W*1.6/1920,H*.5/1080):Math.max(W/1920,H/1080);
-    const w=1920*sc,h=1080*sc;st.style.width=w+'px';st.style.height=h+'px';st.style.left=(W-w)/2+'px';st.style.top=(port?(H-h)/2-H*.04:(H-h)/2)+'px';document.querySelector('.xwrap').classList.toggle('port',port)};
-  fitx();onresize=()=>{if(route.ext)fitx()};
-  const side=()=>{const el=$('xside');if(!blk){el.innerHTML='';return}const c=count(blk);
+  const fitx=()=>{if(!$('xst'))return;const box=mob?$('xview').getBoundingClientRect():{width:innerWidth,height:innerHeight};const W=box.width,H=box.height;const sc=Math.max(W/1920,H/1080);
+    const w=1920*sc,h=1080*sc;st.style.width=w+'px';st.style.height=h+'px';st.style.left=(W-w)/2+'px';st.style.top=(H-h)/2+'px'};
+  fitx();onresize=()=>{if(!route.ext)return;if((innerWidth<=760)!=mob)render();else fitx()};
+  const flHi=()=>{document.querySelectorAll('#xsvg .xfl').forEach(x=>x.classList.toggle('pin',selF!=null&&x.dataset.xb==blk&&+x.dataset.f==selF))};
+  const floorsM=()=>{const el=$('xmf');if(!el)return;if(!blk){el.innerHTML=`<p class="xhint">Blokni tanlang yoki rasmdagi blok ustiga bosing. Keyin qavatni tanlab, uning rejasini oching.</p>`;return}
+    const c=count(blk);
+    el.innerHTML=`<h3>${blk}-blok · qavatlar <span>${c.free} bo'sh · ${c.hold} bron · ${c.sold} sotilgan</span></h3>
+      <div class="xfgrid">${[9,8,7,6,5,4,3,2].map(f=>{const k=count(blk,f);return `<button data-mf="${f}" class="${f==selF?'on':''}"><b>${f}</b><small>${k.free} bo'sh</small></button>`}).join('')}
+      <button data-mf="1" class="wide ${selF==1?'on':''}"><b>1</b><small>Do'konlar</small></button><a class="wide" href="#parking"><b>−1</b><small>Parking</small></a></div>
+      <a class="xgo2 ${selF?'':'off'}" id="xgo2" href="${selF?`#b${blk}-q${selF}`:'#aylana'}">${selF?`${selF}-qavatni ochish`:'Qavatni tanlang'}<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>`;
+    el.querySelectorAll('[data-mf]').forEach(b=>b.onclick=()=>{selF=+b.dataset.mf;floorsM();flHi()})};
+  const side=()=>{if(mob){floorsM();flHi();return}const el=$('xside');if(!blk){el.innerHTML='';return}const c=count(blk);
     el.innerHTML=`<aside class="side glass xsidep" id="side"><div class="hd"><h2>${blk}-blok</h2><button class="pill glass ico" id="xclose" aria-label="Yopish" style="height:32px;width:32px">×</button></div>
       <p class="note">${c.free} bo'sh · ${c.hold} bron · ${c.sold} sotilgan</p>${legend()}${board(blk)}
       <p class="note">Qavat raqami: qavatning 3D ko'rinishi. Katak: xonadon va 360° sayr.</p></aside>`;$('xclose').onclick=()=>pick(null)};
-  const pick=b=>{blk=b;S.extb=b;document.querySelectorAll('.xhot,.xb').forEach(e=>e.classList.toggle('sel',e.dataset.xb==b));document.querySelectorAll('.xblk button').forEach(e=>e.classList.toggle('on',e.dataset.xb==b));side()};
+  const pick=b=>{if(b!=blk)selF=null;blk=b;S.extb=b;document.querySelectorAll('.xhot,.xb').forEach(e=>e.classList.toggle('sel',e.dataset.xb==b));document.querySelectorAll('.xblk button').forEach(e=>e.classList.toggle('on',e.dataset.xb==b));side()};
   const tip=$('xtip');
   const bind=()=>{document.querySelectorAll('#xsvg .xhot,#xtags .xtag').forEach(e=>{e.onclick=ev=>{ev.stopPropagation();pick(e.dataset.xb==blk?null:e.dataset.xb)};e.onkeydown=ev=>{if(ev.key=='Enter'||ev.key==' '){ev.preventDefault();e.onclick(ev)}}});
     document.querySelectorAll('#xsvg .xfl').forEach(e=>{const b=e.dataset.xb,f=+e.dataset.f;
-      e.onclick=ev=>{ev.stopPropagation();if(matchMedia('(hover:none)').matches&&blk!=b){pick(b);return}location.hash=`b${b}-q${f}`};
+      e.onclick=ev=>{ev.stopPropagation();if(mob||matchMedia('(hover:none)').matches){if(blk!=b){pick(b);return}if(mob){selF=f;floorsM();flHi();return}}location.hash=`b${b}-q${f}`};
       e.onpointerenter=ev=>{document.querySelectorAll(`#xsvg .xfl[data-xb="${b}"][data-f="${f}"]`).forEach(x=>x.classList.add('on'));
         let t;if(f==1)t=`<b>${b}-blok · 1-qavat</b><span>Do'konlar va kirish lobbisi</span>`;else{const c=count(b,f);t=`<b>${b}-blok · ${f}-qavat</b><span><i class="dot" style="background:var(--free)"></i>${c.free} bo'sh · ${c.hold} bron · ${c.sold} sotilgan</span>`}
         tip.innerHTML=t;tip.classList.add('on')};
       e.onpointermove=ev=>{tip.style.left=ev.clientX+'px';tip.style.top=ev.clientY+'px'};
       e.onpointerleave=()=>{document.querySelectorAll('#xsvg .xfl.on').forEach(x=>x.classList.remove('on'));tip.classList.remove('on')}})};
-  const redraw=()=>{$('xsvg').innerHTML=hots();$('xtags').innerHTML=tags();bind()};
-  bind();side();document.querySelectorAll('.xblk button').forEach(b=>b.onclick=()=>pick(b.dataset.xb==blk?null:b.dataset.xb));
+  const clampT=()=>{if(!mob)return;const V=$('xview').getBoundingClientRect();document.querySelectorAll('#xtags .xtag').forEach(t=>{t.style.marginLeft='0px';const r=t.getBoundingClientRect();let d=0;if(r.left<V.left+8)d=V.left+8-r.left;else if(r.right>V.right-8)d=V.right-8-r.right;t.style.marginLeft=d+'px'})};
+  const redraw=()=>{$('xsvg').innerHTML=hots();$('xtags').innerHTML=tags();bind();flHi();clampT()};
+  bind();side();clampT();document.querySelectorAll('.xblk button').forEach(b=>b.onclick=()=>pick(b.dataset.xb==blk?null:b.dataset.xb));
   const warm=(p,m)=>{const x=document.createElement('link');x.rel='preload';x.as='video';x.href=L(p,m);document.head.appendChild(x);const im=new Image();im.src=PO(p,m)};
   for(let k=0;k<N;k++)warm(k,md);
-  const mark=()=>{document.querySelectorAll('.xdots button').forEach((b,k)=>b.classList.toggle('on',k==cur));document.querySelectorAll('.xmodes button').forEach((b,k)=>b.classList.toggle('on',k==md));$('xn').textContent=EXT.names[cur]};
+  const mark=()=>{document.querySelectorAll('.xdots button').forEach(b=>b.classList.toggle('on',+b.dataset.xp==cur));document.querySelectorAll('.xmodes button').forEach(b=>b.classList.toggle('on',+b.dataset.xm==md));$('xn').textContent=EXT.names[cur]};
   const swap=(p,m,done)=>{const nv=document.createElement('video');nv.className='xs';nv.muted=true;nv.playsInline=true;nv.loop=true;nv.autoplay=true;nv.preload='auto';nv.poster=PO(p,m);nv.src=L(p,m);nv.id='xa';
     const fin=()=>{const old=$('xa');if(old)old.replaceWith(nv);nv.play().catch(()=>{});$('xbg').style.backgroundImage=`url(${PO(p,m)})`;done&&done()};let ok=false;nv.oncanplay=()=>{if(!ok){ok=true;fin()}};setTimeout(()=>{if(!ok){ok=true;fin()}},1500);nv.load()};
   const go=dir=>{if(busy)return;busy=true;const to=(cur+dir+N)%N,clip=dir>0?`f${cur}`:`r${to}`;document.body.classList.add('xgo');
@@ -387,8 +430,8 @@ function vExt(){
   document.querySelectorAll('.xmodes button').forEach(b=>b.onclick=()=>{const m=+b.dataset.xm;if(m==md||busy)return;busy=true;md=m;S.extm=md;mark();document.body.classList.add('xmode');for(let k=0;k<N;k++)warm(k,md);setTimeout(()=>swap(cur,md,()=>{setTimeout(()=>{document.body.classList.remove('xmode');busy=false},60)}),180)});
   document.querySelectorAll('.xdots button').forEach(b=>b.onclick=()=>{const t=+b.dataset.xp;if(t==cur||busy)return;const d=((t-cur+N)%N)<=N/2?1:-1;const step=()=>{if(cur==t)return;go(d);const w=setInterval(()=>{if(!busy){clearInterval(w);step()}},60)};step()});
   let sx=null;const wrap=document.querySelector('.xwrap');
-  wrap.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,.side,.xhot'))return;sx=e.clientX});
-  wrap.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50)go(dx<0?1:-1)});
+  (mob?$('xview'):wrap).addEventListener('pointerdown',e=>{if(e.target.closest('button,a,.side,.xhot,.xfl'))return;sx=e.clientX});
+  (mob?$('xview'):wrap).addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50)go(dx<0?1:-1)});
   onkeydown=e=>{if(!route.ext)return;if(e.key=='ArrowRight')go(-1);if(e.key=='ArrowLeft')go(1)};
 }
 /* ---------- 1-qavat: do'konlar (konseptual) ---------- */
@@ -529,7 +572,7 @@ function render(){
   if(!P)return;PV=null;document.body.classList.remove('look');route=parse();let {b,f,x}=route;
   if(x&&!P[b].apts.some(a=>a.n==x))x=route.x=null;
   if(x&&!f)f=route.f=5;
-  if(route.admin)vAdmin();else if(route.ext)vExt();else if(route.park)vPark();else if(f==1)vShop(b);else if(x)vApt(b,f,x);else if(f)vFloor(b,f);else vHome(b);
+  if(route.admin)vAdmin();else if(route.ext)vExt();else if(route.park)vPark();else if(f==1)vShop(b);else if(x)vApt(b,f,x);else if(f)vFloor(b,f);else{route.ext=1;if(b){S.extb=b}vExt()}
 }
 app.addEventListener('click',e=>{
   const t=e.target,q=s=>t.closest(s);let z;
