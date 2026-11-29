@@ -383,13 +383,13 @@ function vExt(){
     vid.onended=()=>{cur=to;S.extp=cur;mark();redraw();swap(cur,md,()=>{document.body.classList.remove('xmove','xgo');document.body.classList.add('xland');setTimeout(()=>{document.body.classList.remove('xland');vid.removeAttribute('src');vid.load();busy=false},380)})};
     vid.onerror=()=>{cur=to;S.extp=cur;mark();redraw();swap(cur,md,()=>{document.body.classList.remove('xgo');busy=false})};
     vid.load()};
-  $('xl').onclick=()=>go(-1);$('xr').onclick=()=>go(1);
+  $('xl').onclick=()=>go(1);$('xr').onclick=()=>go(-1);
   document.querySelectorAll('.xmodes button').forEach(b=>b.onclick=()=>{const m=+b.dataset.xm;if(m==md||busy)return;busy=true;md=m;S.extm=md;mark();document.body.classList.add('xmode');for(let k=0;k<N;k++)warm(k,md);setTimeout(()=>swap(cur,md,()=>{setTimeout(()=>{document.body.classList.remove('xmode');busy=false},60)}),180)});
   document.querySelectorAll('.xdots button').forEach(b=>b.onclick=()=>{const t=+b.dataset.xp;if(t==cur||busy)return;const d=((t-cur+N)%N)<=N/2?1:-1;const step=()=>{if(cur==t)return;go(d);const w=setInterval(()=>{if(!busy){clearInterval(w);step()}},60)};step()});
   let sx=null;const wrap=document.querySelector('.xwrap');
   wrap.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,.side,.xhot'))return;sx=e.clientX});
   wrap.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50)go(dx<0?1:-1)});
-  onkeydown=e=>{if(!route.ext)return;if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1)};
+  onkeydown=e=>{if(!route.ext)return;if(e.key=='ArrowRight')go(-1);if(e.key=='ArrowLeft')go(1)};
 }
 /* ---------- 1-qavat: do'konlar (konseptual) ---------- */
 function vShop(b){
