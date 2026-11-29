@@ -362,7 +362,7 @@ function pano(el,t,pts,a,span){
     if(!w||!h)return;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
     gl.viewport(0,0,w,h);gl.uniform2f(uR,w,h);gl.uniform3f(uV,V.yaw,V.pitch,V.fov);gl.uniform1f(uS,two?V.split:-1);gl.drawArrays(gl.TRIANGLES,0,3);
     if(two){sp.style.left=V.split*100+'%';sp.setAttribute('aria-valuenow',Math.round(V.split*100));cA.style.right=`calc(${(1-V.split)*100}% + 30px)`;cB.style.left=`calc(${V.split*100}% + 30px)`}
-    const p=pts[V.room];if(cone&&p){const R=span*.22,hf=Math.atan(Math.tan(V.fov/2)*cv.clientWidth/cv.clientHeight),y=flip?-V.yaw:V.yaw,q=g=>[p[0]+R*Math.sin(g),p[1]-R*Math.cos(g)],A=q(y-hf),B=q(y+hf);
+    const p=pts[V.room];if(cone&&p){const R=span*.22,hf=Math.atan(Math.tan(V.fov/2)*cv.clientWidth/cv.clientHeight),y=V.yaw,q=g=>[p[0]+R*Math.sin(g),p[1]-R*Math.cos(g)],A=q(y-hf),B=q(y+hf);
       cone.setAttribute('d',`M${p[0]} ${p[1]}L${A[0]} ${A[1]}A${R} ${R} 0 0 1 ${B[0]} ${B[1]}Z`)}};
   const ask=()=>{if(!raf)raf=requestAnimationFrame(draw)};
   const load=(i,url)=>{const my=++tok[i],im=new Image();if(!i){ld.style.opacity=1;ld.textContent='Yuklanmoqda…'}
