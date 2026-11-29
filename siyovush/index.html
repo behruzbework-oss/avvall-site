@@ -33,6 +33,23 @@ h1,h2,h3,p{margin:0}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(22,27,24,.92)}}
 .pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;white-space:nowrap}
 .ico{width:40px;padding:0;justify-content:center;font-size:17px}
+.dd{position:relative;padding:0;overflow:visible}
+.dd-b{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 12px 0 15px;border-radius:999px;color:inherit;font:inherit;background:none;border:0;cursor:pointer}
+.dd-c{width:16px;height:16px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.2,.7,.2,1),stroke .2s}
+.dd:hover .dd-c{stroke:var(--ink)}.dd.open .dd-c{transform:rotate(180deg);stroke:var(--gold)}
+.dd.open{border-color:rgba(217,182,115,.55);z-index:70}
+.dd.rt .dd-l{left:auto;right:0;transform-origin:top right}.dd.rt.up .dd-l{transform-origin:bottom right}
+.dd-l{position:absolute;z-index:60;left:0;top:calc(100% + 8px);min-width:100%;max-height:min(320px,60vh);overflow:auto;margin:0;padding:6px;list-style:none;border-radius:18px;
+ background:rgba(24,29,27,.92);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--hair);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);
+ opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top left;pointer-events:none;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.7,.2,1);scrollbar-width:thin}
+.dd.up .dd-l{top:auto;bottom:calc(100% + 8px);transform-origin:bottom left;transform:translateY(6px) scale(.98)}
+.dd.open .dd-l{opacity:1;transform:none;pointer-events:auto}
+.dd-l li{display:flex;align-items:center;justify-content:space-between;gap:14px;height:40px;padding:0 12px;border-radius:12px;cursor:pointer;white-space:nowrap;color:var(--ink);outline:0;transition:background .15s}
+.dd-l li:hover,.dd-l li:focus{background:rgba(255,255,255,.08)}
+.dd-l li[aria-selected="true"]{color:var(--gold)}
+.dd-k{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.dd-l li[aria-selected="true"] .dd-k{opacity:1}
+@media (prefers-reduced-motion:reduce){.dd-l,.dd-c{transition:none}}
 .sel{position:relative;padding:0}
 .sel select{appearance:none;-webkit-appearance:none;background:none;border:0;height:40px;padding:0 30px 0 14px;border-radius:999px;outline-offset:2px}
 .sel select option{background:#1d2320;color:#f4f2ec}
@@ -257,7 +274,18 @@ const SHOPS=[{"id":"d11","t":"Do'kon 1","k":"shop","a":64.6},{"id":"d12","t":"Do
 const $=id=>document.getElementById(id),app=$('app');
 const key=(b,f,n)=>`b${b}-q${f}-x${n}`,st=k=>status[k]||'free';
 const BRAND=`<a class="pill glass brand" href="#" aria-label="Siyovush House, bosh sahifa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 2l4 4-4 4-4-4zM12 14l4 4-4 4-4-4zM2 12l4-4 4 4-4 4zM14 12l4-4 4 4-4 4z"/></svg><span>Siyovush House</span></a>`;
-const sel=(id,label,opts,val)=>`<label class="pill glass sel"><select id="${id}" aria-label="${label}">${opts.map(o=>`<option value="${o[0]}"${o[0]==val?' selected':''}>${o[1]}</option>`).join('')}</select></label>`;
+const CHV='<svg class="dd-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',CHK='<svg class="dd-k" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const sel=(id,label,opts,val)=>{const c=opts.find(o=>o[0]==val)||opts[0];return `<div class="dd pill glass" data-dd="${id}"><select id="${id}" aria-hidden="true" tabindex="-1" hidden>${opts.map(o=>`<option value="${o[0]}"${o[0]==val?' selected':''}>${o[1]}</option>`).join('')}</select><button type="button" class="dd-b" aria-haspopup="listbox" aria-expanded="false" aria-label="${label}: ${c[1]}"><span>${c[1]}</span>${CHV}</button><ul class="dd-l" role="listbox" aria-label="${label}">${opts.map(o=>`<li role="option" data-o="${o[0]}" aria-selected="${o[0]==c[0]}" tabindex="-1"><span>${o[1]}</span>${CHK}</li>`).join('')}</ul></div>`};
+/* chiroyli dropdown: ochish/yopish, tanlash, klaviatura */
+(()=>{const close=x=>{document.querySelectorAll('.dd.open').forEach(d=>{if(d!==x){d.classList.remove('open');d.querySelector('.dd-b').setAttribute('aria-expanded','false')}})};
+  const choose=(d,li)=>{const se=d.querySelector('select'),v=li.dataset.o;d.querySelectorAll('li').forEach(l=>l.setAttribute('aria-selected',l===li));d.querySelector('.dd-b span').textContent=li.textContent;close();d.querySelector('.dd-b').focus();if(se.value!=v){se.value=v;se.dispatchEvent(new Event('change',{bubbles:true}))}};
+  const open=d=>{close(d);d.classList.add('open');d.querySelector('.dd-b').setAttribute('aria-expanded','true');const r=d.getBoundingClientRect();d.classList.toggle('up',r.bottom+260>innerHeight&&r.top>260);const lw=d.querySelector('.dd-l').offsetWidth;d.classList.toggle('rt',r.left+lw>innerWidth-8);const on=d.querySelector('li[aria-selected="true"]')||d.querySelector('li');on&&on.focus({preventScroll:true});on&&on.scrollIntoView({block:'nearest'})};
+  document.addEventListener('click',e=>{const b=e.target.closest('.dd-b');if(b){const d=b.closest('.dd');d.classList.contains('open')?close():open(d);return}const li=e.target.closest('.dd-l li');if(li){choose(li.closest('.dd'),li);return}if(!e.target.closest('.dd'))close()});
+  document.addEventListener('keydown',e=>{const d=e.target.closest&&e.target.closest('.dd');if(!d)return;const ls=[...d.querySelectorAll('li')],i=ls.indexOf(document.activeElement);
+    if(e.target.classList.contains('dd-b')&&(e.key=='ArrowDown'||e.key=='ArrowUp')){e.preventDefault();open(d);return}
+    if(!d.classList.contains('open'))return;
+    if(e.key=='ArrowDown'){e.preventDefault();(ls[Math.min(ls.length-1,i+1)]||ls[0]).focus()}else if(e.key=='ArrowUp'){e.preventDefault();(ls[Math.max(0,i-1)]||ls[0]).focus()}
+    else if(e.key=='Enter'||e.key==' '){if(i>=0){e.preventDefault();choose(d,ls[i])}}else if(e.key=='Escape'||e.key=='Tab'){close();if(e.key=='Escape')d.querySelector('.dd-b').focus()}})})();
 const legend=()=>`<div class="legend">${Object.values(ST).map(o=>`<span><i class="dot" style="background:${o.c}"></i>${o.t}</span>`).join('')}</div>`;
 
 /* ---------- data ---------- */
