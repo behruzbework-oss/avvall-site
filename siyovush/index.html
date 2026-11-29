@@ -103,7 +103,11 @@ h1,h2,h3,p{margin:0}
 .xwrap{position:fixed;inset:0;background:#0d0f0e;overflow:hidden;touch-action:pan-y;user-select:none}
 .xs,.xv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .xv{opacity:0;transition:opacity .12s,filter .5s ease}
-.xmove .xv{opacity:1;filter:blur(1.2px) saturate(1.05)}
+.xmove .xv{opacity:1;filter:var(--tint,none) blur(2px)}
+.xmode .xs{filter:blur(8px) brightness(.9);transition:filter .18s}
+.xs{transition:filter .35s ease}
+.xmodes button{font-size:13px}
+@media (max-width:760px){.xmodes{position:fixed;left:var(--pad);right:var(--pad);top:58px;overflow-x:auto;justify-content:space-between}}
 .xland .xv{opacity:0;filter:blur(6px);transition:opacity .35s ease,filter .35s ease}
 .xs{transition:filter .4s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .xland .xs{animation:xin .38s ease}
@@ -296,30 +300,35 @@ function spin(name,items){
   };
   (SPD[name]?Promise.resolve(SPD[name]):fetch(`tt/${name}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>SPD[name]=d)).then(run).catch(()=>{S.nospin[name]=1;if($('fbox')===box)render()});
 }
-/* ---------- tashqi 360: 4 nuqta, video o'tish ---------- */
-const EXT={n:4,names:["Ko'cha burchagi","Hovli tomoni","G'arbiy burchak","Orqa tomon"],v:'1'};
+/* ---------- tashqi 360: 4 nuqta x 6 holat, loop video + o'tish ---------- */
+const EXT={n:4,names:["Ko'cha burchagi","Hovli tomoni","G'arbiy burchak","Orqa tomon"],v:'2',
+  modes:[['Tong','brightness(1.05) sepia(.35) saturate(1.2) hue-rotate(-12deg)'],['Peshin','saturate(1)'],['Kechqurun','sepia(.55) saturate(1.5) hue-rotate(-18deg) brightness(.9)'],['Tun','brightness(.32) saturate(.7) hue-rotate(190deg)'],['Qor','saturate(.25) brightness(1.15) contrast(.9)'],["Yomg'ir",'saturate(.45) brightness(.72) contrast(1.05)']]};
 function vExt(){
-  const N=EXT.n,v='?v='+EXT.v;let cur=S.extp||0,busy=false;
-  app.innerHTML=`<div class="xwrap"><img id="xs" class="xs" src="ext/s${cur}.webp${v}" alt="Siyovush House tashqi ko'rinishi">
+  const N=EXT.n,v='?v='+EXT.v;let cur=S.extp||0,md=S.extm??1,busy=false;
+  const L=(p,m)=>`ext/L${p}${m}.mp4${v}`,PO=(p,m)=>`ext/P${p}${m}.webp${v}`;
+  app.innerHTML=`<div class="xwrap"><video id="xa" class="xs" muted playsinline autoplay loop preload="auto" poster="${PO(cur,md)}" src="${L(cur,md)}"></video>
     <video id="xv" class="xv" muted playsinline preload="auto"></video><div class="xfade"></div>
-    <header class="bar"><a class="pill glass ico" href="#" aria-label="Binoga qaytish">‹</a>${BRAND}</header>
+    <header class="bar"><a class="pill glass ico" href="#" aria-label="Binoga qaytish">‹</a>${BRAND}<span class="sp"></span>
+      <div class="seg glass xmodes" role="group" aria-label="Vaqt va ob-havo">${EXT.modes.map((x,k)=>`<button data-xm="${k}" class="${k==md?'on':''}">${x[0]}</button>`).join('')}</div></header>
     <button class="xar l glass" id="xl" aria-label="Chapga aylanish"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="xar r glass" id="xr" aria-label="O'ngga aylanish"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <div class="xfoot"><span class="pill glass x360"><b>360°</b> ko'rish</span>
       <div class="pill glass xdots" role="group" aria-label="Nuqtalar">${EXT.names.map((n,k)=>`<button data-xp="${k}" class="${k==cur?'on':''}" aria-label="${n}" title="${n}"></button>`).join('')}</div>
       <span class="pill glass xname" id="xn">${EXT.names[cur]}</span></div></div>`;
-  const img=$('xs'),vid=$('xv');
-  for(let k=0;k<N;k++){const im=new Image();im.src=`ext/s${k}.webp${v}`}
-  const pre=[];for(let k=0;k<N;k++)for(const d of 'fr'){const x=document.createElement('link');x.rel='preload';x.as='video';x.href=`ext/${d}${k}.mp4${v}`;pre.push(x);document.head.appendChild(x)}
-  const mark=()=>{document.querySelectorAll('.xdots button').forEach((b,k)=>b.classList.toggle('on',k==cur));$('xn').textContent=EXT.names[cur]};
+  const A=$('xa'),vid=$('xv');
+  const warm=(p,m)=>{const x=document.createElement('link');x.rel='preload';x.as='video';x.href=L(p,m);document.head.appendChild(x);const im=new Image();im.src=PO(p,m)};
+  for(let k=0;k<N;k++)warm(k,md);
+  const mark=()=>{document.querySelectorAll('.xdots button').forEach((b,k)=>b.classList.toggle('on',k==cur));document.querySelectorAll('.xmodes button').forEach((b,k)=>b.classList.toggle('on',k==md));$('xn').textContent=EXT.names[cur]};
+  const swap=(p,m,done)=>{const nv=document.createElement('video');nv.className='xs';nv.muted=true;nv.playsInline=true;nv.loop=true;nv.autoplay=true;nv.preload='auto';nv.poster=PO(p,m);nv.src=L(p,m);nv.id='xa';
+    const fin=()=>{const old=$('xa');old.replaceWith(nv);nv.play().catch(()=>{});done&&done()};let ok=false;nv.oncanplay=()=>{if(!ok){ok=true;fin()}};setTimeout(()=>{if(!ok){ok=true;fin()}},1500);nv.load()};
   const go=dir=>{if(busy)return;busy=true;const to=(cur+dir+N)%N,clip=dir>0?`f${cur}`:`r${to}`;
-    vid.src=`ext/${clip}.mp4${v}`;vid.playbackRate=1;
-    const nxt=new Image();nxt.src=`ext/s${to}.webp${v}`;
+    vid.style.setProperty('--tint',EXT.modes[md][1]);vid.src=`ext/${clip}.mp4?v=1`;
     vid.oncanplay=()=>{vid.oncanplay=null;vid.play().catch(()=>{});document.body.classList.add('xmove')};
-    vid.onended=()=>{cur=to;S.extp=cur;mark();const done=()=>{img.src=nxt.src;document.body.classList.remove('xmove');document.body.classList.add('xland');setTimeout(()=>{document.body.classList.remove('xland');vid.removeAttribute('src');vid.load();busy=false},380)};nxt.complete?done():nxt.onload=done};
-    vid.onerror=()=>{cur=to;S.extp=cur;img.src=nxt.src;mark();busy=false};
+    vid.onended=()=>{cur=to;S.extp=cur;mark();swap(cur,md,()=>{document.body.classList.remove('xmove');document.body.classList.add('xland');setTimeout(()=>{document.body.classList.remove('xland');vid.removeAttribute('src');vid.load();busy=false},380)})};
+    vid.onerror=()=>{cur=to;S.extp=cur;mark();swap(cur,md,()=>{busy=false})};
     vid.load()};
   $('xl').onclick=()=>go(-1);$('xr').onclick=()=>go(1);
+  document.querySelectorAll('.xmodes button').forEach(b=>b.onclick=()=>{const m=+b.dataset.xm;if(m==md||busy)return;busy=true;md=m;S.extm=md;mark();document.body.classList.add('xmode');for(let k=0;k<N;k++)warm(k,md);setTimeout(()=>swap(cur,md,()=>{setTimeout(()=>{document.body.classList.remove('xmode');busy=false},60)}),180)});
   document.querySelectorAll('.xdots button').forEach(b=>b.onclick=()=>{const t=+b.dataset.xp;if(t==cur||busy)return;const d=((t-cur+N)%N)<=N/2?1:-1;const step=()=>{if(cur==t)return;go(d);const w=setInterval(()=>{if(!busy){clearInterval(w);step()}},60)};step()});
   let sx=null;const wrap=document.querySelector('.xwrap');
   wrap.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;sx=e.clientX});
