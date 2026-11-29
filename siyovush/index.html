@@ -118,6 +118,19 @@ h1,h2,h3,p{margin:0}
 .aptag{position:absolute;transform:translate(-50%,-50%);pointer-events:none;height:26px;padding:0 9px;font-size:12px;gap:6px}
 .spin{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .xwrap{position:fixed;inset:0;background:#0d0f0e;overflow:hidden;touch-action:pan-y;user-select:none}
+.xs.hid{opacity:0;pointer-events:none}
+.xstage .xs{transition:opacity .22s ease}
+.xtint{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;mix-blend-mode:multiply}
+.xgo .xtint[data-m="0"]{opacity:.35;background:#ffb38a}.xgo .xtint[data-m="2"]{opacity:.45;background:#ff8a4a}.xgo .xtint[data-m="3"]{opacity:.8;background:#0d1b3a}.xgo .xtint[data-m="4"]{opacity:.25;background:#c9d4e2}.xgo .xtint[data-m="5"]{opacity:.45;background:#5a6470}
+.xmove .xv{opacity:1}
+.xnav{position:absolute;z-index:6;left:50%;bottom:var(--pad);transform:translateX(-50%);display:flex;align-items:center;gap:10px}
+.xnc{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:150px;text-shadow:0 1px 8px rgba(0,0,0,.5)}.xnc b{font-size:15px;font-weight:500}
+.xnc .xdots{height:22px;padding:0 10px;gap:8px}
+.xar2{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:0;color:#fff;cursor:pointer;transition:transform .15s,background .2s}
+.xar2:hover{transform:scale(1.06)}.xar2:active{transform:scale(.94)}
+.xar2 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:1100px){.xnav:not(.m){bottom:72px}}
+.xnav.m{bottom:14px}.xnav.m .xar2{width:46px;height:46px}.xnav.m .xnc{min-width:130px}
 .xbg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.7);transform:scale(1.1)}
 .xstage{position:absolute}
 .xstage .xs,.xstage .xv{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
@@ -173,7 +186,7 @@ html{-webkit-tap-highlight-color:transparent}
 }
 
 .xv{opacity:0;transition:opacity .12s,filter .5s ease}
-.xmove .xv{opacity:1;filter:var(--tint,none) blur(2px)}
+.xmove .xv{opacity:1}
 .xmode .xs{filter:blur(8px) brightness(.9);transition:filter .18s}
 .xs{transition:filter .35s ease}
 .xmodes button{font-size:13px}
@@ -396,14 +409,14 @@ function vExt(){
   const modesH=`<div class="seg glass xmodes" role="group" aria-label="Vaqt va ob-havo">${EXT.modes.map((x,k)=>`<button data-xm="${k}" class="${k==md?'on':''}">${x[0]}</button>`).join('')}</div>`;
   const dotsH=`<div class="pill glass xdots" role="group" aria-label="Nuqtalar">${EXT.names.map((n,k)=>`<button data-xp="${k}" class="${k==cur?'on':''}" aria-label="${n}" title="${n}"></button>`).join('')}</div>`;
   const arrH=`<button class="xar l glass" id="xl" aria-label="Chapga aylanish"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="xar r glass" id="xr" aria-label="O'ngga aylanish"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`;
-  const stageH=`<div class="xstage" id="xst"><video id="xa" class="xs" muted playsinline autoplay loop preload="auto" poster="${PO(cur,md)}" src="${L(cur,md)}"></video>
-      <video id="xv" class="xv" muted playsinline preload="auto"></video>
+  const stageH=`<div class="xstage" id="xst"><video id="xa" class="xs" muted playsinline autoplay loop preload="auto" poster="${PO(cur,md)}" src="${L(cur,md)}"></video><video id="xb" class="xs hid" muted playsinline loop preload="auto"></video>
+      <video id="xv" class="xv" muted playsinline preload="auto"></video><div class="xtint" id="xtint"></div>
       <svg class="xsvg" viewBox="0 0 1920 1080" id="xsvg">${hots()}</svg><div class="xtags" id="xtags">${tags()}</div></div>`;
   if(mob){
     app.innerHTML=`<div class="xwrap mob"><div class="xview" id="xview"><div class="xbg" id="xbg" style="background-image:url(${PO(cur,md)})"></div>${stageH}
       <div class="xvtop"></div><div class="xvbot"></div>
       <header class="xmhead"><span class="xmlogo pill glass ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l4 4-4 4-4-4zM12 14l4 4-4 4-4-4zM2 12l4-4 4 4-4 4zM14 12l4-4 4 4-4 4z"/></svg></span><span class="xmt"><b>Siyovush House</b><small>360° ko'rish</small></span></header>
-      ${arrH}<div class="xmname"><b id="xn">${EXT.names[cur]}</b>${dotsH}</div></div>
+      <div class="xnav m"><button class="xar2 glass" id="xl" aria-label="Chapga aylanish"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="xnc"><b id="xn">${EXT.names[cur]}</b>${dotsH}</div><button class="xar2 glass" id="xr" aria-label="O'ngga aylanish"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
       <section class="xsheet"><div class="xsec"><h3>Vaqt va ob-havo</h3>${modesH}</div>
         <div class="xsec"><h3>Blokni tanlang</h3><div class="xblk xbcards">${BL.map(b=>{const c=count(b);return `<button data-xb="${b}" class="${b==blk?'on':''}"><b>${b}-blok</b><small>${c.free} bo'sh</small></button>`}).join('')}</div></div>
         <div class="xsec" id="xmf"></div></section>
@@ -413,10 +426,10 @@ function vExt(){
     ${stageH}
     <div class="xfade"></div>
     <header class="bar">${BRAND}<a class="pill glass" href="#parking">Parking</a><span class="sp"></span>${modesH}</header>
-    ${arrH}
-    <div class="xfoot"><span class="pill glass x360"><b>360°</b> ko'rish</span>${dotsH}
+    <div class="xnav"><button class="xar2 glass" id="xl" aria-label="Chapga aylanish"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="xnc"><b id="xn">${EXT.names[cur]}</b>${dotsH}</div><button class="xar2 glass" id="xr" aria-label="O'ngga aylanish"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="xfoot"><span class="pill glass x360"><b>360°</b> ko'rish</span>
       <div class="seg glass xblk" role="group" aria-label="Blok">${BL.map(b=>`<button data-xb="${b}" class="${b==blk?'on':''}">${b}-blok</button>`).join('')}</div>
-      <span class="pill glass xname" id="xn">${EXT.names[cur]}</span></div>
+</div>
     <div id="xside"></div><div class="pill glass xtip" id="xtip"></div></div>`;}
   const vid=$('xv'),st=$('xst');
   const fitx=()=>{if(!$('xst'))return;const box=mob?$('xview').getBoundingClientRect():{width:innerWidth,height:innerHeight};const W=box.width,H=box.height;const sc=Math.max(W/1920,H/1080);
@@ -447,19 +460,28 @@ function vExt(){
   const clampT=()=>{if(!mob)return;const V=$('xview').getBoundingClientRect();document.querySelectorAll('#xtags .xtag').forEach(t=>{t.style.marginLeft='0px';const r=t.getBoundingClientRect();let d=0;if(r.left<V.left+8)d=V.left+8-r.left;else if(r.right>V.right-8)d=V.right-8-r.right;t.style.marginLeft=d+'px'})};
   const redraw=()=>{$('xsvg').innerHTML=hots();$('xtags').innerHTML=tags();bind();flHi();clampT()};
   bind();side();clampT();document.querySelectorAll('.xblk button').forEach(b=>b.onclick=()=>pick(b.dataset.xb==blk?null:b.dataset.xb));
-  const warm=(p,m)=>{const x=document.createElement('link');x.rel='preload';x.as='video';x.href=L(p,m);document.head.appendChild(x);const im=new Image();im.src=PO(p,m)};
-  for(let k=0;k<N;k++)warm(k,md);
+  const CV='?v=3',cache={},getU=u=>cache[u]||u;
+  const pre=u=>{if(u in cache)return;cache[u]=null;fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{cache[u]=URL.createObjectURL(b)}).catch(()=>{delete cache[u]})};
+  const clipU=c=>`ext/${c}.mp4${CV}`;
+  const warm=()=>{const nx=(cur+1)%N,pv=(cur+N-1)%N;[clipU('f'+cur),clipU('r'+pv),L(nx,md),L(pv,md)].forEach(pre);[nx,pv].forEach(k=>{const im=new Image();im.src=PO(k,md)})};
+  const warmAll=()=>{for(let k=0;k<N;k++){pre(clipU('f'+k));pre(clipU('r'+k))}};
+  warm();setTimeout(warmAll,2500);
+  const tint=()=>{const t=$('xtint');if(t)t.dataset.m=md};tint();
   const mark=()=>{document.querySelectorAll('.xdots button').forEach(b=>b.classList.toggle('on',+b.dataset.xp==cur));document.querySelectorAll('.xmodes button').forEach(b=>b.classList.toggle('on',+b.dataset.xm==md));$('xn').textContent=EXT.names[cur]};
-  const swap=(p,m,done)=>{const nv=document.createElement('video');nv.className='xs';nv.muted=true;nv.playsInline=true;nv.loop=true;nv.autoplay=true;nv.preload='auto';nv.poster=PO(p,m);nv.src=L(p,m);nv.id='xa';
-    const fin=()=>{const old=$('xa');if(old)old.replaceWith(nv);nv.play().catch(()=>{});$('xbg').style.backgroundImage=`url(${PO(p,m)})`;done&&done()};let ok=false;nv.oncanplay=()=>{if(!ok){ok=true;fin()}};setTimeout(()=>{if(!ok){ok=true;fin()}},1500);nv.load()};
-  const go=dir=>{if(busy)return;busy=true;const to=(cur+dir+N)%N,clip=dir>0?`f${cur}`:`r${to}`;document.body.classList.add('xgo');
-    vid.style.setProperty('--tint',EXT.modes[md][1]);vid.src=`ext/${clip}.mp4?v=1`;
-    vid.oncanplay=()=>{vid.oncanplay=null;vid.play().catch(()=>{});document.body.classList.add('xmove')};
-    vid.onended=()=>{cur=to;S.extp=cur;mark();redraw();swap(cur,md,()=>{document.body.classList.remove('xmove','xgo');document.body.classList.add('xland');setTimeout(()=>{document.body.classList.remove('xland');vid.removeAttribute('src');vid.load();busy=false},380)})};
-    vid.onerror=()=>{cur=to;S.extp=cur;mark();redraw();swap(cur,md,()=>{document.body.classList.remove('xgo');busy=false})};
+  /* ikki qatlamli loop: A ko'rinib turadi, B keyingisini oldindan yuklaydi */
+  const layer=()=>{const a=$('xa'),b=$('xb');return [a,b]};
+  const prep=(p,m)=>{const [a,b]=layer();b.poster=PO(p,m);b.src=getU(L(p,m));b.load();return b};
+  const show=(b,done)=>{const [a]=layer();b.play().catch(()=>{});b.classList.remove('hid');a.classList.add('hid');a.pause();a.id='xb';b.id='xa';$('xbg').style.backgroundImage=`url(${b.poster})`;done&&done()};
+  let queue=0;
+  const go=dir=>{if(busy){queue=dir;return}busy=true;const to=(cur+dir+N)%N,c=dir>0?`f${cur}`:`r${to}`;document.body.classList.add('xgo');
+    const nb=prep(to,md);vid.src=getU(clipU(c));vid.currentTime=0;
+    const st=()=>{vid.play().then(()=>document.body.classList.add('xmove')).catch(()=>document.body.classList.add('xmove'))};
+    if(vid.readyState>=2)st();else vid.oncanplay=()=>{vid.oncanplay=null;st()};
+    vid.onended=()=>{vid.onended=null;cur=to;S.extp=cur;mark();show(nb,()=>{redraw();requestAnimationFrame(()=>{document.body.classList.remove('xmove','xgo');busy=false;warm();if(queue){const q=queue;queue=0;go(q)}})})};
+    vid.onerror=()=>{vid.onerror=null;cur=to;S.extp=cur;mark();show(nb,()=>{redraw();document.body.classList.remove('xmove','xgo');busy=false})};
     vid.load()};
   $('xl').onclick=()=>go(1);$('xr').onclick=()=>go(-1);
-  document.querySelectorAll('.xmodes button').forEach(b=>b.onclick=()=>{const m=+b.dataset.xm;if(m==md||busy)return;busy=true;md=m;S.extm=md;mark();document.body.classList.add('xmode');for(let k=0;k<N;k++)warm(k,md);setTimeout(()=>swap(cur,md,()=>{redraw();setTimeout(()=>{document.body.classList.remove('xmode');busy=false},60)}),180)});
+  document.querySelectorAll('.xmodes button').forEach(b=>b.onclick=()=>{const m=+b.dataset.xm;if(m==md||busy)return;busy=true;md=m;S.extm=md;mark();tint();const nb=prep(cur,md);let ok=false;const fin=()=>{if(ok)return;ok=true;show(nb,()=>{redraw();busy=false;warm()})};nb.oncanplay=()=>{nb.oncanplay=null;fin()};setTimeout(fin,900)});
   document.querySelectorAll('.xdots button').forEach(b=>b.onclick=()=>{const t=+b.dataset.xp;if(t==cur||busy)return;const d=((t-cur+N)%N)<=N/2?1:-1;const step=()=>{if(cur==t)return;go(d);const w=setInterval(()=>{if(!busy){clearInterval(w);step()}},60)};step()});
   let sx=null;const wrap=document.querySelector('.xwrap');
   (mob?$('xview'):wrap).addEventListener('pointerdown',e=>{if(e.target.closest('button,a,.side,.xhot,.xfl'))return;sx=e.clientX});
