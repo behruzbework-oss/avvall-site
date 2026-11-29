@@ -268,7 +268,7 @@ function spin(name,items){
     const tick=now=>{raf=0;const dt=Math.min(50,now-(lt||now-16));lt=now;if(!held){Tg+=vel*dt;vel*=Math.exp(-dt/420);if(Math.abs(vel)<1e-4)vel=0}
       const d=Tg-F;F=Math.abs(d)<.02?Tg:F+d*(1-Math.exp(-dt/60));S['fr_'+name]=F;show();if(Math.abs(Tg-F)>.02||vel||held)go();else lt=0};
     const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
-    const ld=i=>{const im=new Image();im.onload=()=>{ok[i]=true;ims[i]=im;if(shown<0||near(F)==i)show()};im.src=`tt/${name}/${String(i).padStart(3,'0')}.webp`};
+    const ld=i=>{const im=new Image();im.onload=()=>{ok[i]=true;ims[i]=im;if(shown<0||near(F)==i)show()};im.src=`tt/${name}/${String(i).padStart(3,'0')}.webp${D.v?'?v='+D.v:''}`};
     const k0=((Math.round(F)%n)+n)%n;ld(k0);for(const st of [16,8,4,2,1])for(let i=0;i<n;i+=st)if(i!=k0&&(st==16||i%(st*2)))setTimeout(ld,st==16?0:st==8?250:st==4?700:st==2?1400:2400,i);
     const mvf=e=>{if(!held)return;const dx=e.clientX-lx,now=performance.now(),dt=Math.max(8,now-lm),k=n/(box.clientWidth*1.15)*1.3;lx=e.clientX;lm=now;mv+=Math.abs(dx);if(mv>6)box.dataset.drag=1;Tg-=dx*k;vel=vel*.6-dx*k/dt*.4;go()};
     const upf=()=>{if(!held)return;held=false;if(performance.now()-lm>90)vel=0;removeEventListener('pointermove',mvf);removeEventListener('pointerup',upf);removeEventListener('pointercancel',upf);go()};
