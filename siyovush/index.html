@@ -138,6 +138,18 @@ h1,h2,h3,p{margin:0}
 .xhot{fill:rgba(255,255,255,0);stroke:rgba(255,255,255,0);stroke-width:4;stroke-linejoin:round;cursor:pointer;transition:fill .25s,stroke .25s}
 .xhot:hover,.xhot:focus-visible{fill:rgba(255,255,255,.12);stroke:rgba(255,255,255,.8);outline:0}
 .xhot.sel{fill:rgba(217,182,115,.28);stroke:#fff}
+.tour.st{cursor:grab}.sthot{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sgo{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink)}
+.sgo i{width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(255,255,255,.18);backdrop-filter:blur(6px);box-shadow:0 4px 18px rgba(0,0,0,.3);transform:perspective(200px) rotateX(55deg);transition:transform .2s,background .2s}
+.sgo:hover i,.sgo:focus-visible i{background:rgba(217,182,115,.55);transform:perspective(200px) rotateX(45deg) scale(1.1)}
+.sgo span{height:26px;font-size:12px;padding:0 10px;opacity:0;transition:opacity .2s}.sgo:hover span,.sgo:focus-visible span{opacity:1}
+.smini{width:190px;pointer-events:auto;background:rgba(13,16,15,.62)!important}.smini svg{display:block;width:100%;height:auto}
+.smini .sb{fill:rgba(217,182,115,.28);stroke:rgba(217,182,115,.8);stroke-width:.4}.smini .sbt{fill:#fff;font-size:5px;text-anchor:middle;font-weight:600}
+.smini .sp{fill:rgba(120,190,255,.25);stroke:rgba(120,190,255,.7);stroke-width:.3}
+.smini circle{fill:rgba(255,255,255,.55);stroke:#0d100f;stroke-width:.6;cursor:pointer}.smini circle.on{fill:var(--gold)}.smini a:hover circle{fill:#fff}
+.smini .scone{fill:rgba(217,182,115,.35);stroke:none}
+@media (max-width:760px){.smini{width:130px}}
+
 .xpk{fill:rgba(120,190,255,.08);stroke:rgba(255,255,255,.55);stroke-width:2;stroke-dasharray:6 5;stroke-linejoin:round;cursor:pointer;transition:fill .2s,stroke .2s}
 .xpk:hover,.xpk:focus-visible{fill:rgba(120,190,255,.32);stroke:#fff;stroke-dasharray:none;outline:0}
 .xtag.xpt i{background:#2f7fd6;color:#fff}
@@ -418,7 +430,7 @@ function vExt(){
   if(mob){
     app.innerHTML=`<div class="xwrap mob"><div class="xview" id="xview"><div class="xbg" id="xbg" style="background-image:url(${PO(cur,md)})"></div>${stageH}
       <div class="xvtop"></div><div class="xvbot"></div>
-      <header class="xmhead"><span class="xmlogo pill glass ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l4 4-4 4-4-4zM12 14l4 4-4 4-4-4zM2 12l4-4 4 4-4 4zM14 12l4-4 4 4-4 4z"/></svg></span><span class="xmt"><b>Siyovush House</b><small>360° ko'rish</small></span></header>
+      <header class="xmhead"><span class="xmlogo pill glass ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l4 4-4 4-4-4zM12 14l4 4-4 4-4-4zM2 12l4-4 4 4-4 4zM14 12l4-4 4 4-4 4z"/></svg></span><span class="xmt"><b>Siyovush House</b><small>360° ko'rish</small></span><a class="pill glass" style="margin-left:auto;height:34px;font-size:12px" href="#kocha">Ko'chadan</a></header>
       <div class="xnav m"><button class="xar2 glass" id="xl" aria-label="Chapga aylanish"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="xnc"><b id="xn">${EXT.names[cur]}</b>${dotsH}</div><button class="xar2 glass" id="xr" aria-label="O'ngga aylanish"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
       <section class="xsheet"><div class="xsec"><h3>Vaqt va ob-havo</h3>${modesH}</div>
         <div class="xsec"><h3>Blokni tanlang</h3><div class="xblk xbcards">${BL.map(b=>{const c=count(b);return `<button data-xb="${b}" class="${b==blk?'on':''}"><b>${b}-blok</b><small>${c.free} bo'sh</small></button>`}).join('')}</div></div>
@@ -428,7 +440,7 @@ function vExt(){
   app.innerHTML=`<div class="xwrap"><div class="xbg" id="xbg" style="background-image:url(${PO(cur,md)})"></div>
     ${stageH}
     <div class="xfade"></div>
-    <header class="bar">${BRAND}<a class="pill glass" href="#parking">Parking</a><span class="sp"></span>${modesH}</header>
+    <header class="bar">${BRAND}<a class="pill glass" href="#parking">Parking</a><a class="pill glass" href="#kocha">Ko'chadan ko'rish</a><span class="sp"></span>${modesH}</header>
     <div class="xnav"><button class="xar2 glass" id="xl" aria-label="Chapga aylanish"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="xnc"><b id="xn">${EXT.names[cur]}</b>${dotsH}</div><button class="xar2 glass" id="xr" aria-label="O'ngga aylanish"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <div class="xfoot"><span class="pill glass x360"><b>360°</b> ko'rish</span>
       <div class="seg glass xblk" role="group" aria-label="Blok">${BL.map(b=>`<button data-xb="${b}" class="${b==blk?'on':''}">${b}-blok</button>`).join('')}</div>
@@ -625,16 +637,107 @@ function vAdmin(){
   <div class="adm glass"><table><thead><tr><th>Blok</th><th>Qavat</th>${[1,2,3,4,5,6].map(n=>`<th>${n}-x.</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div></div>`;
 }
 
+/* ---------- ko'cha 360: 15 nuqta, ko'chadan blok/qavat tanlash ---------- */
+const STR={pts:{s1:[-28,-39],s2:[-10,-39],s3:[10,-39],s4:[30,-39.5],c0:[-34,-40.5],w1:[-31,5],w2:[-31,-22],n1:[30,21],n2:[8,21],n3:[-15,21],e1:[35,-28],e2:[39.5,-8],e3:[43,12],h1:[5,-15],h2:[22,-12]},
+  names:{s1:"Janubiy ko'cha · 1",s2:"Janubiy ko'cha · 2",s3:"Janubiy ko'cha · 3",s4:"Janubiy ko'cha · 4",c0:"Janubi-g'arbiy burchak",w1:"G'arbiy ko'cha · 1",w2:"G'arbiy ko'cha · 2",n1:"Shimoliy ko'cha · 1",n2:"Shimoliy ko'cha · 2",n3:"Shimoliy ko'cha · 3",e1:"Sharqiy ko'cha · 1",e2:"Sharqiy ko'cha · 2",e3:"Sharqiy ko'cha · 3",h1:"Hovli · 1",h2:"Hovli · 2"},
+  blk:{'3':[[-23.85,-10.05],[2.45,16.15]],'1':[[2.85,-2.25],[33.85,15.15]],'2':[[-24.05,-33.85],[-5.45,-10.45]]},
+  park:[[[7.7,-33.3],[29.5,-25.1]],[[14.1,22.9],[35.9,28.9]]],v:'1'};
+function vStreet(id){
+  if(!STR.pts[id])id=S.strp&&STR.pts[S.strp]?S.strp:'s3';S.strp=id;
+  const P0=STR.pts[id],C=[2.95,-6.8],nm=STR.names[id];
+  const az0=Math.atan2(C[0]-P0[0],C[1]-P0[1]);
+  const V2={yaw:az0,pitch:.1,fov:innerWidth<=760?1.75:1.55};
+  const mm=([x,y])=>[x,-y];
+  const mapH=`<svg viewBox="-48 -34 102 82" id="smap" aria-label="Ko'cha nuqtalari xaritasi">
+    ${Object.entries(STR.blk).map(([b,[a,c]])=>{const [x0,y0]=mm([a[0],c[1]]);return `<rect class="sb" x="${x0}" y="${y0}" width="${c[0]-a[0]}" height="${c[1]-a[1]}" rx="1"/><text x="${(a[0]+c[0])/2}" y="${-(a[1]+c[1])/2+2}" class="sbt">${b}</text>`}).join('')}
+    ${STR.park.map(([a,c])=>`<rect class="sp" x="${a[0]}" y="${-c[1]}" width="${c[0]-a[0]}" height="${c[1]-a[1]}" rx="1"/>`).join('')}
+    <path id="scone" class="scone" d=""/>
+    ${Object.entries(STR.pts).map(([k,p])=>`<a href="#kocha-${k}" aria-label="${STR.names[k]}"><circle cx="${p[0]}" cy="${-p[1]}" r="${k==id?3:2.2}" class="${k==id?'on':''}"/></a>`).join('')}</svg>`;
+  app.innerHTML=`<div class="tour st" id="tour"><canvas></canvas><div class="load" id="load">Yuklanmoqda…</div><div class="sthot" id="sthot"></div></div>
+   <header class="bar"><a class="pill glass ico" href="#aylana" aria-label="360 aylanmaga qaytish">‹</a>${BRAND}
+     <div class="pill glass info"><b>${nm}</b><span class="x mute">Binoni bosing: blok va qavat ochiladi</span></div><span class="sp"></span><a class="pill glass" href="#parking">Parking</a></header>
+   <footer class="tb"><div class="glass mini smini">${mapH}</div></footer><div class="pill glass xtip" id="xtip"></div>`;
+  const cv=document.querySelector('#tour canvas'),gl=cv.getContext('webgl',{antialias:false}),ld=$('load'),tip=$('xtip');
+  if(!gl){ld.textContent="Bu qurilmada 360 ko'rinish ochilmadi.";return}
+  const sh=(tp,src)=>{const o=gl.createShader(tp);gl.shaderSource(o,src);gl.compileShader(o);return o},pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform sampler2D t,m;uniform vec2 r;uniform vec3 v,h;
+   void main(){vec2 p=gl_FragCoord.xy/r*2.-1.;p.x*=r.x/r.y;vec3 d=normalize(vec3(p,1./tan(v.z*.5)));
+   float cp=cos(v.y),sp=sin(v.y);d=vec3(d.x,d.y*cp+d.z*sp,-d.y*sp+d.z*cp);
+   float cy=cos(v.x),sy=sin(v.x);d=vec3(d.x*cy+d.z*sy,d.y,-d.x*sy+d.z*cy);
+   vec2 q=vec2(atan(d.x,d.z)/6.2831853+.5,acos(clamp(d.y,-1.,1.))/3.14159265);
+   vec4 c=texture2D(t,q),k=texture2D(m,q)*255.;
+   bool on=h.z>.5?k.b>128.:(h.x>0.&&abs(k.r-h.x)<4.&&(h.y<0.||abs(k.g-h.y)<4.));
+   if(on)c.rgb=mix(c.rgb,vec3(.95,.78,.45),.42);
+   gl_FragColor=c;}`));
+  gl.linkProgram(pr);gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+  const U=n=>gl.getUniformLocation(pr,n),uR=U('r'),uV=U('v'),uH=U('h');gl.uniform1i(U('t'),0);gl.uniform1i(U('m'),1);
+  const tex=[0,1].map(i=>{const x=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,x);const F=i?gl.NEAREST:gl.LINEAR;
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,F);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,F);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([13,16,15,255]));return x});
+  let H=[0,-1,0],mk=null,raf=0;
+  const enc=l=>Math.round(255*(l<=.0031308?12.92*l:1.055*Math.pow(l,1/2.4)-.055)),FG=[0,...[1,2,3,4,5,6,7,8,9].map(f=>enc(f*20/255))];
+  const BR={137:'3',188:'1',225:'2'};
+  const dec=px=>{if(!px)return null;if(px[2]>128)return{park:1};let b=null;for(const r in BR)if(Math.abs(px[0]-r)<5)b=BR[r];if(!b)return null;
+    let f=0,bd=99;FG.forEach((g,i)=>{const e=Math.abs(px[1]-g);if(e<bd){bd=e;f=i}});return bd<5&&f>0?{b,f,r:+Object.keys(BR).find(r=>BR[r]==b),g:FG[f]}:{b,f:0,r:+Object.keys(BR).find(r=>BR[r]==b),g:-1}};
+  const dirAt=(cx,cy)=>{const R=cv.getBoundingClientRect(),w=R.width,h=R.height;let px=((cx-R.left)/w*2-1)*(w/h),py=(1-(cy-R.top)/h)*2-1;
+    let d=[px,py,1/Math.tan(V2.fov/2)];const n=Math.hypot(...d);d=d.map(x=>x/n);
+    const cp=Math.cos(V2.pitch),sp=Math.sin(V2.pitch);d=[d[0],d[1]*cp+d[2]*sp,-d[1]*sp+d[2]*cp];
+    const cyy=Math.cos(V2.yaw),syy=Math.sin(V2.yaw);d=[d[0]*cyy+d[2]*syy,d[1],-d[0]*syy+d[2]*cyy];
+    return [Math.atan2(d[0],d[2])/6.2831853+.5,Math.acos(Math.max(-1,Math.min(1,d[1])))/Math.PI]};
+  const pick=(cx,cy)=>{if(!mk)return null;const [u,v]=dirAt(cx,cy);const x=Math.min(mk.width-1,Math.floor(((u%1)+1)%1*mk.width)),y=Math.min(mk.height-1,Math.floor(v*mk.height));
+    const i=(y*mk.width+x)*4;return dec([mk.data[i],mk.data[i+1],mk.data[i+2]])};
+  const proj=(az,el)=>{const R=cv.getBoundingClientRect(),w=R.width,h=R.height;let d=[Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)];
+    const cyy=Math.cos(V2.yaw),syy=Math.sin(V2.yaw);d=[d[0]*cyy-d[2]*syy,d[1],d[0]*syy+d[2]*cyy];
+    const cp=Math.cos(V2.pitch),sp=Math.sin(V2.pitch);d=[d[0],d[1]*cp-d[2]*sp,d[1]*sp+d[2]*cp];
+    if(d[2]<=.05)return null;const F=1/Math.tan(V2.fov/2);return [((d[0]/d[2]*F)/(w/h)+1)/2*w,(1-(d[1]/d[2]*F+1)/2)*h]};
+  const nb=Object.entries(STR.pts).filter(([k,p])=>k!=id).map(([k,p])=>{const dx=p[0]-P0[0],dy=p[1]-P0[1],dist=Math.hypot(dx,dy);return{k,dist,az:Math.atan2(dx,dy),el:-Math.atan(1.75/dist)}}).filter(o=>o.dist<34).sort((a,b)=>a.dist-b.dist).slice(0,4);
+  const hot=$('sthot');hot.innerHTML=nb.map(o=>`<a class="sgo" href="#kocha-${o.k}" data-k="${o.k}" aria-label="${STR.names[o.k]} nuqtasiga o'tish"><i></i><span class="pill glass">${STR.names[o.k]}</span></a>`).join('');
+  const cone=$('scone');
+  const draw=()=>{raf=0;if(!document.body.contains(cv))return;const dpr=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);
+    if(!w||!h)return;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
+    gl.viewport(0,0,w,h);gl.uniform2f(uR,w,h);gl.uniform3f(uV,V2.yaw,V2.pitch,V2.fov);gl.uniform3f(uH,H[0],H[1],H[2]);gl.drawArrays(gl.TRIANGLES,0,3);
+    nb.forEach(o=>{const e=hot.querySelector(`[data-k="${o.k}"]`),p=proj(o.az,o.el);if(!p){e.style.display='none';return}e.style.display='';e.style.left=p[0]+'px';e.style.top=p[1]+'px'});
+    const R=9,hf=Math.atan(Math.tan(V2.fov/2)*cv.clientWidth/cv.clientHeight),q=g=>[P0[0]+R*Math.sin(g),-P0[1]-R*Math.cos(g)],A=q(V2.yaw-hf),B=q(V2.yaw+hf);
+    cone.setAttribute('d',`M${P0[0]} ${-P0[1]}L${A[0]} ${A[1]}A${R} ${R} 0 0 1 ${B[0]} ${B[1]}Z`)};
+  const ask=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+  const im=new Image();im.onload=()=>{const max=gl.getParameter(gl.MAX_TEXTURE_SIZE);let src=im;if(im.width>max){const c=document.createElement('canvas');c.width=max;c.height=max/2;c.getContext('2d').drawImage(im,0,0,c.width,c.height);src=c}
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex[0]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);ld.style.opacity=0;ask()};
+  im.onerror=()=>{ld.textContent="Rasm yuklanmadi. Qayta urinib ko'ring."};im.src=`street/${id}.jpg?v=${STR.v}`;
+  const mi=new Image();mi.onload=()=>{const c=document.createElement('canvas');c.width=mi.width;c.height=mi.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(mi,0,0);mk=x.getImageData(0,0,c.width,c.height);
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex[1]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);ask()};mi.src=`street/${id}m.png?v=${STR.v}`;
+  const setH=o=>{const n=!o?[0,-1,0]:o.park?[0,-1,1]:[o.r,o.f?o.g:-1,0];if(n.join()!=H.join()){H=n;ask()}};
+  const label=o=>{if(o.park)return `<b>Yer osti parking</b><span>Bosing — parking rejasi va 360°</span>`;if(!o.f)return `<b>${o.b}-blok</b><span>Qavat ustiga olib boring</span>`;
+    if(o.f==1)return `<b>${o.b}-blok · 1-qavat</b><span>Do'konlar va kirish lobbisi</span>`;const c=count(o.b,o.f);return `<b>${o.b}-blok · ${o.f}-qavat</b><span><i class="dot" style="background:var(--free)"></i>${c.free} bo'sh · ${c.hold} bron · ${c.sold} sotilgan</span>`};
+  const go=o=>{if(o.park)location.hash='parking';else if(o.f)location.hash=`b${o.b}-q${o.f}`;else location.hash=`b${o.b}`};
+  const touch=matchMedia('(hover:none)').matches;let sel=null;
+  let drag=null,moved=0;
+  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:V2.yaw,pitch:V2.pitch};moved=0;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(drag){const k=V2.fov/cv.clientHeight;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved=Math.max(moved,Math.hypot(dx,dy));
+      V2.yaw=drag.yaw-dx*k;V2.pitch=Math.max(-1.2,Math.min(1.2,drag.pitch+dy*k));tip.classList.remove('on');ask();return}
+    if(touch)return;const o=pick(e.clientX,e.clientY);setH(o);cv.style.cursor=o?'pointer':'grab';
+    if(o){tip.innerHTML=label(o);tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.classList.add('on')}else tip.classList.remove('on')});
+  cv.addEventListener('pointerup',e=>{const wasDrag=moved>6;drag=null;if(wasDrag)return;const o=pick(e.clientX,e.clientY);if(!o){sel=null;setH(null);tip.classList.remove('on');return}
+    if(touch&&(!sel||sel.b!=o.b||sel.f!=o.f||sel.park!=o.park)){sel=o;setH(o);tip.innerHTML=label(o)+'<span>Yana bir marta bosing</span>';tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.style.display='flex';tip.classList.add('on');return}
+    go(o)});
+  cv.addEventListener('pointerleave',()=>{if(!touch){setH(null);tip.classList.remove('on')}});
+  cv.addEventListener('wheel',e=>{e.preventDefault();V2.fov=Math.max(.6,Math.min(1.9,V2.fov*Math.exp(e.deltaY*.001)));ask()},{passive:false});
+  onkeydown=e=>{if(route.street===undefined)return;if(e.key=='ArrowLeft'){V2.yaw-=.12;ask()}if(e.key=='ArrowRight'){V2.yaw+=.12;ask()}};
+  onresize=()=>{if(route.street!==undefined)ask()};ask();
+}
 /* ---------- router ---------- */
 function parse(){const h=location.hash.slice(1);let m;
-  if(h=='admin')return{admin:1};if(h=='parking')return{park:1};if(h=='aylana')return{ext:1};
+  if(h=='admin')return{admin:1};if(h=='parking')return{park:1};if(h=='aylana')return{ext:1};if(m=h.match(/^kocha(?:-(\w+))?$/))return{street:m[1]||''};
   if(m=h.match(/^b(?:lok-)?([123])(?:-q([1-9]))?(?:-x([1-6]))?$/))return{b:m[1],f:m[2]?+m[2]:null,x:m[3]?+m[3]:null};
   return{}}
 function render(){
   if(!P)return;PV=null;document.body.classList.remove('look');route=parse();let {b,f,x}=route;
   if(x&&!P[b].apts.some(a=>a.n==x))x=route.x=null;
   if(x&&!f)f=route.f=5;
-  if(route.admin)vAdmin();else if(route.ext)vExt();else if(route.park)vPark();else if(f==1)vShop(b);else if(x)vApt(b,f,x);else if(f)vFloor(b,f);else{route.ext=1;if(b){S.extb=b}vExt()}
+  if(route.admin)vAdmin();else if(route.street!==undefined)vStreet(route.street);else if(route.ext)vExt();else if(route.park)vPark();else if(f==1)vShop(b);else if(x)vApt(b,f,x);else if(f)vFloor(b,f);else{route.ext=1;if(b){S.extb=b}vExt()}
 }
 app.addEventListener('click',e=>{
   const t=e.target,q=s=>t.closest(s);let z;
