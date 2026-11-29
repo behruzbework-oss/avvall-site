@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Siyovush House · Boshqaruv</title>
+<style>
+:root{--bg:#12100e;--panel:#1b1815;--line:#2e2924;--ink:#efe7dc;--mute:#9d9184;--gold:#d9b673;--free:#63d49b;--hold:#f0c355;--contract:#7fb2f0;--sold:#e8776b}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+header h1{font-size:17px;font-weight:600;margin:0}header h1 span{color:var(--mute);font-weight:400}
+header .me{margin-left:auto;color:var(--mute);font-size:14px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px}
+.btn:hover{border-color:#4a4239}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#17130f;font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+main{max-width:1280px;margin:0 auto;padding:20px 20px 120px}
+.sum{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.sum div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:120px}
+.sum b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}.sum small{color:var(--mute)}
+.sum i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--panel);padding:8px 14px;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#3a3128;color:var(--gold)}
+label.chk{display:inline-flex;align-items:center;gap:8px;color:var(--mute)}
+.bulk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:20px}
+.bulk input{width:150px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.bulk span{color:var(--mute)}
+h2{font-size:15px;font-weight:600;margin:26px 0 10px;color:var(--gold)}
+.floor{display:grid;grid-template-columns:56px 1fr;gap:10px;margin-bottom:10px;align-items:start}
+.floor>b{padding-top:12px;color:var(--mute);font-weight:500;font-size:14px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px}
+.apt{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:9px 10px}
+.apt.ch{box-shadow:0 0 0 1px var(--gold) inset}
+.apt .t{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:6px}
+.apt .t b{color:var(--ink);font-weight:600}
+.apt select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin-bottom:6px;color:var(--c)}
+.apt select option{color:var(--ink)}
+.apt input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-variant-numeric:tabular-nums}
+.apt .m2{font-size:12px;color:var(--mute);margin-top:4px;min-height:1.2em}
+.save{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:12px 20px;background:rgba(18,16,14,.96);border-top:1px solid var(--line);z-index:6}
+.save span{margin-right:auto;color:var(--mute)}
+.save span.err{color:var(--sold)}
+.log{margin-top:34px}
+.log li{color:var(--mute);font-size:13px;padding:6px 0;border-bottom:1px solid var(--line);list-style:none}
+.log ul{padding:0;margin:0}.log li b{color:var(--ink);font-weight:500}
+.hide{display:none!important}
+#gate{min-height:70vh;display:grid;place-items:center;color:var(--mute)}
+@media (max-width:640px){header{padding:12px 14px}main{padding:14px 12px 120px}.floor{grid-template-columns:1fr}.floor>b{padding:0}.row{grid-template-columns:1fr 1fr}.me{display:none}.seg{max-width:100%;overflow-x:auto}.seg button{white-space:nowrap}.sum{display:grid;grid-template-columns:1fr 1fr}.sum div{min-width:0}}
+</style></head><body>
+<header><h1>Siyovush House <span>· Boshqaruv</span></h1><span class="me" id="me"></span><button class="btn" id="out">Chiqish</button></header>
+<div id="gate">Yuklanmoqda…</div>
+<main id="main" class="hide">
+  <section class="sum" id="sum" aria-label="Umumiy holat"></section>
+  <div class="tools">
+    <div class="seg" id="blk" role="group" aria-label="Blok"></div>
+    <div class="seg" id="flt" role="group" aria-label="Holat bo'yicha"></div>
+    <label class="chk">Valyuta <select id="cur" class="btn"><option value="UZS">so'm</option><option value="USD">$</option></select></label>
+    <label class="chk"><input type="checkbox" id="show"> Narxlar saytda ko'rinsin</label>
+  </div>
+  <div class="bulk">
+    <span>Tez to'ldirish: 1 m² narxi</span><input id="m2" inputmode="numeric" placeholder="masalan 9 500 000" aria-label="1 m² narxi">
+    <button class="btn" id="m2free">Sotuvdagilarga qo'llash</button><button class="btn" id="m2all">Tanlangan blokdagi hammasiga</button>
+    <span id="m2note"></span>
+  </div>
+  <div id="grid"></div>
+  <section class="log"><h2>Oxirgi o'zgarishlar</h2><ul id="log"></ul></section>
+</main>
+<div class="save" id="bar"><span id="msg">O'zgarish yo'q</span><button class="btn" id="undo" disabled>Bekor qilish</button><button class="btn pri" id="save" disabled>Saqlash</button></div>
+<script>
+const $=id=>document.getElementById(id);
+const ST={free:"Sotuvda",hold:"Bron",contract:"Shartnoma",sold:"Sotilgan"};
+const COL={free:'var(--free)',hold:'var(--hold)',contract:'var(--contract)',sold:'var(--sold)'};
+let U={},base=null,orig=null,cfg=null,blk='1',flt='all';
+const clone=o=>JSON.parse(JSON.stringify(o));
+const fmt=n=>n==null?'':Math.round(n).toLocaleString('ru-RU').replace(/ /g,' ');
+const parse=s=>{const d=String(s).replace(/[^\d]/g,'');return d?Number(d):null};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const unit=k=>cfg.units[k]||{s:'free',p:null};
+const setU=(k,v)=>{const u={...unit(k),...v};if(u.s==='free'&&u.p==null)delete cfg.units[k];else cfg.units[k]=u};
+const same=(a,b)=>(a?.s||'free')===(b?.s||'free')&&(a?.p??null)===(b?.p??null);
+const cur=()=>cfg.currency==='USD'?'$':"so'm";
+const keys=()=>Object.keys(U).sort((a,b)=>{const p=k=>k.match(/\d+/g).map(Number);const x=p(a),y=p(b);return x[0]-y[0]||y[1]-x[1]||x[2]-y[2]});
+function changes(){let n=0;for(const k of Object.keys(U))if(!same(orig.units[k],cfg.units[k]))n++;if(orig.currency!==cfg.currency)n++;if(orig.showPrice!==cfg.showPrice)n++;return n}
+function bar(t,err){const n=changes();$('msg').textContent=t||(n?n+" ta o'zgarish saqlanmagan":"O'zgarish yo'q");$('msg').className=err?'err':'';$('save').disabled=!n;$('undo').disabled=!n}
+function summary(){const c={free:0,hold:0,contract:0,sold:0};let sum=0;for(const k of Object.keys(U)){const u=unit(k);c[u.s]++;if((u.s==='sold'||u.s==='contract')&&u.p)sum+=u.p}
+  $('sum').innerHTML=Object.keys(ST).map(s=>`<div><b>${c[s]}</b><small><i style="background:${COL[s]}"></i>${ST[s]}</small></div>`).join('')+`<div><b>${Object.keys(U).length}</b><small>Jami xonadon</small></div>`+(sum?`<div><b>${fmt(sum)}</b><small>Sotilgan + shartnoma, ${cur()}</small></div>`:'')}
+function tabs(){const bs=[...new Set(Object.keys(U).map(k=>k.match(/^b(\d+)/)[1]))];
+  $('blk').innerHTML=bs.map(b=>`<button aria-pressed="${b===blk}" data-b="${b}">${b}-blok</button>`).join('');
+  $('flt').innerHTML=[['all','Hammasi'],...Object.entries(ST)].map(([v,t])=>`<button aria-pressed="${v===flt}" data-f="${v}">${t}</button>`).join('')}
+function card(k){const u=unit(k),a=U[k],n=k.match(/x(\d+)$/)[1],ch=!same(orig.units[k],cfg.units[k]);
+  const m2=u.p&&a.area?fmt(u.p/a.area)+' '+cur()+' / m²':'';
+  return `<div class="apt${ch?' ch':''}" style="--c:${COL[u.s]}" data-k="${k}"><div class="t"><span><b>${n}-x.</b> · ${a.rooms} xona</span><span>${String(a.area).replace('.',',')} m²</span></div>
+   <select aria-label="${n}-xonadon holati">${Object.entries(ST).map(([v,t])=>`<option value="${v}"${v===u.s?' selected':''}>${t}</option>`).join('')}</select>
+   <input inputmode="numeric" aria-label="${n}-xonadon narxi, ${cur()}" placeholder="Narx, ${cur()}" value="${fmt(u.p)}"><div class="m2">${m2}</div></div>`}
+function grid(){const by={};for(const k of keys()){const [,b,f]=k.match(/^b(\d+)-q(\d+)/);if(b!==blk)continue;if(flt!=='all'&&unit(k).s!==flt)continue;(by[f]=by[f]||[]).push(k)}
+  const fl=Object.keys(by).sort((a,b)=>b-a);
+  $('grid').innerHTML=fl.length?`<h2>${blk}-blok</h2>`+fl.map(f=>`<div class="floor"><b>${f}-qavat</b><div class="row">${by[f].map(card).join('')}</div></div>`).join(''):'<p style="color:var(--mute)">Bu filtr bo\'yicha xonadon yo\'q.</p>'}
+function logs(l){$('log').innerHTML=l.length?l.map(x=>`<li><b>${esc(x.name||'—')}</b> · ${new Date(x.at*1000).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})} · ${esc(x.what)}</li>`).join(''):"<li>Hali o'zgarish yo'q</li>"}
+function all(){summary();tabs();grid();bar();$('cur').value=cfg.currency;$('show').checked=cfg.showPrice}
+async function load(){const r=await fetch('/api/admin/state',{cache:'no-store'});if(r.status===401){$('gate').textContent="Sessiya tugagan. Botda /admin buyrug'ini qayta yuboring.";$('main').classList.add('hide');$('gate').classList.remove('hide');return}
+  const j=await r.json();U=j.units;base=j.at;orig=j.config;cfg=clone(orig);$('me').textContent=j.me;logs(j.log);$('gate').classList.add('hide');$('main').classList.remove('hide');all()}
+$('grid').addEventListener('change',e=>{const c=e.target.closest('.apt');if(!c)return;const k=c.dataset.k;
+  if(e.target.tagName==='SELECT'){setU(k,{s:e.target.value});c.outerHTML=card(k);summary();bar()}});
+$('grid').addEventListener('input',e=>{if(e.target.tagName!=='INPUT')return;const c=e.target.closest('.apt'),k=c.dataset.k;setU(k,{p:parse(e.target.value)});
+  const u=unit(k),a=U[k];c.querySelector('.m2').textContent=u.p&&a.area?fmt(u.p/a.area)+' '+cur()+' / m²':'';c.classList.toggle('ch',!same(orig.units[k],cfg.units[k]));bar()});
+$('grid').addEventListener('focusout',e=>{if(e.target.tagName==='INPUT'){const k=e.target.closest('.apt').dataset.k;e.target.value=fmt(unit(k).p);summary()}});
+$('blk').onclick=e=>{const b=e.target.closest('button');if(b){blk=b.dataset.b;tabs();grid()}};
+$('flt').onclick=e=>{const b=e.target.closest('button');if(b){flt=b.dataset.f;tabs();grid()}};
+$('cur').onchange=e=>{cfg.currency=e.target.value;all()};
+$('show').onchange=e=>{cfg.showPrice=e.target.checked;bar()};
+$('m2').oninput=e=>{const v=parse(e.target.value);e.target.value=fmt(v)};
+const bulk=onlyFree=>{const v=parse($('m2').value);if(!v){$('m2note').textContent='Avval 1 m² narxini yozing';return}let n=0;
+  for(const k of Object.keys(U)){if(!k.startsWith('b'+blk+'-'))continue;if(onlyFree&&unit(k).s!=='free')continue;if(!U[k].area)continue;setU(k,{p:Math.round(v*U[k].area/1000)*1000});n++}
+  $('m2note').textContent=`${n} ta xonadonga qo'llandi, hali saqlanmagan`;grid();summary();bar()};
+$('m2free').onclick=()=>bulk(true);$('m2all').onclick=()=>bulk(false);
+$('undo').onclick=()=>{cfg=clone(orig);all();$('m2note').textContent=''};
+$('save').onclick=async()=>{$('save').disabled=true;bar('Saqlanmoqda…');
+  try{const r=await fetch('/api/admin/config',{method:'PUT',headers:{'content-type':'application/json','x-sv':'1'},body:JSON.stringify({base,config:cfg})});const j=await r.json().catch(()=>({}));
+    if(r.status===409){bar("Boshqa admin hozirgina o'zgartirdi. Sahifani yangilang, keyin qayta kiriting.",true);return}
+    if(r.status===401){bar("Sessiya tugagan. Botda /admin yuboring.",true);return}
+    if(!j.ok){bar('Saqlanmadi. Qayta urinib ko\'ring.',true);return}
+    orig=j.config;cfg=clone(orig);base=j.at;all();bar('Saqlandi. Saytda ~15 soniyada ko\'rinadi.');
+    const s=await fetch('/api/admin/state',{cache:'no-store'}).then(r=>r.json()).catch(()=>null);if(s?.ok)logs(s.log)}
+  catch(_){bar('Tarmoq xatosi. Qayta urinib ko\'ring.',true)}};
+$('out').onclick=async()=>{await fetch('/api/admin/logout',{method:'POST',headers:{'x-sv':'1'}}).catch(()=>{});location.replace('/')};
+addEventListener('beforeunload',e=>{if(cfg&&changes()){e.preventDefault();e.returnValue=''}});
+load().catch(()=>{$('gate').textContent='Yuklab bo\'lmadi. Sahifani yangilang.'});
+</script></body></html>

@@ -267,10 +267,6 @@ body.clean .tour~.tb,body.clean .tour~.bar>:not(.ico){display:none}
 .info{gap:10px}.info b{font-weight:500}
 .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);padding:20px}
 
-.adm{position:fixed;inset:60px var(--pad) var(--pad);border-radius:20px;padding:14px;overflow:auto}
-.adm table{width:100%;border-collapse:collapse;font-size:13px}
-.adm th,.adm td{border-bottom:1px solid var(--hair);padding:5px;text-align:left;font-weight:400}
-.adm select{color:var(--ink);background:rgba(0,0,0,.25);border:1px solid var(--hair);border-radius:8px;height:32px;max-width:100%}
 
 @media(max-width:760px){
   :root{--pad:10px}
@@ -300,7 +296,9 @@ let P=null,FL=null,PTS={},status={},route={},T={s:1,x:0,y:0};
 const S={view:0,fv:0,fmode:'3d',pmode:'3d',nospin:{}};
 const SHOPS=[{"id":"d11","t":"Do'kon 1","k":"shop","a":64.6},{"id":"d12","t":"Do'kon 2","k":"shop","a":64.6},{"id":"d13","t":"Do'kon 3","k":"shop","a":64.6},{"id":"d14","t":"Do'kon 4","k":"shop","a":64.6},{"id":"d15","t":"Do'kon 5","k":"shop","a":64.6},{"id":"l1","t":"1-blok kirish lobbisi","k":"lobby","a":35.1},{"id":"c3","t":"Burchak kafe","k":"cafe","a":259.5},{"id":"d36","t":"Do'kon 6","k":"shop","a":105.6},{"id":"d37","t":"Do'kon 7","k":"shop","a":100.0},{"id":"l3","t":"3-blok kirish lobbisi","k":"lobby","a":55.4},{"id":"d28","t":"Do'kon 8","k":"shop","a":58.5},{"id":"d29","t":"Do'kon 9","k":"shop","a":58.5},{"id":"d210","t":"Do'kon 10","k":"shop","a":58.5},{"id":"d211","t":"Do'kon 11","k":"shop","a":58.5},{"id":"l2","t":"2-blok kirish lobbisi","k":"lobby","a":45.7}],SPD={};
 const $=id=>document.getElementById(id),app=$('app');
-const key=(b,f,n)=>`b${b}-q${f}-x${n}`,st=k=>status[k]||'free';
+const key=(b,f,n)=>`b${b}-q${f}-x${n}`,st=k=>{const v=status[k]||'free';return v=='contract'?'sold':v};
+let PRICE={},CUR='UZS';
+const money=v=>{if(!v)return '';if(CUR=='USD')return '$'+Math.round(v).toLocaleString('ru-RU').replace(/\u00a0/g,' ');return v>=1e9?(v/1e9).toFixed(2).replace(/\.?0+$/,'').replace('.',',')+" mlrd so'm":v>=1e6?(v/1e6).toFixed(1).replace(/\.0$/,'').replace('.',',')+" mln so'm":Math.round(v).toLocaleString('ru-RU').replace(/\u00a0/g,' ')+" so'm"};
 const BRAND=`<a class="pill glass brand" href="#" aria-label="Siyovush House, bosh sahifa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 2l4 4-4 4-4-4zM12 14l4 4-4 4-4-4zM2 12l4-4 4 4-4 4zM14 12l4-4 4 4-4 4z"/></svg><span>Siyovush House</span></a>`;
 const CHV='<svg class="dd-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',CHK='<svg class="dd-k" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const sel=(id,label,opts,val)=>{const c=opts.find(o=>o[0]==val)||opts[0];return `<div class="dd pill glass" data-dd="${id}"><select id="${id}" aria-hidden="true" tabindex="-1" hidden>${opts.map(o=>`<option value="${o[0]}"${o[0]==val?' selected':''}>${o[1]}</option>`).join('')}</select><button type="button" class="dd-b" aria-haspopup="listbox" aria-expanded="false" aria-label="${label}: ${c[1]}"><span>${c[1]}</span>${CHV}</button><ul class="dd-l" role="listbox" aria-label="${label}">${opts.map(o=>`<li role="option" data-o="${o[0]}" aria-selected="${o[0]==c[0]}" tabindex="-1"><span>${o[1]}</span>${CHK}</li>`).join('')}</ul></div>`};
@@ -317,8 +315,9 @@ const sel=(id,label,opts,val)=>{const c=opts.find(o=>o[0]==val)||opts[0];return 
 const legend=()=>`<div class="legend">${Object.values(ST).map(o=>`<span><i class="dot" style="background:${o.c}"></i>${o.t}</span>`).join('')}</div>`;
 
 /* ---------- data ---------- */
-function loadLocal(){try{return JSON.parse(localStorage.getItem('sb-status')||'{}')}catch(e){return {}}}
-function setStatus(k,v){status[k]=v;const l=loadLocal();l[k]=v;try{localStorage.setItem('sb-status',JSON.stringify(l))}catch(e){}}
+/* narx va holatlar: boshqaruv panelidan (siyovush.avvall.uz/api/config); ishlamasa status.json */
+const API=location.host=='siyovush.avvall.uz'?'/api/config':'https://siyovush.avvall.uz/api/config';
+function applyCfg(c){status={};PRICE={};CUR=c.currency=='USD'?'USD':'UZS';for(const [k,u] of Object.entries(c.units||{})){status[k]=u.s;if(u.p)PRICE[k]=u.p}}
 function count(b,f){const c={free:0,hold:0,sold:0};for(const q of (f?[f]:FLOORS))for(const a of P[b].apts)c[st(key(b,q,a.n))]++;return c}
 
 /* ---------- building ---------- */
@@ -382,7 +381,7 @@ function vFloor(b,f){
      ${pl.apts.map(a=>{const s=st(key(b,f,a.n)),p=cen(a);return `<span class="pill glass aptag" style="left:${p[0]*100}%;top:${p[1]*100}%"><i class="dot" style="background:${ST[s].c}"></i>${ar(a.area)} m²</span>`}).join('')}
    </div>`}</div>
    ${three?`<button class="pill glass ico rot l" data-rot="-1" aria-label="Chapga aylantirish">‹</button><button class="pill glass ico rot r" data-rot="1" aria-label="O'ngga aylantirish">›</button>`:''}</div>
-   <nav class="flist" aria-label="Xonadonlar">${pl.apts.map(a=>{const s=st(key(b,f,a.n));return `<a class="${s}" data-x="${a.n}" href="#b${b}-q${f}-x${a.n}"><i class="dot" style="background:${ST[s].c}"></i><span><b>${a.rooms} xonali · ${ar(a.area)} m²</b><small>${a.n}-xonadon · ${ST[s].t}</small></span></a>`}).join('')}</nav></div>`;
+   <nav class="flist" aria-label="Xonadonlar">${pl.apts.map(a=>{const s=st(key(b,f,a.n));return `<a class="${s}" data-x="${a.n}" href="#b${b}-q${f}-x${a.n}"><i class="dot" style="background:${ST[s].c}"></i><span><b>${a.rooms} xonali · ${ar(a.area)} m²</b><small>${a.n}-xonadon · ${ST[s].t}${s!='sold'&&PRICE[key(b,f,a.n)]?' · '+money(PRICE[key(b,f,a.n)]):''}</small></span></a>`}).join('')}</nav></div>`;
   if(sp)spin('f'+b,pl.apts.map(a=>{const s=st(key(b,f,a.n));return {id:b+'-'+a.n,cls:'ap '+s,at:`data-x="${a.n}" tabindex="0" role="link" aria-label="${a.n}-xonadon, ${a.rooms} xonali, ${ar(a.area)} m², ${ST[s].t}" fill="${ST[s].c}"`,tag:`<i class="dot" style="background:${ST[s].c}"></i>${ar(a.area)} m²`}}));
 }
 /* ---------- 144 kadrli aylanma ko'rinish ---------- */
@@ -553,7 +552,7 @@ function vApt(b,f,n){
      <div class="split" id="split" hidden role="slider" tabindex="0" aria-label="Solishtirish chizig'i" aria-valuemin="0" aria-valuemax="100"></div>
      <span class="pill glass cl" id="clA" hidden></span><span class="pill glass cl" id="clB" hidden></span>`:`<div class="empty"><div><b style="color:var(--ink);font-weight:500">360° sayr tayyorlanmoqda</b><br>Bu xonadon uchun panorama hali yuklanmagan.</div></div>`}</div>
    <header class="bar"><a class="pill glass ico" href="#b${b}-q${f}" aria-label="Qavatga qaytish">‹</a><button class="pill glass ico" id="clean" aria-label="Panellarni yashirish yoki ko'rsatish" aria-pressed="${document.body.classList.contains('clean')}">⤢</button>
-     <div class="pill glass info"><b>${a.rooms} xonali · ${ar(a.area)} m²</b><span class="x mute">${b}-blok · ${f}-qavat · ${n}-xonadon</span><span style="display:inline-flex;align-items:center;gap:6px"><i class="dot" style="background:${ST[s].c}"></i>${ST[s].t}</span></div>
+     <div class="pill glass info"><b>${a.rooms} xonali · ${ar(a.area)} m²</b><span class="x mute">${b}-blok · ${f}-qavat · ${n}-xonadon</span><span style="display:inline-flex;align-items:center;gap:6px"><i class="dot" style="background:${ST[s].c}"></i>${ST[s].t}</span>${s!='sold'&&PRICE[key(b,f,n)]?`<span class="x"><b>${money(PRICE[key(b,f,n)])}</b> · ${money(PRICE[key(b,f,n)]/a.area)} / m²</span>`:''}</div>
      <span class="sp"></span>
      ${t?`<div class="seg glass" id="rA" role="group" aria-label="Ta'mir holati">${REN.map(r=>`<button data-r="${r[0]}" class="${r[0]==V.ren?'on':''}">${r[1]}</button>`).join('')}</div>
      ${sel('cmp','Solishtirish',[['','Solishtirish'],...REN.map(r=>[r[0],r[1]+' bilan'])],V.ren2)}`:''}</header>
@@ -565,8 +564,8 @@ function vApt(b,f,n){
   PV=t?pano($('tour'),t,pts,a,Math.max(w,h)):null;if(PV)loadPano();
 }
 function loadPano(){
-  if(!PV)return;const d=PV.el.dataset.dir;PV.load(0,d+V.room+(PV.el.dataset.one?'':'_'+V.ren)+'.jpg?v=4');
-  const two=V.ren2&&V.ren2!=V.ren;if(two)PV.load(1,d+V.room+'_'+V.ren2+'.jpg?v=4');PV.cmp(two);
+  if(!PV)return;const d=PV.el.dataset.dir;PV.load(0,d+V.room+(PV.el.dataset.one?'':'_'+V.ren)+'.jpg?v=5');
+  const two=V.ren2&&V.ren2!=V.ren;if(two)PV.load(1,d+V.room+'_'+V.ren2+'.jpg?v=5');PV.cmp(two);
   document.querySelectorAll('#rA button').forEach(z=>z.classList.toggle('on',z.dataset.r==V.ren));
   document.querySelectorAll('[data-room]').forEach(z=>z.classList.toggle('on',z.dataset.room==V.room));
 }
@@ -629,12 +628,6 @@ function pano(el,t,pts,a,span){
   sp.addEventListener('keydown',e=>{if(e.key=='ArrowLeft'||e.key=='ArrowRight'){V.split=Math.max(.04,Math.min(.96,V.split+(e.key=='ArrowLeft'?-.03:.03)));ask()}});
   new ResizeObserver(ask).observe(cv);
   return {load,ask,cmp,el};
-}
-function vAdmin(){
-  const rows=[];
-  for(const b of BL)for(const q of FLOORS)rows.push(`<tr><td>${b}-blok</td><td>${q}</td>${[1,2,3,4,5,6].map(i=>{const a=P[b].apts.find(x=>x.n==i);if(!a)return '<td></td>';const k=key(b,q,a.n);return `<td><select data-k="${k}" aria-label="${b}-blok ${q}-qavat ${a.n}-xonadon">${Object.entries(ST).map(([v,o])=>`<option value="${v}"${st(k)==v?' selected':''}>${o.t}</option>`).join('')}</select></td>`}).join('')}</tr>`);
-  app.innerHTML=`<div class="page"><header class="bar"><a class="pill glass ico" href="#" aria-label="Bosh sahifa">‹</a>${BRAND}<span class="pill glass">Boshqaruv · o'zgarishlar faqat shu brauzerda saqlanadi</span></header>
-  <div class="adm glass"><table><thead><tr><th>Blok</th><th>Qavat</th>${[1,2,3,4,5,6].map(n=>`<th>${n}-x.</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div></div>`;
 }
 
 /* ---------- ko'cha 360: 15 nuqta, ko'chadan blok/qavat tanlash ---------- */
@@ -730,14 +723,14 @@ function vStreet(id){
 }
 /* ---------- router ---------- */
 function parse(){const h=location.hash.slice(1);let m;
-  if(h=='admin')return{admin:1};if(h=='parking')return{park:1};if(h=='aylana')return{ext:1};if(m=h.match(/^kocha(?:-(\w+))?$/))return{street:m[1]||''};
+  if(h=='parking')return{park:1};if(h=='aylana')return{ext:1};if(m=h.match(/^kocha(?:-(\w+))?$/))return{street:m[1]||''};
   if(m=h.match(/^b(?:lok-)?([123])(?:-q([1-9]))?(?:-x([1-6]))?$/))return{b:m[1],f:m[2]?+m[2]:null,x:m[3]?+m[3]:null};
   return{}}
 function render(){
   if(!P)return;PV=null;document.body.classList.remove('look');route=parse();let {b,f,x}=route;
   if(x&&!P[b].apts.some(a=>a.n==x))x=route.x=null;
   if(x&&!f)f=route.f=5;
-  if(route.admin)vAdmin();else if(route.street!==undefined)vStreet(route.street);else if(route.ext)vExt();else if(route.park)vPark();else if(f==1)vShop(b);else if(x)vApt(b,f,x);else if(f)vFloor(b,f);else{route.ext=1;if(b){S.extb=b}vExt()}
+  if(route.street!==undefined)vStreet(route.street);else if(route.ext)vExt();else if(route.park)vPark();else if(f==1)vShop(b);else if(x)vApt(b,f,x);else if(f)vFloor(b,f);else{route.ext=1;if(b){S.extb=b}vExt()}
 }
 app.addEventListener('click',e=>{
   const t=e.target,q=s=>t.closest(s);let z;
@@ -758,13 +751,12 @@ app.addEventListener('keydown',e=>{const z=e.target.closest('.hot,polygon.ap,.pt
 app.addEventListener('change',e=>{const t=e.target;
   if(t.id=='sb'){location.hash=t.value?('b'+t.value+(route.f?'-q'+route.f:'')):'';return}
   if(t.id=='sf'){location.hash=`b${route.b}-q${t.value}`;return}
-  if(t.id=='cmp'){V.ren2=t.value==V.ren?'':t.value;if(!V.ren2)t.value='';V.split=.5;loadPano();return}
-  const s=t.closest('select[data-k]');if(s)setStatus(s.dataset.k,s.value)});
+  if(t.id=='cmp'){V.ren2=t.value==V.ren?'':t.value;if(!V.ren2)t.value='';V.split=.5;loadPano();return}});
 app.addEventListener('input',e=>{if(e.target.id=='sun')sun()});
 app.addEventListener('pointerover',e=>{const z=e.target.closest('.flist a');document.querySelectorAll('polygon.ap').forEach(p=>p.classList.toggle('on',!!z&&(z.dataset.x?p.dataset.x==z.dataset.x:p.dataset.u==z.dataset.u)))});
 addEventListener('hashchange',render);addEventListener('resize',fit);
-Promise.all([fetch('plans.json').then(r=>r.json()),fetch('fl.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('status.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))])
- .then(([p,fl,s])=>{P=p;if(fl){FL=fl.views;PTS=fl.pts||{}}status=Object.assign({},s,loadLocal());render()})
+Promise.all([fetch('plans.json').then(r=>r.json()),fetch('fl.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch(API,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch('status.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(s=>({units:Object.fromEntries(Object.entries(s).map(([k,v])=>[k,{s:v}]))})).catch(()=>({})))])
+ .then(([p,fl,c])=>{P=p;if(fl){FL=fl.views;PTS=fl.pts||{}}applyCfg(c);render()})
  .catch(()=>{app.innerHTML='<div class="empty">Ma\'lumot yuklanmadi. Sahifani yangilang.</div>'});
 }
 </script>
