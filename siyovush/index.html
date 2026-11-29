@@ -553,8 +553,8 @@ function vApt(b,f,n){
   PV=t?pano($('tour'),t,pts,a,Math.max(w,h)):null;if(PV)loadPano();
 }
 function loadPano(){
-  if(!PV)return;const d=PV.el.dataset.dir;PV.load(0,d+V.room+(PV.el.dataset.one?'':'_'+V.ren)+'.jpg?v=2');
-  const two=V.ren2&&V.ren2!=V.ren;if(two)PV.load(1,d+V.room+'_'+V.ren2+'.jpg');PV.cmp(two);
+  if(!PV)return;const d=PV.el.dataset.dir;PV.load(0,d+V.room+(PV.el.dataset.one?'':'_'+V.ren)+'.jpg?v=3');
+  const two=V.ren2&&V.ren2!=V.ren;if(two)PV.load(1,d+V.room+'_'+V.ren2+'.jpg?v=3');PV.cmp(two);
   document.querySelectorAll('#rA button').forEach(z=>z.classList.toggle('on',z.dataset.r==V.ren));
   document.querySelectorAll('[data-room]').forEach(z=>z.classList.toggle('on',z.dataset.room==V.room));
 }
