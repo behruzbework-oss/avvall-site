@@ -100,6 +100,25 @@ h1,h2,h3,p{margin:0}
 .ap.sold{cursor:default;fill-opacity:.3}
 .aptag{position:absolute;transform:translate(-50%,-50%);pointer-events:none;height:26px;padding:0 9px;font-size:12px;gap:6px}
 .spin{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.xwrap{position:fixed;inset:0;background:#0d0f0e;overflow:hidden;touch-action:pan-y;user-select:none}
+.xs,.xv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xv{opacity:0;transition:opacity .12s,filter .5s ease}
+.xmove .xv{opacity:1;filter:blur(1.2px) saturate(1.05)}
+.xland .xv{opacity:0;filter:blur(6px);transition:opacity .35s ease,filter .35s ease}
+.xs{transition:filter .4s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.xland .xs{animation:xin .38s ease}
+@keyframes xin{from{filter:blur(5px);transform:scale(1.01)}to{filter:none;transform:none}}
+.xfade{position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(transparent,rgba(0,0,0,.35));pointer-events:none}
+.xar{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:0;color:#fff;z-index:5;transition:transform .2s,background .2s}
+.xar:hover{transform:translateY(-50%) scale(1.08)}.xar:active{transform:translateY(-50%) scale(.95)}
+.xar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xar.l{left:24px}.xar.r{right:24px}
+.xfoot{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--pad);display:flex;gap:8px;align-items:center;z-index:5}
+.x360 b{color:var(--gold);margin-right:4px}
+.xdots{display:flex;gap:10px;padding:0 14px}.xdots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer;transition:transform .2s,background .2s}
+.xdots button.on{background:var(--gold);transform:scale(1.3)}
+.xname{margin-left:auto}
+@media (max-width:760px){.xar{width:44px;height:44px}.xar.l{left:10px}.xar.r{right:10px}.xname{display:none}}
 .fbox.ext{position:fixed;inset:0;max-width:none;max-height:none;z-index:0}
 .fbox.ext img{width:100vw;height:100dvh;max-width:none;max-height:none;object-fit:cover}
 .fbox.ext .hint{bottom:28px}
@@ -277,12 +296,35 @@ function spin(name,items){
   };
   (SPD[name]?Promise.resolve(SPD[name]):fetch(`tt/${name}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>SPD[name]=d)).then(run).catch(()=>{S.nospin[name]=1;if($('fbox')===box)render()});
 }
-/* ---------- tashqi 360 aylanma ---------- */
+/* ---------- tashqi 360: 4 nuqta, video o'tish ---------- */
+const EXT={n:4,names:["Ko'cha burchagi","Hovli tomoni","G'arbiy burchak","Orqa tomon"],v:'1'};
 function vExt(){
-  app.innerHTML=`<div class="page"><header class="bar"><a class="pill glass ico" href="#" aria-label="Binoga qaytish">‹</a>${BRAND}
-    <div class="pill glass info"><b>Bino atrofida 360°</b><span class="x mute">Arxitektor modeli asosida</span></div></header>
-    <div class="fwrap"><div class="fview">${S.nospin.ext?'<div class="empty">360° aylanma tayyorlanmoqda.</div>':'<div class="fbox spin ext" id="fbox"></div>'}</div></div></div>`;
-  if(!S.nospin.ext)spin('ext',[]);
+  const N=EXT.n,v='?v='+EXT.v;let cur=S.extp||0,busy=false;
+  app.innerHTML=`<div class="xwrap"><img id="xs" class="xs" src="ext/s${cur}.webp${v}" alt="Siyovush House tashqi ko'rinishi">
+    <video id="xv" class="xv" muted playsinline preload="auto"></video><div class="xfade"></div>
+    <header class="bar"><a class="pill glass ico" href="#" aria-label="Binoga qaytish">‹</a>${BRAND}</header>
+    <button class="xar l glass" id="xl" aria-label="Chapga aylanish"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="xar r glass" id="xr" aria-label="O'ngga aylanish"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="xfoot"><span class="pill glass x360"><b>360°</b> ko'rish</span>
+      <div class="pill glass xdots" role="group" aria-label="Nuqtalar">${EXT.names.map((n,k)=>`<button data-xp="${k}" class="${k==cur?'on':''}" aria-label="${n}" title="${n}"></button>`).join('')}</div>
+      <span class="pill glass xname" id="xn">${EXT.names[cur]}</span></div></div>`;
+  const img=$('xs'),vid=$('xv');
+  for(let k=0;k<N;k++){const im=new Image();im.src=`ext/s${k}.webp${v}`}
+  const pre=[];for(let k=0;k<N;k++)for(const d of 'fr'){const x=document.createElement('link');x.rel='preload';x.as='video';x.href=`ext/${d}${k}.mp4${v}`;pre.push(x);document.head.appendChild(x)}
+  const mark=()=>{document.querySelectorAll('.xdots button').forEach((b,k)=>b.classList.toggle('on',k==cur));$('xn').textContent=EXT.names[cur]};
+  const go=dir=>{if(busy)return;busy=true;const to=(cur+dir+N)%N,clip=dir>0?`f${cur}`:`r${to}`;
+    vid.src=`ext/${clip}.mp4${v}`;vid.playbackRate=1;
+    const nxt=new Image();nxt.src=`ext/s${to}.webp${v}`;
+    vid.oncanplay=()=>{vid.oncanplay=null;vid.play().catch(()=>{});document.body.classList.add('xmove')};
+    vid.onended=()=>{cur=to;S.extp=cur;mark();const done=()=>{img.src=nxt.src;document.body.classList.remove('xmove');document.body.classList.add('xland');setTimeout(()=>{document.body.classList.remove('xland');vid.removeAttribute('src');vid.load();busy=false},380)};nxt.complete?done():nxt.onload=done};
+    vid.onerror=()=>{cur=to;S.extp=cur;img.src=nxt.src;mark();busy=false};
+    vid.load()};
+  $('xl').onclick=()=>go(-1);$('xr').onclick=()=>go(1);
+  document.querySelectorAll('.xdots button').forEach(b=>b.onclick=()=>{const t=+b.dataset.xp;if(t==cur||busy)return;const d=((t-cur+N)%N)<=N/2?1:-1;const step=()=>{if(cur==t)return;go(d);const w=setInterval(()=>{if(!busy){clearInterval(w);step()}},60)};step()});
+  let sx=null;const wrap=document.querySelector('.xwrap');
+  wrap.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;sx=e.clientX});
+  wrap.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50)go(dx<0?1:-1)});
+  onkeydown=e=>{if(!route.ext)return;if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1)};
 }
 /* ---------- 1-qavat: do'konlar (konseptual) ---------- */
 function vShop(b){
