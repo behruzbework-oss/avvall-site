@@ -222,7 +222,7 @@ function vHome(b){
       <svg viewBox="0 0 2048 1152">${hot?(b?`<path class="dim" fill-rule="evenodd" d="M0 0H2048V1152H0Z M${P[b].hot.map(p=>p.join(' ')).join(' L')}Z"/>`:'')+BL.map(x=>`<polygon class="hot${x==b?' sel':''}" data-b="${x}" tabindex="0" role="link" aria-label="${x}-blok" points="${P[x].hot.map(p=>p.join(',')).join(' ')}"/>`).join(''):''}</svg></div>
     <div class="shade"></div><div id="chips">${hot?BL.map(x=>`<a class="pill glass chip${b?' off':''}" data-b="${x}" href="#b${x}"><i>${x}</i>blok</a>`).join(''):''}</div></div>
   <header class="bar">${BRAND}${sel('sb','Blok',[['','Blokni tanlang'],...BL.map(x=>[x,x+'-blok'])],b||'')}
-    <a class="pill glass" href="#parking">Parking</a><span class="sp"></span>
+    <a class="pill glass" href="#parking">Parking</a><a class="pill glass" href="#aylana">360° aylanma</a><span class="sp"></span>
     <label class="pill glass time" title="Kun vaqti"><output id="sunv">13:00</output><input type="range" id="sun" min="6" max="21" step="0.25" value="${S.sun||13}" aria-label="Kun vaqti"></label></header>
   ${b?`<aside class="side glass" id="side"><div class="hd"><h2>${b}-blok</h2><a class="pill glass ico" href="#" aria-label="Yopish" style="height:32px;width:32px">×</a></div>
     <p class="note">${c.free} bo'sh · ${c.hold} bron · ${c.sold} sotilgan</p>${legend()}${board(b)}
@@ -273,6 +273,13 @@ function spin(name,items){
     box.addEventListener('keydown',e=>{if(e.key=='ArrowLeft'||e.key=='ArrowRight'){Tg+=e.key=='ArrowLeft'?-6:6;go()}});
   };
   (SPD[name]?Promise.resolve(SPD[name]):fetch(`tt/${name}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>SPD[name]=d)).then(run).catch(()=>{S.nospin[name]=1;if($('fbox')===box)render()});
+}
+/* ---------- tashqi 360 aylanma ---------- */
+function vExt(){
+  app.innerHTML=`<div class="page"><header class="bar"><a class="pill glass ico" href="#" aria-label="Binoga qaytish">‹</a>${BRAND}
+    <div class="pill glass info"><b>Bino atrofida 360°</b><span class="x mute">Arxitektor modeli asosida</span></div></header>
+    <div class="fwrap"><div class="fview">${S.nospin.ext?'<div class="empty">360° aylanma tayyorlanmoqda.</div>':'<div class="fbox spin ext" id="fbox"></div>'}</div></div></div>`;
+  if(!S.nospin.ext)spin('ext',[]);
 }
 /* ---------- 1-qavat: do'konlar (konseptual) ---------- */
 function vShop(b){
@@ -405,14 +412,14 @@ function vAdmin(){
 
 /* ---------- router ---------- */
 function parse(){const h=location.hash.slice(1);let m;
-  if(h=='admin')return{admin:1};if(h=='parking')return{park:1};
+  if(h=='admin')return{admin:1};if(h=='parking')return{park:1};if(h=='aylana')return{ext:1};
   if(m=h.match(/^b(?:lok-)?([123])(?:-q([1-9]))?(?:-x([1-6]))?$/))return{b:m[1],f:m[2]?+m[2]:null,x:m[3]?+m[3]:null};
   return{}}
 function render(){
   if(!P)return;PV=null;document.body.classList.remove('look');route=parse();let {b,f,x}=route;
   if(x&&!P[b].apts.some(a=>a.n==x))x=route.x=null;
   if(x&&!f)f=route.f=5;
-  if(route.admin)vAdmin();else if(route.park)vPark();else if(f==1)vShop(b);else if(x)vApt(b,f,x);else if(f)vFloor(b,f);else vHome(b);
+  if(route.admin)vAdmin();else if(route.ext)vExt();else if(route.park)vPark();else if(f==1)vShop(b);else if(x)vApt(b,f,x);else if(f)vFloor(b,f);else vHome(b);
 }
 app.addEventListener('click',e=>{
   const t=e.target,q=s=>t.closest(s);let z;
