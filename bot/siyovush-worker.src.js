@@ -1,8 +1,8 @@
-// siyovush.avvall.uz — Siyovush House showroom + yashirin boshqaruv paneli.
+// siyovushhouse.uz — Siyovush House showroom (eski siyovush.avvall.uz va www. shu yerga 301) + yashirin boshqaruv paneli.
 // Statik fayllar avvall.uz/siyovush/ (GitHub Pages) dan proxy qilinadi.
 // Narx va holatlar D1 da (env.DB = avvall-bot-db, bot bilan umumiy): sr_config (project='siyovush').
 // Kirish: alohida Telegram bot (secret SV_BOT_TOKEN) /admin -> bir martalik havola /k/<token> (15 daq) -> 7 kunlik sessiya cookie.
-// Bot webhook'i o'zi ulanadi: siyovush.avvall.uz ga birinchi so'rovda setWebhook (token o'zgarsa qayta).
+// Bot webhook'i o'zi ulanadi: siyovushhouse.uz ga birinchi so'rovda setWebhook (token o'zgarsa qayta).
 // Egasi = AVVALL jamoasidagi owner/admin; u botda mijoz xodimlarini qo'shadi/o'chiradi (sv_admins).
 // /boshqaruv sessiyasiz 404 qaytaradi: oddiy foydalanuvchi panel borligini ham ko'rmaydi.
 // Bu fayl manba; Cloudflare'ga build-siyovush-worker.py yig'gan siyovush-site-worker.js qo'yiladi.
@@ -10,7 +10,8 @@ const ORIGIN = 'https://avvall.uz/siyovush';
 const PROJECT = 'siyovush';
 const FLOORS = [2, 3, 4, 5, 6, 7, 8, 9];
 const STATUS = ['free', 'hold', 'contract', 'sold'];
-const CORS_OK = ['https://avvall.uz', 'https://www.avvall.uz', 'https://siyovush.avvall.uz'];
+const MAIN = 'https://siyovushhouse.uz';
+const CORS_OK = ['https://avvall.uz', 'https://www.avvall.uz', MAIN, 'https://www.siyovushhouse.uz', 'https://siyovush.avvall.uz'];
 const ADMIN_HTML = /*ADMIN_HTML*/'';
 
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -202,7 +203,7 @@ async function kvget(env, k) { const r = await env.DB.prepare('SELECT v FROM sv_
 async function kvset(env, k, v) { await env.DB.prepare('INSERT INTO sv_kv(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v').bind(k, v).run(); }
 let hookOk = false;
 async function ensureHook(env, origin) {
-  if (hookOk || !TOK(env) || origin !== 'https://siyovush.avvall.uz') return;
+  if (hookOk || !TOK(env) || origin !== MAIN) return;
   const want = await sha('hook:' + TOK(env) + origin);
   if ((await kvget(env, 'hook')) === want) { hookOk = true; return; }
   const r = await tg(env, 'setWebhook', { url: origin + '/tg', secret_token: await hookSecret(env), allowed_updates: ['message', 'callback_query'], drop_pending_updates: true });
@@ -218,7 +219,7 @@ async function sendLink(env, chat, uid) {
   await env.DB.prepare('DELETE FROM sv_tokens WHERE exp<?').bind(now()).run();
   return tg(env, 'sendMessage', { chat_id: chat, parse_mode: 'HTML', protect_content: true, disable_web_page_preview: true,
     text: "🏗 <b>Siyovush House boshqaruvi</b>\n\nXonadon narxlari va holatlari: sotuvda, bron, shartnoma, sotilgan.\nHavola <b>15 daqiqa</b> ishlaydi va <b>bir marta</b> ochiladi. Hech kimga yubormang.",
-    reply_markup: { inline_keyboard: [[{ text: '🔓 Panelni ochish', url: 'https://siyovush.avvall.uz/k/' + tok }]] } });
+    reply_markup: { inline_keyboard: [[{ text: '🔓 Panelni ochish', url: MAIN + '/k/' + tok }]] } });
 }
 async function adminList(env, chat) {
   const rows = (await env.DB.prepare('SELECT a.id, u.name, u.username FROM sv_admins a LEFT JOIN users u ON u.id=a.id ORDER BY u.name').all()).results;
@@ -284,6 +285,9 @@ export default {
       try { await onUpdate(env, await req.json()); } catch (e) { console.log('tg err', e.stack); }
       return new Response('ok');
     }
+    // Asosiy domen: eski manzillar va www yangi domenga doimiy yo'naltiriladi
+    if (url.hostname === 'siyovush.avvall.uz' || url.hostname === 'www.siyovushhouse.uz')
+      return Response.redirect(MAIN + p + url.search, 301);
     if (TOK(env) && ctx) ctx.waitUntil(schema(env).then(() => ensureHook(env, url.origin)).catch(e => console.log('hook', e.stack)));
     if (p.startsWith('/api/')) {
       try { return await api(req, env, url); } catch (e) { console.log('api', e.stack); return json({ ok: false, err: 'server' }, 500); }
