@@ -169,6 +169,7 @@ html{-webkit-tap-highlight-color:transparent}
 .xwrap.mob{display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;touch-action:pan-y}
 .mob .xview{position:relative;flex:0 0 auto;height:min(50dvh,calc(100vw*1.1));overflow:hidden;border-radius:0 0 26px 26px;background:#0d0f0e}
 .mob .xview .xbg{inset:-30px}
+.mob .xbg{display:none}.mob .xmode .xs,.mob .xland .xv{filter:none}.mob .xland .xs{animation:none}.mob .xs{transition:opacity .2s ease}
 .mob .xvtop,.mob .xvbot{position:absolute;left:0;right:0;pointer-events:none;z-index:2}
 .mob .xvtop{top:0;height:96px;background:linear-gradient(rgba(0,0,0,.45),transparent)}
 .mob .xvbot{bottom:0;height:120px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
@@ -198,7 +199,6 @@ html{-webkit-tap-highlight-color:transparent}
 .xgo2.off{opacity:.35;pointer-events:none}.xgo2 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .xhint{font-size:13px;color:var(--mute);line-height:1.5;margin:0}
 .xfl.pin{fill:rgba(217,182,115,.5);stroke:#fff;pointer-events:auto}
-}
 
 .xv{opacity:0;transition:opacity .12s,filter .5s ease}
 .xmove .xv{opacity:1}
@@ -415,7 +415,8 @@ const EXT={n:4,park:{"0":[[[930.7,783.4],[995.5,773.2],[1294.5,778.1],[1309.5,79
   poly:{"0":{"3":[[1152,222],[1152,242],[1190,250],[1192,656],[1230,656],[1230,760],[1240,748],[1268,748],[1270,756],[1422,738],[1422,728],[1442,718],[1442,672],[1456,668],[1454,628],[1478,624],[1476,608],[1454,606],[1454,580],[1478,576],[1476,562],[1454,560],[1454,532],[1478,530],[1476,516],[1454,512],[1454,484],[1478,482],[1476,468],[1454,464],[1454,438],[1478,434],[1476,422],[1454,416],[1454,392],[1478,388],[1476,372],[1454,368],[1454,344],[1478,340],[1476,324],[1452,318],[1452,302],[1504,296],[1502,258],[1508,254],[1428,234],[1304,236],[1302,228],[1210,208]],"1":[[1180,204],[1146,198],[1144,178],[962,140],[804,172],[782,172],[776,164],[726,160],[726,192],[622,214],[622,684],[614,686],[622,704],[622,784],[828,814],[912,800],[930,802],[940,780],[964,774],[1166,770],[1228,760],[1228,690],[1234,672],[1228,670],[1228,656],[1198,654],[1198,554],[1190,552],[1190,536],[1198,534],[1198,350],[1192,348],[1192,332],[1198,330],[1194,298],[1200,252],[1150,242],[1150,222]]},"1":{"3":[[1048,264],[968,250],[864,264],[874,278],[872,300],[836,298],[836,668],[816,670],[834,672],[834,726],[872,726],[874,736],[878,730],[896,730],[898,738],[904,730],[924,724],[944,724],[946,740],[1016,734],[1018,672],[1032,670],[1028,294],[1052,286],[1042,284],[1042,268]],"1":[[1050,256],[1064,264],[1064,284],[1020,296],[1020,652],[1014,654],[1020,670],[1020,728],[1142,746],[1198,746],[1200,752],[1274,750],[1280,756],[1400,764],[1554,744],[1554,680],[1560,664],[1554,662],[1554,648],[1538,646],[1538,268],[1506,262],[1504,236],[1458,238],[1454,246],[1334,246],[1334,224],[1326,218],[1246,200],[1152,214],[1150,228],[1092,236],[1084,252]],"2":[[822,262],[792,258],[788,244],[750,240],[746,222],[658,208],[574,228],[574,258],[532,252],[500,258],[444,256],[442,264],[418,268],[418,282],[408,286],[410,736],[540,754],[640,748],[658,742],[688,742],[710,754],[714,738],[748,738],[764,744],[840,740],[838,728],[832,726],[834,296],[808,288],[808,270]]},"2":{"3":[[688,210],[612,226],[610,244],[592,242],[592,222],[546,216],[518,224],[462,220],[382,240],[382,252],[374,254],[374,278],[442,290],[442,308],[420,314],[416,330],[442,336],[442,360],[418,364],[416,380],[442,384],[442,410],[424,412],[416,428],[442,432],[442,460],[418,464],[416,478],[442,482],[442,510],[420,514],[416,528],[442,532],[442,560],[418,562],[416,576],[442,582],[442,608],[418,610],[416,628],[442,632],[446,728],[458,742],[478,740],[480,748],[508,748],[548,758],[566,758],[568,750],[594,750],[596,762],[664,770],[664,760],[672,758],[674,232],[688,228]],"2":[[660,188],[672,194],[676,204],[690,208],[690,228],[676,232],[674,772],[768,790],[774,784],[828,786],[830,798],[946,810],[1052,804],[1190,780],[1190,220],[1172,216],[1174,198],[1150,194],[1148,184],[1130,180],[1080,184],[1078,168],[970,144],[918,144],[904,140],[902,130],[876,124],[696,164],[690,182]]},"3":{"3":[[1314,246],[1232,228],[1232,210],[1260,190],[1162,166],[1162,148],[1022,114],[864,148],[862,168],[754,190],[782,210],[780,228],[696,246],[696,752],[708,754],[710,764],[764,768],[822,782],[910,794],[956,790],[1022,800],[1084,792],[1116,794],[1168,780],[1196,782],[1216,772],[1248,772],[1254,760],[1282,760],[1284,766],[1298,764],[1300,754],[1316,752]],"1":[[480,244],[472,262],[454,264],[478,280],[478,296],[450,302],[448,636],[422,640],[422,650],[416,652],[422,668],[422,718],[434,720],[436,728],[466,722],[472,732],[498,730],[508,738],[576,746],[578,738],[628,742],[632,754],[692,760],[694,246],[748,234],[670,222],[624,228],[616,222],[586,220]],"2":[[1510,234],[1402,208],[1366,212],[1364,220],[1318,222],[1290,214],[1234,222],[1240,230],[1316,246],[1320,762],[1322,750],[1362,748],[1364,758],[1460,746],[1462,736],[1480,736],[1482,742],[1484,732],[1510,732],[1510,286],[1504,284],[1504,268],[1530,252],[1514,248]]}}};
 function vExt(){
   const N=EXT.n,v='?v='+EXT.v;let cur=S.extp||0,md=S.extm??1,busy=false,blk=S.extb||null;
-  const L=(p,m)=>`ext/L${p}${m}.mp4${v}`,PO=(p,m)=>`ext/P${p}${m}.webp${v}`;
+  const SM=innerWidth<=760||matchMedia('(hover:none) and (max-width:1100px)').matches?'m':'';/* telefon: 720p videolar */
+  const L=(p,m)=>`ext/L${p}${m}${SM}.mp4${v}`,PO=(p,m)=>`ext/P${p}${m}.webp${v}`;
   const MW=()=>EXTTR[''+cur+md]||[1,0,0,0,1,0],tp=(x,y)=>{const w=MW();return [w[0]*x+w[1]*y+w[2],w[3]*x+w[4]*y+w[5]]};
   const hots=()=>{const P=EXT.poly[cur]||{},F=EXTFL[cur]||{},w=MW();return `<g transform="matrix(${w[0]},${w[3]},${w[1]},${w[4]},${w[2]},${w[5]})">`+Object.keys(P).map(b=>`<g class="xb${b==blk?' sel':''}" data-xb="${b}"><polygon class="xhot" data-xb="${b}" tabindex="0" role="button" aria-label="${b}-blok" points="${P[b].map(q=>q.join(',')).join(' ')}"/>${Object.keys(F[b]||{}).map(f=>F[b][f].map(pl=>`<polygon class="xfl" data-xb="${b}" data-f="${f}" role="link" aria-label="${b}-blok, ${f}-qavat" points="${pl.map(q=>q.join(',')).join(' ')}"/>`).join('')).join('')}</g>`).join('')+(((EXT.park||{})[cur]||[]).map(pl=>`<polygon class="xpk" role="link" tabindex="0" aria-label="Yer osti parking" points="${pl.map(q=>q.join(',')).join(' ')}"/>`).join(''))+'</g>'};
   const tags=()=>{const P=EXT.poly[cur]||{};return Object.keys(P).map(b=>{const q=P[b].map(p=>tp(p[0],p[1]));let x=0,t=1e9;for(const p of q){x+=p[0];t=Math.min(t,p[1])}x/=q.length;return `<button class="pill glass chip xtag" data-xb="${b}" style="left:${x/19.2}%;top:${(t+90)/10.8}%"><i>${b}</i>blok</button>`}).join('')+((EXT.park||{})[cur]||[]).map(pl=>{const q=pl.map(p=>tp(p[0],p[1]));let x=0,y=0;for(const p of q){x+=p[0];y=Math.max(y,p[1])}x/=q.length;return `<a class="pill glass chip xtag xpt" href="#parking" style="left:${x/19.2}%;top:${(y+34)/10.8}%"><i>P</i>Parking</a>`}).join('')};
@@ -476,8 +477,8 @@ function vExt(){
   bind();side();clampT();document.querySelectorAll('.xblk button').forEach(b=>b.onclick=()=>pick(b.dataset.xb==blk?null:b.dataset.xb));
   const CV='?v=3',cache={},getU=u=>cache[u]||u;
   const pre=u=>{if(u in cache)return;cache[u]=null;fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{cache[u]=URL.createObjectURL(b)}).catch(()=>{delete cache[u]})};
-  const clipU=c=>`ext/${c}.mp4${CV}`;
-  const warm=()=>{const nx=(cur+1)%N,pv=(cur+N-1)%N;[clipU('f'+cur),clipU('r'+pv),L(nx,md),L(pv,md)].forEach(pre);[nx,pv].forEach(k=>{const im=new Image();im.src=PO(k,md)})};
+  const clipU=c=>`ext/${c}${SM}.mp4${CV}`;
+  const warm=()=>{const nx=(cur+1)%N,pv=(cur+N-1)%N;(mob?[clipU('f'+cur),clipU('r'+pv)]:[clipU('f'+cur),clipU('r'+pv),L(nx,md),L(pv,md)]).forEach(pre);[nx,pv].forEach(k=>{const im=new Image();im.src=PO(k,md)})};
   const warmAll=()=>{for(let k=0;k<N;k++){pre(clipU('f'+k));pre(clipU('r'+k))}};
   warm();if(!mob)setTimeout(warmAll,2500);
   const tint=()=>{const t=$('xtint');if(t)t.dataset.m=md};tint();
@@ -485,7 +486,7 @@ function vExt(){
   /* ikki qatlamli loop: A ko'rinib turadi, B keyingisini oldindan yuklaydi */
   const layer=()=>{const a=$('xa'),b=$('xb');return [a,b]};
   const prep=(p,m)=>{const [a,b]=layer();b.poster=PO(p,m);b.src=getU(L(p,m));b.load();return b};
-  const show=(b,done)=>{const [a]=layer();b.play().catch(()=>{});b.classList.remove('hid');a.classList.add('hid');a.pause();a.id='xb';b.id='xa';$('xbg').style.backgroundImage=`url(${b.poster})`;done&&done()};
+  const show=(b,done)=>{const [a]=layer();b.play().catch(()=>{});b.classList.remove('hid');a.classList.add('hid');a.pause();if(mob){a.removeAttribute('src');a.removeAttribute('poster');a.load()}a.id='xb';b.id='xa';$('xbg').style.backgroundImage=`url(${b.poster})`;done&&done()};
   let queue=0,pendM=null;
   const after=()=>{busy=false;warm();if(pendM!=null){const m=pendM;pendM=null;setMode(m);return}if(queue){const q=queue;queue=0;go(q)}};
   const go=dir=>{if(busy){queue=dir;return}busy=true;const to=(cur+dir+N)%N,c=dir>0?`f${cur}`:`r${to}`;document.body.classList.add('xgo');
@@ -497,7 +498,8 @@ function vExt(){
     vid.src=getU(clipU(c));vid.load();
     if(vid.readyState>=2)st();else vid.oncanplay=()=>{vid.oncanplay=null;st()}};
   $('xl').onclick=()=>go(1);$('xr').onclick=()=>go(-1);
-  const setMode=m=>{if(busy){pendM=m;document.querySelectorAll('.xmodes button').forEach(b=>b.classList.toggle('on',+b.dataset.xm==m));return}if(m==md)return;md=m;S.extm=md;mark();tint();busy=true;const nb=prep(cur,md);let ok=false;
+  const setMode=m=>{if(mob&&!document.body.classList.contains('xgo')){if(m==md)return;md=m;S.extm=md;pendM=null;mark();tint();const nb=prep(cur,md);show(nb,()=>{redraw();warm()});return}
+    if(busy){pendM=m;document.querySelectorAll('.xmodes button').forEach(b=>b.classList.toggle('on',+b.dataset.xm==m));return}if(m==md)return;md=m;S.extm=md;mark();tint();busy=true;const nb=prep(cur,md);let ok=false;
     const fin=()=>{if(ok)return;ok=true;nb.oncanplay=nb.onplaying=null;show(nb,()=>{redraw();after()})};
     nb.oncanplay=fin;nb.onplaying=fin;nb.play().catch(()=>{});setTimeout(fin,1200)};
   document.querySelectorAll('.xmodes button').forEach(b=>b.onclick=()=>setMode(+b.dataset.xm));
