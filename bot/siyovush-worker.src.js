@@ -57,7 +57,9 @@ function normalize(c, U) {
   for (const k of Object.keys(U)) {
     const u = c?.units?.[k] || {};
     const s = STATUS.includes(u.s) ? u.s : 'free', p = num(u.p, 1, 1e13);
-    if (s !== 'free' || p !== null) out.units[k] = { s, p };
+    const n = String(u.n ?? '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, 300) || null; // ichki izoh (mijoz, telefon) — saytga chiqmaydi
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(u.d || '') ? u.d : null; // bron muddati
+    if (s !== 'free' || p !== null || n || d) out.units[k] = { s, p, n, d: s === 'hold' ? d : null };
   }
   return out;
 }
@@ -90,11 +92,13 @@ function diff(a, b) {
   if (a.showPrice !== b.showPrice) ch.push(b.showPrice ? "narxlar saytda ko'rinadi" : 'narxlar yashirildi');
   const keys = new Set([...Object.keys(a.units), ...Object.keys(b.units)]);
   for (const k of [...keys].sort()) {
-    const x = a.units[k] || { s: 'free', p: null }, y = b.units[k] || { s: 'free', p: null };
+    const x = a.units[k] || { s: 'free', p: null, n: null, d: null }, y = b.units[k] || { s: 'free', p: null, n: null, d: null };
     const m = k.match(/^b(\d+)-q(\d+)-x(\d+)$/), name = `${m[1]}-blok ${m[2]}-q. ${m[3]}-x.`;
     const parts = [];
     if (x.s !== y.s) parts.push(SNAME[y.s]);
-    if (x.p !== y.p) parts.push(y.p === null ? "narx o'chirildi" : 'narx ' + y.p.toLocaleString('ru-RU'));
+    if ((x.p ?? null) !== (y.p ?? null)) parts.push(y.p == null ? "narx o'chirildi" : 'narx ' + y.p.toLocaleString('ru-RU'));
+    if ((x.d ?? null) !== (y.d ?? null) && y.d) parts.push('bron ' + y.d.split('-').reverse().join('.') + ' gacha');
+    if ((x.n ?? null) !== (y.n ?? null)) parts.push(y.n ? 'izoh: ' + y.n : "izoh o'chirildi");
     if (parts.length) ch.push(name + ': ' + parts.join(', '));
   }
   return ch;
@@ -108,7 +112,7 @@ async function api(req, env, url) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: { ...cors, 'access-control-allow-methods': 'GET' } });
     const { c, at } = await getConfig(env);
     const pub = { currency: c.currency, showPrice: c.showPrice, at, units: {} };
-    for (const [k, u] of Object.entries(c.units)) pub.units[k] = { s: u.s, p: c.showPrice ? u.p : null };
+    for (const [k, u] of Object.entries(c.units)) if (u.s !== 'free' || (c.showPrice && u.p)) pub.units[k] = { s: u.s, p: c.showPrice ? u.p : null };
     return json(pub, 200, { ...cors, 'cache-control': 'public, max-age=15' });
   }
   if (p === '/api/admin/login' && req.method === 'POST') {
@@ -138,10 +142,33 @@ async function api(req, env, url) {
     if (p === '/api/admin/state' && req.method === 'GET') {
       const { c, at } = await getConfig(env);
       const u = await env.DB.prepare('SELECT name FROM users WHERE id=?').bind(uid).first();
-      const lg = (await env.DB.prepare('SELECT l.at, l.what, u.name FROM sv_log l LEFT JOIN users u ON u.id=l.uid ORDER BY l.id DESC LIMIT 40').all()).results;
+      const lg = (await env.DB.prepare('SELECT l.at, l.what, u.name FROM sv_log l LEFT JOIN users u ON u.id=l.uid ORDER BY l.id DESC LIMIT 300').all()).results;
       return json({ ok: true, me: u?.name || String(uid), config: c, at, units: await units(), log: lg });
     }
     if (!sameOrigin(req)) return json({ ok: false }, 403);
+    // Bir yoki bir nechta xonadonni o'zgartirish: boshqa sotuvchilarning bir vaqtdagi o'zgarishlari yo'qolmaydi (updated_at bo'yicha CAS, 4 urinish)
+    if (p === '/api/admin/patch' && req.method === 'POST') {
+      const raw = await req.text();
+      if (raw.length > 100000) return json({ ok: false, err: 'big' }, 413);
+      let body; try { body = JSON.parse(raw); } catch { return json({ ok: false, err: 'invalid' }, 400); }
+      const U = await units();
+      for (let i = 0; i < 4; i++) {
+        const cur = await getConfig(env), next = JSON.parse(JSON.stringify(cur.c));
+        if (body?.currency !== undefined) next.currency = body.currency;
+        if (body?.showPrice !== undefined) next.showPrice = !!body.showPrice;
+        for (const [k, v] of Object.entries(body?.units || {})) if (U[k] && v && typeof v === 'object') next.units[k] = { ...(next.units[k] || { s: 'free', p: null, n: null, d: null }), ...v };
+        const c = normalize(next, U), ch = diff(cur.c, c);
+        if (!ch.length) return json({ ok: true, config: c, at: cur.at, changed: 0 });
+        const at = Math.max(now(), (cur.at || 0) + 1);
+        await env.DB.prepare('INSERT OR IGNORE INTO sr_config(project,json,updated_at,updated_by) VALUES(?,?,?,?)').bind(PROJECT, '{}', 0, uid).run();
+        const r = await env.DB.prepare('UPDATE sr_config SET json=?, updated_at=?, updated_by=? WHERE project=? AND IFNULL(updated_at,0)=?').bind(JSON.stringify(c), at, uid, PROJECT, cur.at || 0).run();
+        if (!r?.meta || r.meta.changes === 1) {
+          for (const line of ch) await log(env, uid, line);
+          return json({ ok: true, config: c, at, changed: ch.length });
+        }
+      }
+      return json({ ok: false, err: 'busy' }, 409);
+    }
     if (p === '/api/admin/config' && req.method === 'PUT') {
       const raw = await req.text();
       if (raw.length > 100000) return json({ ok: false, err: 'big' }, 413);
@@ -154,7 +181,7 @@ async function api(req, env, url) {
       const at = now();
       await env.DB.prepare('INSERT INTO sr_config(project,json,updated_at,updated_by) VALUES(?,?,?,?) ON CONFLICT(project) DO UPDATE SET json=excluded.json, updated_at=excluded.updated_at, updated_by=excluded.updated_by')
         .bind(PROJECT, JSON.stringify(c), at, uid).run();
-      for (let i = 0; i < ch.length; i += 6) await log(env, uid, ch.slice(i, i + 6).join('; '));
+      for (const line of ch) await log(env, uid, line);
       return json({ ok: true, config: c, at, changed: ch.length });
     }
     return json({ ok: false }, 404);
