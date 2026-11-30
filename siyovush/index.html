@@ -7,6 +7,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Siyovush House turar joy majmuasi: bloklar, qavatlar va xonadonlar.">
 <meta name="theme-color" content="#161a18">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@200;300;400;500;600&display=swap" rel="stylesheet">
@@ -33,6 +37,8 @@ h1,h2,h3,p{margin:0}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(22,27,24,.92)}}
 .pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;white-space:nowrap}
 .ico{width:40px;padding:0;justify-content:center;font-size:17px}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.brand .mk,.xmlogo .mk{width:20px;height:20px;color:var(--gold)}
 .dd{position:relative;padding:0;overflow:visible}
 .dd-b{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 12px 0 15px;border-radius:999px;color:inherit;font:inherit;background:none;border:0;cursor:pointer}
 .dd-c{width:16px;height:16px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.2,.7,.2,1),stroke .2s}
@@ -245,7 +251,7 @@ html{-webkit-tap-highlight-color:transparent}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);background:#0d100f;transition:opacity .4s;pointer-events:none}
 .split{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;cursor:ew-resize;z-index:4;touch-action:none}
 .split::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.5)}
-.split::after{content:"‹ ›";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#161a18;display:grid;place-items:center;font-weight:600;letter-spacing:2px}
+.split::after{content:"";background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23161a18' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E");background-size:22px;background-repeat:no-repeat;background-position:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background-color:#fff;color:#161a18;display:grid;place-items:center;font-weight:600;letter-spacing:2px}
 .cl{position:absolute;top:64px;z-index:4;height:28px;padding:0 10px;font-size:12px;pointer-events:none}
 .tb{position:fixed;z-index:25;left:var(--pad);right:var(--pad);bottom:var(--pad);display:flex;gap:8px;align-items:flex-end;pointer-events:none}
 .tb>*{pointer-events:auto}
@@ -299,7 +305,8 @@ const $=id=>document.getElementById(id),app=$('app');
 const key=(b,f,n)=>`b${b}-q${f}-x${n}`,st=k=>{const v=status[k]||'free';return v=='contract'?'sold':v};
 let PRICE={},CUR='UZS';
 const money=v=>{if(!v)return '';if(CUR=='USD')return '$'+Math.round(v).toLocaleString('ru-RU').replace(/\u00a0/g,' ');return v>=1e9?(v/1e9).toFixed(2).replace(/\.?0+$/,'').replace('.',',')+" mlrd so'm":v>=1e6?(v/1e6).toFixed(1).replace(/\.0$/,'').replace('.',',')+" mln so'm":Math.round(v).toLocaleString('ru-RU').replace(/\u00a0/g,' ')+" so'm"};
-const BRAND=`<a class="pill glass brand" href="#" aria-label="Siyovush House, bosh sahifa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 2l4 4-4 4-4-4zM12 14l4 4-4 4-4-4zM2 12l4-4 4 4-4 4zM14 12l4-4 4 4-4 4z"/></svg><span>Siyovush House</span></a>`;
+const IC={b:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>',f:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>',x:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>',full:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/></svg>'};
+const BRAND=`<a class="pill glass brand" href="#" aria-label="Siyovush House, bosh sahifa"><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20.5V3.5h15v6.5h-8v10.5z"/><path d="M4.5 8.5h7M4.5 13.5h7M15.5 3.5v6.5" opacity=".55"/></svg><span>Siyovush House</span></a>`;
 const CHV='<svg class="dd-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',CHK='<svg class="dd-k" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const sel=(id,label,opts,val)=>{const c=opts.find(o=>o[0]==val)||opts[0];return `<div class="dd pill glass" data-dd="${id}"><select id="${id}" aria-hidden="true" tabindex="-1" hidden>${opts.map(o=>`<option value="${o[0]}"${o[0]==val?' selected':''}>${o[1]}</option>`).join('')}</select><button type="button" class="dd-b" aria-haspopup="listbox" aria-expanded="false" aria-label="${label}: ${c[1]}"><span>${c[1]}</span>${CHV}</button><ul class="dd-l" role="listbox" aria-label="${label}">${opts.map(o=>`<li role="option" data-o="${o[0]}" aria-selected="${o[0]==c[0]}" tabindex="-1"><span>${o[1]}</span>${CHK}</li>`).join('')}</ul></div>`};
 /* chiroyli dropdown: ochish/yopish, tanlash, klaviatura */
@@ -357,7 +364,7 @@ function vHome(b){
   <header class="bar">${BRAND}${sel('sb','Blok',[['','Blokni tanlang'],...BL.map(x=>[x,x+'-blok'])],b||'')}
     <a class="pill glass" href="#parking">Parking</a><a class="pill glass" href="#aylana">360° aylanma</a><span class="sp"></span>
     <label class="pill glass time" title="Kun vaqti"><output id="sunv">13:00</output><input type="range" id="sun" min="6" max="21" step="0.25" value="${S.sun||13}" aria-label="Kun vaqti"></label></header>
-  ${b?`<aside class="side glass" id="side"><div class="hd"><h2>${b}-blok</h2><a class="pill glass ico" href="#" aria-label="Yopish" style="height:32px;width:32px">×</a></div>
+  ${b?`<aside class="side glass" id="side"><div class="hd"><h2>${b}-blok</h2><a class="pill glass ico" href="#" aria-label="Yopish" style="height:32px;width:32px">${IC.x}</a></div>
     <p class="note">${c.free} bo'sh · ${c.hold} bron · ${c.sold} sotilgan</p>${legend()}${board(b)}
     <p class="note">Qavat raqami: qavatning 3D ko'rinishi. Katak: xonadon va 360° sayr. Katakdagi son: xonalar.</p></aside>`:''}
   <footer class="foot"><div class="pill glass views" role="group" aria-label="Ko'rinish">${VIEWS.map((x,i)=>`<button data-v="${i}" class="${i==S.view?'on':''}" title="${x[1]}" aria-label="${x[1]}" aria-pressed="${i==S.view}"><img src="img/t${x[0]}.webp" alt=""></button>`).join('')}</div>
@@ -371,7 +378,7 @@ function vFloor(b,f){
   const poly=a=>three?fr.polys[a.n].map(p=>(p[0]*fr.w).toFixed(1)+','+(p[1]*fr.h).toFixed(1)).join(' '):a.poly.map(p=>p.join(',')).join(' ');
   const cen=a=>{if(!three)return [a.c[0]/pl.w,a.c[1]/pl.h];const q=fr.polys[a.n];let x=0,y=0;for(const p of q){x+=p[0];y+=p[1]}return [x/q.length,y/q.length]};
   app.innerHTML=`<div class="page">
-   <header class="bar"><a class="pill glass ico" href="#b${b}" aria-label="Binoga qaytish">‹</a>${BRAND}
+   <header class="bar"><a class="pill glass ico" href="#b${b}" aria-label="Binoga qaytish">${IC.b}</a>${BRAND}
      ${sel('sb','Blok',BL.map(x=>[x,x+'-blok']),b)}${sel('sf','Qavat',[[1,"1-qavat · do'konlar"],...FLOORS.map(x=>[x,x+'-qavat'])],f)}
      <div class="seg glass" role="group" aria-label="Ko'rinish turi"><button data-fm="3d" class="${S.fmode=='3d'?'on':''}">3D</button><button data-fm="plan" class="${S.fmode=='plan'?'on':''}">Reja</button></div>
      <span class="sp"></span><div class="pill glass">${legend()}</div></header>
@@ -380,7 +387,7 @@ function vFloor(b,f){
      <svg viewBox="0 0 ${three?fr.w:pl.w} ${three?fr.h:pl.h}">${pl.apts.map(a=>{const s=st(key(b,f,a.n));return `<polygon class="ap ${s}" data-x="${a.n}" tabindex="0" role="link" aria-label="${a.n}-xonadon, ${a.rooms} xonali, ${ar(a.area)} m², ${ST[s].t}" fill="${ST[s].c}" points="${poly(a)}"/>`}).join('')}</svg>
      ${pl.apts.map(a=>{const s=st(key(b,f,a.n)),p=cen(a);return `<span class="pill glass aptag" style="left:${p[0]*100}%;top:${p[1]*100}%"><i class="dot" style="background:${ST[s].c}"></i>${ar(a.area)} m²</span>`}).join('')}
    </div>`}</div>
-   ${three?`<button class="pill glass ico rot l" data-rot="-1" aria-label="Chapga aylantirish">‹</button><button class="pill glass ico rot r" data-rot="1" aria-label="O'ngga aylantirish">›</button>`:''}</div>
+   ${three?`<button class="pill glass ico rot l" data-rot="-1" aria-label="Chapga aylantirish">${IC.b}</button><button class="pill glass ico rot r" data-rot="1" aria-label="O'ngga aylantirish">${IC.f}</button>`:''}</div>
    <nav class="flist" aria-label="Xonadonlar">${pl.apts.map(a=>{const s=st(key(b,f,a.n));return `<a class="${s}" data-x="${a.n}" href="#b${b}-q${f}-x${a.n}"><i class="dot" style="background:${ST[s].c}"></i><span><b>${a.rooms} xonali · ${ar(a.area)} m²</b><small>${a.n}-xonadon · ${ST[s].t}${s!='sold'&&PRICE[key(b,f,a.n)]?' · '+money(PRICE[key(b,f,a.n)]):''}</small></span></a>`}).join('')}</nav></div>`;
   if(sp)spin('f'+b,pl.apts.map(a=>{const s=st(key(b,f,a.n));return {id:b+'-'+a.n,cls:'ap '+s,at:`data-x="${a.n}" tabindex="0" role="link" aria-label="${a.n}-xonadon, ${a.rooms} xonali, ${ar(a.area)} m², ${ST[s].t}" fill="${ST[s].c}"`,tag:`<i class="dot" style="background:${ST[s].c}"></i>${ar(a.area)} m²`}}));
 }
@@ -430,7 +437,7 @@ function vExt(){
   if(mob){
     app.innerHTML=`<div class="xwrap mob"><div class="xview" id="xview"><div class="xbg" id="xbg" style="background-image:url(${PO(cur,md)})"></div>${stageH}
       <div class="xvtop"></div><div class="xvbot"></div>
-      <header class="xmhead"><span class="xmlogo pill glass ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l4 4-4 4-4-4zM12 14l4 4-4 4-4-4zM2 12l4-4 4 4-4 4zM14 12l4-4 4 4-4 4z"/></svg></span><span class="xmt"><b>Siyovush House</b><small>360° ko'rish</small></span><a class="pill glass" style="margin-left:auto;height:34px;font-size:12px" href="#kocha">Ko'chadan</a></header>
+      <header class="xmhead"><span class="xmlogo pill glass ico" aria-hidden="true"><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20.5V3.5h15v6.5h-8v10.5z"/><path d="M4.5 8.5h7M4.5 13.5h7M15.5 3.5v6.5" opacity=".55"/></svg></span><span class="xmt"><b>Siyovush House</b><small>360° ko'rish</small></span><a class="pill glass" style="margin-left:auto;height:34px;font-size:12px" href="#kocha">Ko'chadan</a></header>
       <div class="xnav m"><button class="xar2 glass" id="xl" aria-label="Chapga aylanish"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="xnc"><b id="xn">${EXT.names[cur]}</b>${dotsH}</div><button class="xar2 glass" id="xr" aria-label="O'ngga aylanish"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
       <section class="xsheet"><div class="xsec"><h3>Vaqt va ob-havo</h3>${modesH}</div>
         <div class="xsec"><h3>Blokni tanlang</h3><div class="xblk xbcards">${BL.map(b=>{const c=count(b);return `<button data-xb="${b}" class="${b==blk?'on':''}"><b>${b}-blok</b><small>${c.free} bo'sh</small></button>`}).join('')}</div></div>
@@ -459,7 +466,7 @@ function vExt(){
       <a class="xgo2 ${selF?'':'off'}" id="xgo2" href="${selF?`#b${blk}-q${selF}`:'#aylana'}">${selF?`${selF}-qavatni ochish`:'Qavatni tanlang'}<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>`;
     el.querySelectorAll('[data-mf]').forEach(b=>b.onclick=()=>{selF=+b.dataset.mf;floorsM();flHi()})};
   const side=()=>{if(mob){floorsM();flHi();return}const el=$('xside');if(!blk){el.innerHTML='';return}const c=count(blk);
-    el.innerHTML=`<aside class="side glass xsidep" id="side"><div class="hd"><h2>${blk}-blok</h2><button class="pill glass ico" id="xclose" aria-label="Yopish" style="height:32px;width:32px">×</button></div>
+    el.innerHTML=`<aside class="side glass xsidep" id="side"><div class="hd"><h2>${blk}-blok</h2><button class="pill glass ico" id="xclose" aria-label="Yopish" style="height:32px;width:32px">${IC.x}</button></div>
       <p class="note">${c.free} bo'sh · ${c.hold} bron · ${c.sold} sotilgan</p>${legend()}${board(blk)}
       <p class="note">Qavat raqami: qavatning 3D ko'rinishi. Katak: xonadon va 360° sayr.</p></aside>`;$('xclose').onclick=()=>pick(null)};
   const pick=b=>{if(b!=blk)selF=null;blk=b;S.extb=b;document.querySelectorAll('.xhot,.xb').forEach(e=>e.classList.toggle('sel',e.dataset.xb==b));document.querySelectorAll('.xblk button').forEach(e=>e.classList.toggle('on',e.dataset.xb==b));side()};
@@ -513,7 +520,7 @@ function vExt(){
 function vShop(b){
   const us=SHOPS.filter(u=>u.id[1]==b),K={shop:"Do'kon",cafe:'Kafe',lobby:'Kirish lobbisi'};
   app.innerHTML=`<div class="page">
-   <header class="bar"><a class="pill glass ico" href="#b${b}" aria-label="Binoga qaytish">‹</a>${BRAND}
+   <header class="bar"><a class="pill glass ico" href="#b${b}" aria-label="Binoga qaytish">${IC.b}</a>${BRAND}
      ${sel('sb','Blok',BL.map(x=>[x,x+'-blok']),b)}${sel('sf','Qavat',[[1,"1-qavat · do'konlar"],...FLOORS.map(x=>[x,x+'-qavat'])],1)}
      <span class="sp"></span><div class="pill glass" style="color:var(--mute)">Konseptual reja: 1-qavat chizmasi hali tasdiqlanmagan</div></header>
    <div class="fwrap"><div class="fview">${S.nospin['s'+b]?'<div class="empty">1-qavatning 3D ko\'rinishi tayyorlanmoqda.</div>':'<div class="fbox spin" id="fbox"></div>'}</div></div>
@@ -529,7 +536,7 @@ const PARK={dir:'pano/parking/',rooms:[['kirish','Kirish',0],['burchak','Burilis
 function vPark(){
   const t=PARK;
   if(S.pmode=='3d'&&!S.nospin.p){
-    app.innerHTML=`<div class="page"><header class="bar"><a class="pill glass ico" href="#" aria-label="Binoga qaytish">‹</a>${BRAND}
+    app.innerHTML=`<div class="page"><header class="bar"><a class="pill glass ico" href="#" aria-label="Binoga qaytish">${IC.b}</a>${BRAND}
       <div class="pill glass info"><b>Yer osti parking</b><span class="x mute">−1-qavat · 39 o'rin · liftlar har blokka</span></div>
       <div class="seg glass" role="group" aria-label="Ko'rinish turi"><button data-pm="3d" class="on">3D</button><button data-pm="360">360°</button></div></header>
       <div class="fwrap"><div class="fview"><div class="fbox spin" id="fbox"></div></div></div>
@@ -538,7 +545,7 @@ function vPark(){
   V.ren2='';
   app.innerHTML=`<div class="tour" id="tour" data-dir="${t.dir}" data-flip="0" data-one="1"><canvas></canvas><div class="load" id="load">Yuklanmoqda…</div>
      <div class="split" id="split" hidden></div><span class="pill glass cl" id="clA" hidden></span><span class="pill glass cl" id="clB" hidden></span></div>
-   <header class="bar"><a class="pill glass ico" href="#" aria-label="Binoga qaytish">‹</a><button class="pill glass ico" id="clean" aria-label="Panellarni yashirish yoki ko'rsatish" aria-pressed="${document.body.classList.contains('clean')}">⤢</button>
+   <header class="bar"><a class="pill glass ico" href="#" aria-label="Binoga qaytish">${IC.b}</a><button class="pill glass ico" id="clean" aria-label="Panellarni yashirish yoki ko'rsatish" aria-pressed="${document.body.classList.contains('clean')}">${IC.full}</button>
      <div class="pill glass info"><b>Yer osti parking</b><span class="x mute">−1-qavat · 39 o'rin · liftlar har blokka</span></div><div class="seg glass" role="group" aria-label="Ko'rinish turi"><button data-pm="3d">3D</button><button data-pm="360" class="on">360°</button></div></header>
    <footer class="tb"><div class="glass mini"><svg viewBox="0 0 ${t.w} ${t.h}" id="mini"><image href="img/parking-plan.webp" width="${t.w}" height="${t.h}"/><path class="cone" id="cone" d=""/>
        ${t.rooms.map(r=>`<circle class="pt${r[0]==V.room?' on':''}" data-room="${r[0]}" cx="${t.pts[r[0]][0]}" cy="${t.pts[r[0]][1]}" r="34" tabindex="0" role="button" aria-label="${r[1]}"/>`).join('')}</svg><p>Siz shu yerdasiz: nuqtani bosib o'ting</p></div>
@@ -553,7 +560,7 @@ function vApt(b,f,n){
   app.innerHTML=`<div class="tour" id="tour" data-dir="${t?t.dir:''}" data-flip="${t&&t.flip?1:0}">${t?`<canvas></canvas><div class="load" id="load">Yuklanmoqda…</div>
      <div class="split" id="split" hidden role="slider" tabindex="0" aria-label="Solishtirish chizig'i" aria-valuemin="0" aria-valuemax="100"></div>
      <span class="pill glass cl" id="clA" hidden></span><span class="pill glass cl" id="clB" hidden></span>`:`<div class="empty"><div><b style="color:var(--ink);font-weight:500">360° sayr tayyorlanmoqda</b><br>Bu xonadon uchun panorama hali yuklanmagan.</div></div>`}</div>
-   <header class="bar"><a class="pill glass ico" href="#b${b}-q${f}" aria-label="Qavatga qaytish">‹</a><button class="pill glass ico" id="clean" aria-label="Panellarni yashirish yoki ko'rsatish" aria-pressed="${document.body.classList.contains('clean')}">⤢</button>
+   <header class="bar"><a class="pill glass ico" href="#b${b}-q${f}" aria-label="Qavatga qaytish">${IC.b}</a><button class="pill glass ico" id="clean" aria-label="Panellarni yashirish yoki ko'rsatish" aria-pressed="${document.body.classList.contains('clean')}">${IC.full}</button>
      <div class="pill glass info"><b>${a.rooms} xonali · ${ar(a.area)} m²</b><span class="x mute">${b}-blok · ${f}-qavat · ${n}-xonadon</span><span style="display:inline-flex;align-items:center;gap:6px"><i class="dot" style="background:${ST[s].c}"></i>${ST[s].t}</span>${s!='sold'&&PRICE[key(b,f,n)]?`<span class="x"><b>${money(PRICE[key(b,f,n)])}</b> · ${money(PRICE[key(b,f,n)]/a.area)} / m²</span>`:''}</div>
      <span class="sp"></span>
      ${t?`<div class="seg glass" id="rA" role="group" aria-label="Ta'mir holati">${REN.map(r=>`<button data-r="${r[0]}" class="${r[0]==V.ren?'on':''}">${r[1]}</button>`).join('')}</div>
@@ -649,7 +656,7 @@ function vStreet(id){
     <path id="scone" class="scone" d=""/>
     ${Object.entries(STR.pts).map(([k,p])=>`<a href="#kocha-${k}" aria-label="${STR.names[k]}"><circle cx="${p[0]}" cy="${-p[1]}" r="${k==id?3:2.2}" class="${k==id?'on':''}"/></a>`).join('')}</svg>`;
   app.innerHTML=`<div class="tour st" id="tour"><canvas></canvas><div class="load" id="load">Yuklanmoqda…</div><div class="sthot" id="sthot"></div></div>
-   <header class="bar"><a class="pill glass ico" href="#aylana" aria-label="360 aylanmaga qaytish">‹</a>${BRAND}
+   <header class="bar"><a class="pill glass ico" href="#aylana" aria-label="360 aylanmaga qaytish">${IC.b}</a>${BRAND}
      <div class="pill glass info"><b>${nm}</b><span class="x mute">Binoni bosing: blok va qavat ochiladi</span></div><span class="sp"></span><a class="pill glass" href="#parking">Parking</a></header>
    <footer class="tb"><div class="glass mini smini">${mapH}</div></footer><div class="pill glass xtip" id="xtip"></div>`;
   const cv=document.querySelector('#tour canvas'),gl=cv.getContext('webgl',{antialias:false}),ld=$('load'),tip=$('xtip');
