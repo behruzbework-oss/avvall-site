@@ -2,7 +2,9 @@
 // siyovush.avvall.uz — Siyovush House showroom + yashirin boshqaruv paneli.
 // Statik fayllar avvall.uz/siyovush/ (GitHub Pages) dan proxy qilinadi.
 // Narx va holatlar D1 da (env.DB = avvall-bot-db, bot bilan umumiy): sr_config (project='siyovush').
-// Kirish: Telegram bot /admin -> bir martalik havola /k/<token> (15 daq) -> 7 kunlik sessiya cookie.
+// Kirish: alohida Telegram bot (secret SV_BOT_TOKEN) /admin -> bir martalik havola /k/<token> (15 daq) -> 7 kunlik sessiya cookie.
+// Bot webhook'i o'zi ulanadi: siyovush.avvall.uz ga birinchi so'rovda setWebhook (token o'zgarsa qayta).
+// Egasi = AVVALL jamoasidagi owner/admin; u botda mijoz xodimlarini qo'shadi/o'chiradi (sv_admins).
 // /boshqaruv sessiyasiz 404 qaytaradi: oddiy foydalanuvchi panel borligini ham ko'rmaydi.
 // Bu fayl manba; Cloudflare'ga build-siyovush-worker.py yig'gan siyovush-site-worker.js qo'yiladi.
 const ORIGIN = 'https://avvall.uz/siyovush';
@@ -30,7 +32,10 @@ async function schema(env) {
     env.DB.prepare('CREATE TABLE IF NOT EXISTS sv_admins(id INT PRIMARY KEY, added_by INT, at INT)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS sv_tokens(hash TEXT PRIMARY KEY, uid INT, exp INT)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS sv_sessions(hash TEXT PRIMARY KEY, uid INT, exp INT)'),
-    env.DB.prepare('CREATE TABLE IF NOT EXISTS sv_log(id INTEGER PRIMARY KEY AUTOINCREMENT, at INT, uid INT, what TEXT)')
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS sv_log(id INTEGER PRIMARY KEY AUTOINCREMENT, at INT, uid INT, what TEXT)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS sv_kv(k TEXT PRIMARY KEY, v TEXT)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS users(id INT PRIMARY KEY, name TEXT, username TEXT)'),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS team(id INT PRIMARY KEY, role TEXT DEFAULT 'manager', mention INT DEFAULT 1, dm INT DEFAULT 1)")
   ]);
   schemaOk = true;
 }
@@ -158,6 +163,85 @@ async function api(req, env, url) {
   return json({ ok: false }, 404);
 }
 
+
+// ---------- Telegram bot (alohida, faqat Siyovush House boshqaruvi uchun) ----------
+const TOK = env => String(env.SV_BOT_TOKEN || '').replace(/\s+/g, '');
+const escH = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+async function tg(env, method, body) {
+  const r = await fetch(`https://api.telegram.org/bot${TOK(env)}/${method}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({})); if (!j.ok) console.log('tg', method, JSON.stringify(j).slice(0, 300)); return j;
+}
+const hookSecret = async env => (await sha('siyovush-bot:' + TOK(env))).slice(0, 48);
+async function kvget(env, k) { const r = await env.DB.prepare('SELECT v FROM sv_kv WHERE k=?').bind(k).first(); return r ? r.v : null; }
+async function kvset(env, k, v) { await env.DB.prepare('INSERT INTO sv_kv(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v').bind(k, v).run(); }
+let hookOk = false;
+async function ensureHook(env, origin) {
+  if (hookOk || !TOK(env) || origin !== 'https://siyovush.avvall.uz') return;
+  const want = await sha('hook:' + TOK(env) + origin);
+  if ((await kvget(env, 'hook')) === want) { hookOk = true; return; }
+  const r = await tg(env, 'setWebhook', { url: origin + '/tg', secret_token: await hookSecret(env), allowed_updates: ['message', 'callback_query'], drop_pending_updates: true });
+  if (!r.ok) return;
+  await tg(env, 'setMyCommands', { commands: [{ command: 'admin', description: 'Boshqaruv paneliga kirish' }, { command: 'adminlar', description: "Adminlar ro'yxati (egasi uchun)" }] });
+  await kvset(env, 'hook', want); hookOk = true;
+}
+const ownerKb = { keyboard: [[{ text: "➕ Admin qo'shish", request_users: { request_id: 1, user_is_bot: false, max_quantity: 10, request_name: true, request_username: true } }], [{ text: '🔓 Panelga kirish' }, { text: '👥 Adminlar' }]], resize_keyboard: true };
+const adminKb = { keyboard: [[{ text: '🔓 Panelga kirish' }]], resize_keyboard: true };
+async function sendLink(env, chat, uid) {
+  const tok = rand(32);
+  await env.DB.prepare('INSERT INTO sv_tokens(hash,uid,exp) VALUES(?,?,?)').bind(await sha(tok), uid, now() + 900).run();
+  await env.DB.prepare('DELETE FROM sv_tokens WHERE exp<?').bind(now()).run();
+  return tg(env, 'sendMessage', { chat_id: chat, parse_mode: 'HTML', protect_content: true, disable_web_page_preview: true,
+    text: "🏗 <b>Siyovush House boshqaruvi</b>\n\nXonadon narxlari va holatlari: sotuvda, bron, shartnoma, sotilgan.\nHavola <b>15 daqiqa</b> ishlaydi va <b>bir marta</b> ochiladi. Hech kimga yubormang.",
+    reply_markup: { inline_keyboard: [[{ text: '🔓 Panelni ochish', url: 'https://siyovush.avvall.uz/k/' + tok }]] } });
+}
+async function adminList(env, chat) {
+  const rows = (await env.DB.prepare('SELECT a.id, u.name, u.username FROM sv_admins a LEFT JOIN users u ON u.id=a.id ORDER BY u.name').all()).results;
+  let s = '👥 <b>Panel adminlari</b>\nUlar narx va holatlarni o\'zgartira oladi. Kirish uchun shu botga /admin yozadi.\n';
+  s += rows.length ? rows.map(r => `\n• ${escH(r.name || r.id)}${r.username ? ' @' + escH(r.username) : ''}`).join('') : "\nHali hech kim qo'shilmagan.";
+  s += "\n\nQo'shish: pastdagi <b>➕ Admin qo'shish</b> tugmasi.";
+  return tg(env, 'sendMessage', { chat_id: chat, parse_mode: 'HTML', text: s, reply_markup: { inline_keyboard: rows.map(r => [{ text: "🗑 " + String(r.name || r.id).slice(0, 28), callback_data: 'rm:' + r.id }]) } });
+}
+async function saveUser(env, f) {
+  if (!f) return;
+  const name = [f.first_name, f.last_name].filter(Boolean).join(' ') || f.username || String(f.id);
+  await env.DB.prepare('INSERT INTO users(id,name,username) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name, username=excluded.username').bind(f.id, name, f.username || null).run();
+}
+async function onUpdate(env, u) {
+  if (u.callback_query) {
+    const q = u.callback_query, ans = (text, alert = false) => tg(env, 'answerCallbackQuery', { callback_query_id: q.id, text, show_alert: alert });
+    if ((await role(env, q.from.id)) !== 'avvall') return ans('Faqat egasi uchun', true);
+    const m = String(q.data || '').match(/^rm:(\d+)$/);
+    if (!m) return ans('');
+    await env.DB.prepare('DELETE FROM sv_admins WHERE id=?').bind(+m[1]).run();
+    await env.DB.prepare('DELETE FROM sv_sessions WHERE uid=?').bind(+m[1]).run();
+    await log(env, q.from.id, 'admin olib tashlandi: ' + m[1]);
+    await adminList(env, q.message.chat.id);
+    return ans("Olib tashlandi");
+  }
+  const m = u.message;
+  if (!m || m.chat?.type !== 'private') return;
+  await saveUser(env, m.from);
+  const uid = m.from.id, chat = m.chat.id, text = (m.text || '').trim(), cmd = text.split(/[\s@]/)[0];
+  const r = await role(env, uid);
+  if (!r) return tg(env, 'sendMessage', { chat_id: chat, text: `Salom! Bu Siyovush House boshqaruv boti. Sizda kirish huquqi yo'q.\nAdmin sizni qo'shishi uchun ID raqamingiz: ${uid}` });
+  if (m.users_shared && r === 'avvall') {
+    for (const x of m.users_shared.users || []) {
+      const name = [x.first_name, x.last_name].filter(Boolean).join(' ') || x.username || String(x.user_id);
+      await env.DB.prepare('INSERT INTO users(id,name,username) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name').bind(x.user_id, name, x.username || null).run();
+      await env.DB.prepare('INSERT INTO sv_admins(id,added_by,at) VALUES(?,?,?) ON CONFLICT(id) DO NOTHING').bind(x.user_id, uid, now()).run();
+      await log(env, uid, 'admin qo\'shildi: ' + name);
+    }
+    await tg(env, 'sendMessage', { chat_id: chat, text: `✅ ${(m.users_shared.users || []).length} ta admin qo'shildi. Ular shu botga /start, keyin /admin yozib panelga kiradi.` });
+    return adminList(env, chat);
+  }
+  if (r === 'avvall' && (cmd === '/adminlar' || text === '👥 Adminlar')) return adminList(env, chat);
+  if (cmd === '/start' || cmd === '/admin' || text === '🔓 Panelga kirish') {
+    if (cmd === '/start') await tg(env, 'sendMessage', { chat_id: chat, text: r === 'avvall' ? "Salom! Siz egasisiz: panelga kirish va adminlarni boshqarish pastdagi tugmalarda." : 'Salom! Panelga kirish uchun pastdagi tugmani bosing.', reply_markup: r === 'avvall' ? ownerKb : adminKb });
+    return sendLink(env, chat, uid);
+  }
+  return tg(env, 'sendMessage', { chat_id: chat, text: "Panelga kirish uchun /admin yozing.", reply_markup: r === 'avvall' ? ownerKb : adminKb });
+}
+
 const LOGIN_HTML = `<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Kirish</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#14110f;color:#efe7dc;font:16px/1.5 system-ui,sans-serif}main{width:min(360px,90vw);text-align:center}h1{font-weight:500;font-size:22px;margin:0 0 8px}p{color:#a99d8f;margin:0 0 24px}button{width:100%;padding:14px;border:0;border-radius:12px;background:#c9a66b;color:#14110f;font:600 16px system-ui;cursor:pointer}button:disabled{opacity:.5}#e{color:#e8907a;margin-top:16px;min-height:1.5em}</style></head>
 <body><main><h1>Siyovush House</h1><p>Boshqaruv paneliga kirish</p><button id="b">Kirish</button><div id="e" role="alert"></div></main>
@@ -166,8 +250,15 @@ b.onclick=async()=>{b.disabled=true;e.textContent='';try{const r=await fetch('/a
 if(r.ok){location.replace('/boshqaruv');return}e.textContent="Havola eskirgan yoki ishlatilgan. Botda /admin buyrug'ini qayta yuboring."}catch(_){e.textContent="Tarmoq xatosi. Qayta urinib ko'ring."}b.disabled=false}</script></body></html>`;
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url), p = url.pathname;
+    if (p === '/tg' && req.method === 'POST') {
+      if (!TOK(env) || req.headers.get('x-telegram-bot-api-secret-token') !== await hookSecret(env)) return new Response('no', { status: 403 });
+      await schema(env);
+      try { await onUpdate(env, await req.json()); } catch (e) { console.log('tg err', e.stack); }
+      return new Response('ok');
+    }
+    if (TOK(env) && ctx) ctx.waitUntil(schema(env).then(() => ensureHook(env, url.origin)).catch(e => console.log('hook', e.stack)));
     if (p.startsWith('/api/')) {
       try { return await api(req, env, url); } catch (e) { console.log('api', e.stack); return json({ ok: false, err: 'server' }, 500); }
     }

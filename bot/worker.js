@@ -288,8 +288,7 @@ async function panelText(env) {
 async function panelKb(env) {
   const team = (await env.DB.prepare('SELECT t.*, u.name FROM team t LEFT JOIN users u ON u.id=t.id ORDER BY u.name').all()).results;
   const rows = team.map(m => [{ text: (m.name || String(m.id)).slice(0, 16), callback_data: `pu:${m.id}` }, { text: m.mention ? '🔔' : '🔕', callback_data: `pm:${m.id}` }, { text: m.dm ? '✉️' : '—', callback_data: `pd:${m.id}` }, { text: m.role === 'manager' ? 'menejer' : '👑', callback_data: `pr:${m.id}` }, { text: '🗑', callback_data: `px:${m.id}` }]);
-  rows.push([{ text: '🏢 Zumrad: narx va 360', callback_data: 'pa:0' }, { text: '🏗 Siyovush: narx', callback_data: 'pv:0' }]);
-  rows.push([{ text: '👥 Siyovush adminlari', callback_data: 'pw:0' }]);
+  rows.push([{ text: '🏢 Showroom: narx va 360', callback_data: 'pa:0' }]);
   rows.push([{ text: '⏰ Eslatma: 15 / 30 / 60 daq', callback_data: 'pt:0' }]);
   rows.push([{ text: '📝 Xabar shablonlari', callback_data: 'pl:0' }, { text: '🤝 Akkauntni ulash', callback_data: 'pb:0' }]);
   rows.push([{ text: '📊 Statistika', callback_data: 'ps:0' }, { text: '🔄 Yangilash', callback_data: 'pp:0' }]);
@@ -297,32 +296,14 @@ async function panelKb(env) {
 }
 const addKb = { keyboard: [[{ text: '➕ Xodim qo\'shish', request_users: { request_id: 1, user_is_bot: false, max_quantity: 10, request_name: true, request_username: true } }], [{ text: '⚙️ Panel' }]], resize_keyboard: true };
 // Showroom admin paneli uchun bir martalik kirish havolasi (15 daqiqa, demo.avvall.uz bilan umumiy D1)
-// Siyovush House paneli: siyovush.avvall.uz/k/<token> (alohida sv_tokens jadvali, mijoz xodimlari sv_admins da).
-async function sendAdminLink(env, chat, uid, proj = 'zumrad') {
-  const sv = proj === 'siyovush', tbl = sv ? 'sv_tokens' : 'sr_tokens';
-  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS ${tbl}(hash TEXT PRIMARY KEY, uid INT, exp INT)`).run();
+async function sendAdminLink(env, chat, uid) {
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS sr_tokens(hash TEXT PRIMARY KEY, uid INT, exp INT)').run();
   const tok = [...crypto.getRandomValues(new Uint8Array(32))].map(x => x.toString(16).padStart(2, '0')).join('');
   const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(tok)))].map(x => x.toString(16).padStart(2, '0')).join('');
-  await env.DB.prepare(`INSERT INTO ${tbl}(hash,uid,exp) VALUES(?,?,?)`).bind(h, uid, now() + 900).run();
-  const text = sv
-    ? '🏗 <b>Siyovush House boshqaruvi</b>\n\nXonadon narxlari va holatlari (sotuvda, bron, shartnoma, sotilgan). Havola <b>15 daqiqa</b> ishlaydi va <b>bir marta</b> ochiladi, hech kimga yubormang.'
-    : '🏢 <b>Showroom admin paneli</b>\n\nNarx, holat va 360 sayrlarni shu yerda o\'zgartirasiz. Havola <b>15 daqiqa</b> ishlaydi va <b>bir marta</b> ochiladi, hech kimga yubormang.';
-  const url = sv ? 'https://siyovush.avvall.uz/k/' + tok : 'https://demo.avvall.uz/admin/#' + tok;
-  return tg(env, 'sendMessage', { chat_id: chat, parse_mode: 'HTML', protect_content: true, disable_web_page_preview: true, text,
-    reply_markup: { inline_keyboard: [[{ text: '🔓 Panelni ochish', url }]] } });
-}
-async function isSvAdmin(env, id) {
-  await env.DB.prepare('CREATE TABLE IF NOT EXISTS sv_admins(id INT PRIMARY KEY, added_by INT, at INT)').run();
-  return !!(await env.DB.prepare('SELECT id FROM sv_admins WHERE id=?').bind(id).first());
-}
-const svKb = { keyboard: [[{ text: '➕ Siyovush admini qo\'shish', request_users: { request_id: 2, user_is_bot: false, max_quantity: 10, request_name: true, request_username: true } }], [{ text: '⚙️ Panel' }]], resize_keyboard: true };
-async function svList(env, chat) {
-  await env.DB.prepare('CREATE TABLE IF NOT EXISTS sv_admins(id INT PRIMARY KEY, added_by INT, at INT)').run();
-  const rows = (await env.DB.prepare('SELECT a.id, u.name, u.username FROM sv_admins a LEFT JOIN users u ON u.id=a.id ORDER BY u.name').all()).results;
-  let s = '🏗 <b>Siyovush House paneli adminlari</b> (mijoz xodimlari)\nUlar faqat narx va holatlarni boshqaradi, AVVALL paneli va lidlarni ko\'rmaydi. Kirish uchun botga /admin yozadi.\n';
-  s += rows.length ? rows.map(r => `\n• ${esc(r.name || r.id)}${r.username ? ' @' + esc(r.username) : ''}`).join('') : '\nHali hech kim qo\'shilmagan.';
-  s += '\n\nQo\'shish: pastdagi <b>➕ Siyovush admini qo\'shish</b> tugmasi.';
-  return dm(env, chat, s, { reply_markup: { inline_keyboard: rows.map(r => [{ text: '🗑 ' + (r.name || String(r.id)).slice(0, 24), callback_data: `pz:${r.id}` }]) } });
+  await env.DB.prepare('INSERT INTO sr_tokens(hash,uid,exp) VALUES(?,?,?)').bind(h, uid, now() + 900).run();
+  return tg(env, 'sendMessage', { chat_id: chat, parse_mode: 'HTML', protect_content: true,
+    text: '🏢 <b>Showroom admin paneli</b>\n\nNarx, holat va 360 sayrlarni shu yerda o\'zgartirasiz. Havola <b>15 daqiqa</b> ishlaydi va <b>bir marta</b> ochiladi, hech kimga yubormang.',
+    reply_markup: { inline_keyboard: [[{ text: '🔓 Admin panelni ochish', url: 'https://demo.avvall.uz/admin/#' + tok }]] } });
 }
 async function showPanel(env, chat, edit) {
   const body = { chat_id: chat, text: await panelText(env), parse_mode: 'HTML', reply_markup: { inline_keyboard: await panelKb(env) } };
@@ -342,9 +323,6 @@ async function panelCb(env, q, act, sid, rest, ans) {
     case 'pt': { const v = { '15': '30', '30': '60', '60': '15' }[await setting(env, 'remind', '30')]; await kset(env, 'set:remind', v); await showPanel(env, chat, edit); return ans(`Eslatma ${v} daqiqa oldin`); }
     case 'pp': await showPanel(env, chat, edit); return ans('Yangilandi');
     case 'pa': await sendAdminLink(env, chat, uid); return ans('Havola yuborildi');
-    case 'pv': await sendAdminLink(env, chat, uid, 'siyovush'); return ans('Havola yuborildi');
-    case 'pw': await dm(env, chat, 'Mijoz xodimini qo\'shish uchun pastdagi tugmani bosing.', { reply_markup: svKb }); await svList(env, chat); return ans('');
-    case 'pz': await env.DB.prepare('DELETE FROM sv_admins WHERE id=?').bind(id).run(); await env.DB.prepare('DELETE FROM sv_sessions WHERE uid=?').bind(id).run().catch(() => {}); await svList(env, chat); return ans('Olib tashlandi');
     case 'ps': await dm(env, chat, await stats(env, 30)); return ans('');
     case 'pl': {
       let s = '📝 <b>Mijozga xabar shablonlari</b>\nO\'zgaruvchilar: {ism} {kompaniya} {sana} {soat}\n';
@@ -382,27 +360,13 @@ async function onMessage(env, m) {
     if (L) { await env.DB.prepare('UPDATE leads SET client_last=? WHERE id=?').bind(now(), L.id).run(); await post(env, TOPIC_OF[L.status] || 'new', `💬 <b>${num(L.id)} ${esc(L.name)}</b> yozdi:\n${esc(text)}`); return; }
   }
   if (priv && cmd === '/admin') {
-    if (await isAdmin(env, m.from.id)) return dm(env, m.chat.id, 'Qaysi loyiha paneli kerak?', { reply_markup: { inline_keyboard: [[{ text: '🏢 Zumrad', callback_data: 'pa:0' }, { text: '🏗 Siyovush House', callback_data: 'pv:0' }]] } });
-    if (await isSvAdmin(env, m.from.id)) return sendAdminLink(env, m.chat.id, m.from.id, 'siyovush');
-    return dm(env, m.chat.id, 'Bu buyruq faqat adminlar uchun.');
+    if (!(await isAdmin(env, m.from.id))) return dm(env, m.chat.id, 'Bu buyruq faqat adminlar uchun.');
+    return sendAdminLink(env, m.chat.id, m.from.id);
   }
   if (priv && (cmd === '/start' || cmd === '/panel' || text === '⚙️ Panel')) {
-    if (!(await isAdmin(env, m.from.id))) {
-      if (await isSvAdmin(env, m.from.id)) return dm(env, m.chat.id, 'Salom! Siyovush House boshqaruv paneliga kirish uchun /admin yozing.');
-      return dm(env, m.chat.id, 'Salom! Men AVVALL lid botiman. Panel faqat adminlar uchun.');
-    }
+    if (!(await isAdmin(env, m.from.id))) return dm(env, m.chat.id, 'Salom! Men AVVALL lid botiman. Panel faqat adminlar uchun.');
     await dm(env, m.chat.id, 'Pastdagi <b>➕ Xodim qo\'shish</b> tugmasi orqali jamoa a\'zolarini tanlang.', { reply_markup: addKb });
     return showPanel(env, m.chat.id);
-  }
-  if (priv && m.users_shared && m.users_shared.request_id === 2 && (await isAdmin(env, m.from.id))) {
-    await env.DB.prepare('CREATE TABLE IF NOT EXISTS sv_admins(id INT PRIMARY KEY, added_by INT, at INT)').run();
-    for (const u of m.users_shared.users) {
-      const name = [u.first_name, u.last_name].filter(Boolean).join(' ') || u.username || String(u.user_id);
-      await env.DB.prepare('INSERT INTO users(id,name,username) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name').bind(u.user_id, name, u.username || null).run();
-      await env.DB.prepare('INSERT INTO sv_admins(id,added_by,at) VALUES(?,?,?) ON CONFLICT(id) DO NOTHING').bind(u.user_id, m.from.id, now()).run();
-    }
-    await dm(env, m.chat.id, `✅ ${m.users_shared.users.length} ta Siyovush admini qo'shildi. Ular botga /start, keyin /admin yozib panelga kiradi.`, { reply_markup: { remove_keyboard: true } });
-    return svList(env, m.chat.id);
   }
   if (priv && m.users_shared && (await isAdmin(env, m.from.id))) {
     for (const u of m.users_shared.users) {
@@ -528,7 +492,7 @@ export default {
     if (url.pathname === '/init') {
       if ((await kget(env, 'botname')) && (!env.INIT_KEY || url.searchParams.get('k') !== env.INIT_KEY)) return new Response('no', { status: 403 });
       const r = await tg(env, 'setWebhook', { url: `${url.origin}/tg`, secret_token: await secretOf(env), allowed_updates: ['message', 'callback_query', 'business_connection', 'business_message'] });
-      await tg(env, 'setMyCommands', { commands: [{ command: 'panel', description: 'Admin panel' }, { command: 'admin', description: 'Showroom boshqaruvi (narx, holat)' }, { command: 'stats', description: 'Statistika (30 kun)' }, { command: 'bugun', description: 'Bugungi uchrashuvlar' }, { command: 'test', description: 'Sinov lidi' }, { command: 'setup', description: 'Guruhni sozlash' }] });
+      await tg(env, 'setMyCommands', { commands: [{ command: 'panel', description: 'Admin panel' }, { command: 'admin', description: 'Showroom: narx va 360' }, { command: 'stats', description: 'Statistika (30 kun)' }, { command: 'bugun', description: 'Bugungi uchrashuvlar' }, { command: 'test', description: 'Sinov lidi' }, { command: 'setup', description: 'Guruhni sozlash' }] });
       const me = await tg(env, 'getMe', {}); if (me.ok) await kset(env, 'botname', me.result.username);
       return json({ webhook: r.ok, err: r.description, bot: me.result?.username, group: (await conf(env)).g });
     }
