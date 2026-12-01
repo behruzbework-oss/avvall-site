@@ -303,7 +303,7 @@ const VIEWS=[[3,"Ko'cha tomoni",{x0:330,y0:150,x1:1475,y1:985}],[4,'Hovli tomoni
 const ar=a=>a.toFixed(1).replace('.',',');
 let P=null,FL=null,PTS={},status={},route={},T={s:1,x:0,y:0};
 const S={view:0,fv:0,fmode:'3d',pmode:'3d',nospin:{}};
-const SHOPS=[{"id":"d11","t":"Do'kon 1","k":"shop","a":64.6},{"id":"d12","t":"Do'kon 2","k":"shop","a":64.6},{"id":"d13","t":"Do'kon 3","k":"shop","a":64.6},{"id":"d14","t":"Do'kon 4","k":"shop","a":64.6},{"id":"d15","t":"Do'kon 5","k":"shop","a":64.6},{"id":"l1","t":"1-blok kirish lobbisi","k":"lobby","a":35.1},{"id":"c3","t":"Burchak kafe","k":"cafe","a":259.5},{"id":"d36","t":"Do'kon 6","k":"shop","a":105.6},{"id":"d37","t":"Do'kon 7","k":"shop","a":100.0},{"id":"l3","t":"3-blok kirish lobbisi","k":"lobby","a":55.4},{"id":"d28","t":"Do'kon 8","k":"shop","a":58.5},{"id":"d29","t":"Do'kon 9","k":"shop","a":58.5},{"id":"d210","t":"Do'kon 10","k":"shop","a":58.5},{"id":"d211","t":"Do'kon 11","k":"shop","a":58.5},{"id":"l2","t":"2-blok kirish lobbisi","k":"lobby","a":45.7}],SPD={};
+const ROFF={"pano/b1x1/bath":0.30859,"pano/b1x1/bed":0.20996,"pano/b1x1/hall":0.45215,"pano/b1x1/kit":0.06445,"pano/b1x1/liv":0.48633,"pano/b1x2/bath":0.19238,"pano/b1x2/bed":0.7168,"pano/b1x2/hall":0.0,"pano/b1x2/kit":0.77246,"pano/b1x2/liv":0.83496,"pano/b1x3/bath":0.82324,"pano/b1x3/hall":0.48535,"pano/b1x3/kit":0.03027,"pano/b1x3/liv":0.73828,"pano/b1x5/bath":0.35352,"pano/b1x5/bed":0.63281,"pano/b1x5/hall":0.44727,"pano/b1x5/kit":0.45215,"pano/b1x5/liv":0.56445,"pano/b2x1/bath":0.44629,"pano/b2x1/bed1":0.42578,"pano/b2x1/bed2":0.7998,"pano/b2x1/hall":0.50391,"pano/b2x1/kit":0.76367,"pano/b2x1/liv":0.94629,"pano/b2x2/bath":0.43457,"pano/b2x2/bed":0.2002,"pano/b2x2/hall":0.87598,"pano/b2x2/kit":0.25195,"pano/b2x2/liv":0.2168,"pano/b2x3/bath":0.97266,"pano/b2x3/bed1":0.69824,"pano/b2x3/bed2":0.81641,"pano/b2x3/hall":0.33301,"pano/b2x3/kit":0.77637,"pano/b2x3/liv":0.82812,"pano/b2x4/bath":0.92676,"pano/b2x4/bed1":0.23926,"pano/b2x4/bed2":0.16895,"pano/b2x4/hall":0.80664,"pano/b2x4/kit":0.25781,"pano/b2x4/liv":0.21387,"pano/b3x1/bath":0.48535,"pano/b3x1/bed1":0.69043,"pano/b3x1/bed2":0.78027,"pano/b3x1/hall":0.00293,"pano/b3x1/kit":0.0,"pano/b3x1/liv":0.97363,"pano/b3x2/bath":0.56543,"pano/b3x2/bed":0.76562,"pano/b3x2/hall":0.58105,"pano/b3x2/kit":0.06543,"pano/b3x2/liv":0.21973,"pano/b3x3/bath":0.41309,"pano/b3x3/bed1":0.23535,"pano/b3x3/bed2":0.98438,"pano/b3x3/hall":0.98242,"pano/b3x3/kit":0.03027,"pano/b3x3/liv":0.43848,"pano/b3x4/bath":0.07422,"pano/b3x4/kit":0.50781,"pano/b3x4/liv":0.50684,"pano/b3x5/bath":0.59277,"pano/b3x5/bed":0.75195,"pano/b3x5/hall":0.2959,"pano/b3x5/kit":0.91309,"pano/b3x5/liv":0.81348,"pano/b3x6/bath":0.71582,"pano/b3x6/bed":0.28613,"pano/b3x6/hall":0.17285,"pano/b3x6/kit":0.70117,"pano/b3x6/liv":0.01562};const SHOPS=[{"id":"d11","t":"Do'kon 1","k":"shop","a":64.6},{"id":"d12","t":"Do'kon 2","k":"shop","a":64.6},{"id":"d13","t":"Do'kon 3","k":"shop","a":64.6},{"id":"d14","t":"Do'kon 4","k":"shop","a":64.6},{"id":"d15","t":"Do'kon 5","k":"shop","a":64.6},{"id":"l1","t":"1-blok kirish lobbisi","k":"lobby","a":35.1},{"id":"c3","t":"Burchak kafe","k":"cafe","a":259.5},{"id":"d36","t":"Do'kon 6","k":"shop","a":105.6},{"id":"d37","t":"Do'kon 7","k":"shop","a":100.0},{"id":"l3","t":"3-blok kirish lobbisi","k":"lobby","a":55.4},{"id":"d28","t":"Do'kon 8","k":"shop","a":58.5},{"id":"d29","t":"Do'kon 9","k":"shop","a":58.5},{"id":"d210","t":"Do'kon 10","k":"shop","a":58.5},{"id":"d211","t":"Do'kon 11","k":"shop","a":58.5},{"id":"l2","t":"2-blok kirish lobbisi","k":"lobby","a":45.7}],SPD={};
 const $=id=>document.getElementById(id),app=$('app');
 const key=(b,f,n)=>`b${b}-q${f}-x${n}`,st=k=>{const v=status[k]||'free';return v=='contract'?'sold':v};
 let PRICE={},CUR='UZS';
@@ -428,8 +428,8 @@ function vExt(){
   const SM=innerWidth<=760||matchMedia('(hover:none) and (max-width:1100px)').matches?'m':'';/* telefon: 720p videolar */
   const L=(p,m)=>`ext/L${p}${m}${SM}.mp4${v}`,PO=(p,m)=>`ext/P${p}${m}.webp${v}`;
   const MW=()=>EXTTR[''+cur+md]||[1,0,0,0,1,0],tp=(x,y)=>{const w=MW();return [w[0]*x+w[1]*y+w[2],w[3]*x+w[4]*y+w[5]]};
-  const hots=()=>{const P=EXT.poly[cur]||{},F=EXTFL[cur]||{},w=MW();return `<g transform="matrix(${w[0]},${w[3]},${w[1]},${w[4]},${w[2]},${w[5]})">`+Object.keys(P).map(b=>`<g class="xb${b==blk?' sel':''}" data-xb="${b}"><polygon class="xhot" data-xb="${b}" tabindex="0" role="button" aria-label="${b}-blok" points="${P[b].map(q=>q.join(',')).join(' ')}"/>${Object.keys(F[b]||{}).map(f=>F[b][f].map(pl=>`<polygon class="xfl" data-xb="${b}" data-f="${f}" role="link" aria-label="${b}-blok, ${f}-qavat" points="${pl.map(q=>q.join(',')).join(' ')}"/>`).join('')).join('')}</g>`).join('')+(((EXT.park||{})[cur]||[]).map(pl=>`<polygon class="xpk" role="link" tabindex="0" aria-label="Yer osti parking" points="${pl.map(q=>q.join(',')).join(' ')}"/>`).join(''))+'</g>'};
-  const tags=()=>{const P=EXT.poly[cur]||{};return Object.keys(P).map(b=>{const q=P[b].map(p=>tp(p[0],p[1]));let x=0,t=1e9;for(const p of q){x+=p[0];t=Math.min(t,p[1])}x/=q.length;return `<button class="pill glass chip xtag" data-xb="${b}" style="left:${x/19.2}%;top:${(t+90)/10.8}%"><i>${b}</i>blok</button>`}).join('')+((EXT.park||{})[cur]||[]).map(pl=>{const q=pl.map(p=>tp(p[0],p[1]));let x=0,y=0;for(const p of q){x+=p[0];y=Math.max(y,p[1])}x/=q.length;return `<a class="pill glass chip xtag xpt" href="#parking" style="left:${x/19.2}%;top:${(y+34)/10.8}%"><i>P</i>Parking</a>`}).join('')};
+  const hots=()=>{const P=EXT.poly[cur]||{},F=EXTFL[cur]||{},w=MW();return `<g transform="matrix(${w[0]},${w[3]},${w[1]},${w[4]},${w[2]},${w[5]})">`+Object.keys(P).map(b=>`<g class="xb${b==blk?' sel':''}" data-xb="${b}"><polygon class="xhot" data-xb="${b}" tabindex="0" role="button" aria-label="${b}-blok" points="${P[b].map(q=>q.join(',')).join(' ')}"/>${Object.keys(F[b]||{}).map(f=>F[b][f].map(pl=>`<polygon class="xfl" data-xb="${b}" data-f="${f}" role="link" aria-label="${b}-blok, ${f}-qavat" points="${pl.map(q=>q.join(',')).join(' ')}"/>`).join('')).join('')}</g>`).join('')+(([]||[]).map(pl=>`<polygon class="xpk" role="link" tabindex="0" aria-label="Yer osti parking" points="${pl.map(q=>q.join(',')).join(' ')}"/>`).join(''))+'</g>'};
+  const tags=()=>{const P=EXT.poly[cur]||{};return Object.keys(P).map(b=>{const q=P[b].map(p=>tp(p[0],p[1]));let x=0,t=1e9;for(const p of q){x+=p[0];t=Math.min(t,p[1])}x/=q.length;return `<button class="pill glass chip xtag" data-xb="${b}" style="left:${x/19.2}%;top:${(t+90)/10.8}%"><i>${b}</i>blok</button>`}).join('')+([]||[]).map(pl=>{const q=pl.map(p=>tp(p[0],p[1]));let x=0,y=0;for(const p of q){x+=p[0];y=Math.max(y,p[1])}x/=q.length;return `<a class="pill glass chip xtag xpt" href="#parking" style="left:${x/19.2}%;top:${(y+34)/10.8}%"><i>P</i>Parking</a>`}).join('')};
   const mob=innerWidth<=760;let selF=null;
   const modesH=`<div class="seg glass xmodes" role="group" aria-label="Vaqt va ob-havo">${EXT.modes.map((x,k)=>`<button data-xm="${k}" class="${k==md?'on':''}">${x[0]}</button>`).join('')}</div>`;
   const dotsH=`<div class="pill glass xdots" role="group" aria-label="Nuqtalar">${EXT.names.map((n,k)=>`<button data-xp="${k}" class="${k==cur?'on':''}" aria-label="${n}" title="${n}"></button>`).join('')}</div>`;
@@ -576,8 +576,8 @@ function vApt(b,f,n){
   PV=t?pano($('tour'),t,pts,a,Math.max(w,h)):null;if(PV)loadPano();
 }
 function loadPano(){
-  if(!PV)return;const d=PV.el.dataset.dir;PV.load(0,d+V.room+(PV.el.dataset.one?'':'_'+V.ren)+'.jpg?v=5');
-  const two=V.ren2&&V.ren2!=V.ren;if(two)PV.load(1,d+V.room+'_'+V.ren2+'.jpg?v=5');PV.cmp(two);
+  if(!PV)return;const d=PV.el.dataset.dir;PV.load(0,d+V.room+(PV.el.dataset.one?'':'_'+V.ren)+'.jpg?v=6');
+  const two=V.ren2&&V.ren2!=V.ren;if(two)PV.load(1,d+V.room+'_'+V.ren2+'.jpg?v=6');PV.cmp(two);
   document.querySelectorAll('#rA button').forEach(z=>z.classList.toggle('on',z.dataset.r==V.ren));
   document.querySelectorAll('[data-room]').forEach(z=>z.classList.toggle('on',z.dataset.room==V.room));
 }
@@ -586,16 +586,16 @@ function pano(el,t,pts,a,span){
   if(!gl){ld.textContent="Bu qurilmada 360 ko'rinish ochilmadi.";return null}
   const sh=(tp,src)=>{const o=gl.createShader(tp);gl.shaderSource(o,src);gl.compileShader(o);return o},pr=gl.createProgram();
   gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
-  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform sampler2D t,t2;uniform vec2 r;uniform vec3 v;uniform float f,s;
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform sampler2D t,t2;uniform vec2 r;uniform vec3 v;uniform float f,s,o;
    void main(){vec2 p=gl_FragCoord.xy/r*2.-1.;p.x*=r.x/r.y;vec3 d=normalize(vec3(p,1./tan(v.z*.5)));
    float cp=cos(v.y),sp=sin(v.y);d=vec3(d.x,d.y*cp+d.z*sp,-d.y*sp+d.z*cp);
    float cy=cos(v.x),sy=sin(v.x);d=vec3(d.x*cy+d.z*sy,d.y,-d.x*sy+d.z*cy);
-   float u=atan(d.x,d.z)/6.2831853+.5;if(f>.5)u=1.-u;vec2 q=vec2(u,acos(clamp(d.y,-1.,1.))/3.14159265);
+   float u=atan(d.x,d.z)/6.2831853+.5;if(f>.5)u=1.-u;u=fract(u-o);vec2 q=vec2(u,acos(clamp(d.y,-1.,1.))/3.14159265);
    gl_FragColor=(s>=0.&&gl_FragCoord.x/r.x>s)?texture2D(t2,q):texture2D(t,q);}`));
   gl.linkProgram(pr);gl.useProgram(pr);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-  const U=n=>gl.getUniformLocation(pr,n),uR=U('r'),uV=U('v'),uS=U('s'),flip=el.dataset.flip=='1';
+  const U=n=>gl.getUniformLocation(pr,n),uR=U('r'),uV=U('v'),uS=U('s'),uO=U('o'),flip=el.dataset.flip=='1';
   gl.uniform1f(U('f'),flip?1:0);gl.uniform1i(U('t'),0);gl.uniform1i(U('t2'),1);
   const tex=[0,1].map(i=>{const x=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,x);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
@@ -605,7 +605,7 @@ function pano(el,t,pts,a,span){
   const sp=$('split'),cA=$('clA'),cB=$('clB'),cone=$('cone');
   const draw=()=>{raf=0;const dpr=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);
     if(!w||!h)return;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
-    gl.viewport(0,0,w,h);gl.uniform2f(uR,w,h);gl.uniform3f(uV,V.yaw,V.pitch,V.fov);gl.uniform1f(uS,two?V.split:-1);gl.drawArrays(gl.TRIANGLES,0,3);
+    gl.viewport(0,0,w,h);gl.uniform2f(uR,w,h);gl.uniform3f(uV,V.yaw,V.pitch,V.fov);gl.uniform1f(uS,two?V.split:-1);gl.uniform1f(uO,ROFF[el.dataset.dir+V.room]||0);gl.drawArrays(gl.TRIANGLES,0,3);
     if(two){sp.style.left=V.split*100+'%';sp.setAttribute('aria-valuenow',Math.round(V.split*100));cA.style.right=`calc(${(1-V.split)*100}% + 30px)`;cB.style.left=`calc(${V.split*100}% + 30px)`}
     const p=pts[V.room];if(cone&&p){const R=span*.22,hf=Math.atan(Math.tan(V.fov/2)*cv.clientWidth/cv.clientHeight),y=V.yaw,q=g=>[p[0]+R*Math.sin(g),p[1]-R*Math.cos(g)],A=q(y-hf),B=q(y+hf);
       cone.setAttribute('d',`M${p[0]} ${p[1]}L${A[0]} ${A[1]}A${R} ${R} 0 0 1 ${B[0]} ${B[1]}Z`)}};
