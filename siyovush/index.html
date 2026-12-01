@@ -442,7 +442,7 @@ function vExt(){
   if(mob){
     app.innerHTML=`<div class="xwrap mob"><div class="xview" id="xview"><div class="xbg" id="xbg" style="background-image:url(${PO(cur,md)})"></div>${stageH}
       <div class="xvtop"></div><div class="xvbot"></div>
-      <header class="xmhead"><span class="xmlogo pill glass ico" aria-hidden="true"><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20.5V3.5h15v6.5h-8v10.5z"/><path d="M4.5 8.5h7M4.5 13.5h7M15.5 3.5v6.5" opacity=".55"/></svg></span><span class="xmt"><b>Siyovush House</b><small>360° ko'rish</small></span><a class="pill glass" style="margin-left:auto;height:34px;font-size:12px" href="#kocha">Ko'chadan</a></header>
+      <header class="xmhead"><span class="xmlogo pill glass ico" aria-hidden="true"><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20.5V3.5h15v6.5h-8v10.5z"/><path d="M4.5 8.5h7M4.5 13.5h7M15.5 3.5v6.5" opacity=".55"/></svg></span><span class="xmt"><b>Siyovush House</b><small>360° ko'rish</small></span><a class="pill glass" id="x360" style="margin-left:auto;height:34px;font-size:12px;text-decoration:none" href="#kocha" aria-label="360 ko'rishni ochish"><b style="color:var(--gold);margin-right:4px">360°</b>ko'rish</a></header>
       <div class="xnav m"><button class="xar2 glass" id="xl" aria-label="Chapga aylanish"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="xnc"><b id="xn">${EXT.names[cur]}</b>${dotsH}</div><button class="xar2 glass" id="xr" aria-label="O'ngga aylanish"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
       <section class="xsheet"><div class="xsec"><h3>Vaqt va ob-havo</h3>${modesH}</div>
         <div class="xsec"><h3>Blokni tanlang</h3><div class="xblk xbcards">${BL.map(b=>{const c=count(b);return `<button data-xb="${b}" class="${b==blk?'on':''}"><b>${b}-blok</b><small>${c.free} bo'sh</small></button>`}).join('')}</div></div>
@@ -530,7 +530,7 @@ function vExt(){
     requestAnimationFrame(fr)};
   /* 360 ko'rish: joriy tomonga mos ko'cha panoramasi, fasl so'nib ketadi */
   const X360P=['s3','h1','w2','n2'];
-  $('x360').onclick=ev=>{ev.preventDefault();const st=$('xst');st.style.transition='opacity .45s ease,filter .45s ease,transform .6s ease';st.style.opacity='0';st.style.filter='blur(10px)';st.style.transform='scale(1.06)';
+  if($('x360'))$('x360').onclick=ev=>{ev.preventDefault();const st=$('xst');st.style.transition='opacity .45s ease,filter .45s ease,transform .6s ease';st.style.opacity='0';st.style.filter='blur(10px)';st.style.transform='scale(1.06)';
     setTimeout(()=>{location.hash='kocha-'+X360P[cur]},420)};
   $('xl').onclick=()=>go(1);$('xr').onclick=()=>go(-1);
   const setMode=m=>{if(mob&&!document.body.classList.contains('xgo')){if(m==md)return;md=m;S.extm=md;pendM=null;mark();tint();const nb=prep(cur,md);show(nb,()=>{redraw();warm()});return}
