@@ -556,26 +556,24 @@ function vShop(b){
   app.innerHTML=`<div class="page">
    <header class="bar"><a class="pill glass ico" href="#b${b}" aria-label="Binoga qaytish">${IC.b}</a>${BRAND}
      ${sel('sb','Blok',BL.map(x=>[x,x+'-blok']),b)}${sel('sf','Qavat',[[1,"1-qavat · do'konlar"],...FLOORS.map(x=>[x,x+'-qavat'])],1)}
-     <span class="sp"></span></header>
+     <span class="sp"></span><a class="pill glass" href="#b${b}-q1-${us[0].k=='cafe'?us[0].id+'a':us[0].id}"><b style="color:var(--gold);margin-right:4px">360°</b>ko'rish</a></header>
    <div class="fwrap"><div class="fview">${S.nospin['s'+b]?'<div class="empty">1-qavatning 3D ko\'rinishi tayyorlanmoqda.</div>':'<div class="fbox spin" id="fbox"></div>'}</div></div>
-   <nav class="flist" aria-label="1-qavat xonalari">${us.map(u=>`<a data-u="${u.id}" tabindex="0"><i class="dot" style="background:var(--gold)"></i><span><b>${u.t}</b><small>${K[u.k]} · ${ar(u.a)} m²</small></span></a>`).join('')}</nav></div>`;
+   <nav class="flist" aria-label="1-qavat xonalari">${us.map(u=>`<a data-u="${u.id}" tabindex="0"><i class="dot" style="background:var(--gold)"></i><span><b>${u.t}</b><small>${K[u.k]} · ${ar(u.a)} m² · 360°</small></span></a>`).join('')}</nav></div>`;
   if(!S.nospin['s'+b])spin('s'+b,us.map(u=>({id:u.id,cls:'ap un',at:`data-u="${u.id}" aria-label="${u.t}, ${ar(u.a)} m²"`,tag:`${u.t} · ${ar(u.a)} m²`})));
 }
 
-/* ---------- 1-qavat: kirish lobbisi 360 (beton suvoq / ta'mirli) ---------- */
-const LREN=[['korobka','Beton suvoq'],['standart',"Ta'mirli"]];
-function vLobby(b){
-  const u=SHOPS.find(x=>x.id=='l'+b);if(V.ren!='korobka'&&V.ren!='standart')V.ren='standart';if(V.ren2&&!LREN.some(r=>r[0]==V.ren2))V.ren2='';
-  V.room='b'+b;V.yaw=0;V.pitch=0;
-  app.innerHTML=`<div class="tour" id="tour" data-dir="pano/lobby/" data-flip="0"><canvas></canvas><div class="load" id="load">Yuklanmoqda…</div>
-     <div class="split" id="split" hidden role="slider" tabindex="0" aria-label="Solishtirish chizig'i" aria-valuemin="0" aria-valuemax="100"></div>
-     <span class="pill glass cl" id="clA" hidden></span><span class="pill glass cl" id="clB" hidden></span></div>
+/* ---------- 1-qavat: do'kon / lobbi / kafe 360 (Blender render, ta'mirli holat) ---------- */
+const Q1P=u=>u.k=='cafe'?[[u.id+'a',u.t+' · 1'],[u.id+'b',u.t+' · 2'],[u.id+'c',u.t+' · 3']]:[[u.id,u.t]];
+function vQ1(b,id){
+  const us=SHOPS.filter(u=>u.id[1]==b),pts=us.flatMap(Q1P);if(!pts.some(p=>p[0]==id))id=pts[0][0];
+  const u=us.find(x=>id.startsWith(x.id)&&Q1P(x).some(p=>p[0]==id)),K={shop:"Do'kon",cafe:'Kafe',lobby:'Kirish lobbisi'};
+  V.room=id;V.ren2='';V.pitch=0;V.yaw=0;
+  app.innerHTML=`<div class="tour" id="tour" data-dir="pano/q1/" data-flip="0" data-one="1"><canvas></canvas><div class="load" id="load">Yuklanmoqda…</div>
+     <div class="split" id="split" hidden></div><span class="pill glass cl" id="clA" hidden></span><span class="pill glass cl" id="clB" hidden></span></div>
    <header class="bar"><a class="pill glass ico" href="#b${b}-q1" aria-label="1-qavatga qaytish">${IC.b}</a><button class="pill glass ico" id="clean" aria-label="Panellarni yashirish yoki ko'rsatish" aria-pressed="${document.body.classList.contains('clean')}">${IC.full}</button>
-     <div class="pill glass info"><b>${b}-blok kirish lobbisi</b><span class="x mute">1-qavat${u?` · ${ar(u.a)} m²`:''}</span></div><span class="sp"></span>
-     <div class="seg glass" id="rA" role="group" aria-label="Ta'mir holati">${LREN.map(r=>`<button data-r="${r[0]}" class="${r[0]==V.ren?'on':''}">${r[1]}</button>`).join('')}</div>
-     ${sel('cmp','Solishtirish',[['','Solishtirish'],...LREN.map(r=>[r[0],r[1]+' bilan'])],V.ren2)}</header>
-   <footer class="tb"><div class="rooms" id="rooms">${BL.map(x=>`<a class="pill glass${x==b?' on':''}" href="#b${x}-lobbi">${x}-blok lobbisi</a>`).join('')}</div></footer>`;
-  PV=pano($('tour'),{rooms:[['b'+b,'Lobbi',0]]},{},null,1);if(PV)loadPano();
+     <div class="pill glass info"><b>${u.t}</b><span class="x mute">${b}-blok · 1-qavat · ${K[u.k]} · ${ar(u.a)} m²</span></div><span class="sp"></span></header>
+   <footer class="tb"><div class="rooms" id="rooms">${pts.map(p=>`<button class="pill glass${p[0]==id?' on':''}" data-q1h="b${b}-q1-${p[0]}">${p[1]}</button>`).join('')}</div></footer>`;
+  PV=pano($('tour'),{rooms:[[id,'',0]]},{},null,1);if(PV)loadPano();
 }
 /* ---------- apartment: 360 tour ---------- */
 const TOURS={"2-1":{"dir":"pano/b2x1/","rooms":[["liv","Mehmonxona",0.9],["kit","Oshxona",-1.1],["bed1","Yotoqxona",-2.2],["bed2","Ikkinchi yotoqxona",-2.2],["hall","Yo'lak",-1.27],["bath","Hammom",0]]},"1-1":{"dir":"pano/b1x1/","rooms":[["liv","Mehmonxona",0],["kit","Oshxona",0],["bed","Yotoqxona",0],["hall","Yo'lak",0],["bath","Hammom",0]]},"1-2":{"dir":"pano/b1x2/","rooms":[["liv","Mehmonxona",0],["kit","Oshxona",0],["bed","Yotoqxona",0],["hall","Yo'lak",0],["bath","Hammom",0]]},"1-3":{"dir":"pano/b1x3/","rooms":[["liv","Yashash xonasi",0],["kit","Oshxona",0],["hall","Yo'lak",0],["bath","Hammom",0]]},"1-5":{"dir":"pano/b1x5/","rooms":[["liv","Mehmonxona",0],["kit","Oshxona",0],["bed","Yotoqxona",0],["hall","Yo'lak",0],["bath","Hammom",0]]},"2-2":{"dir":"pano/b2x2/","rooms":[["liv","Mehmonxona",0],["kit","Oshxona",0],["bed","Yotoqxona",0],["hall","Yo'lak",0],["bath","Hammom",0]]},"2-3":{"dir":"pano/b2x3/","rooms":[["liv","Mehmonxona",0],["kit","Oshxona",0],["bed1","Yotoqxona",0],["bed2","Ikkinchi yotoqxona",0],["hall","Yo'lak",0],["bath","Hammom",0]]},"2-4":{"dir":"pano/b2x4/","rooms":[["liv","Mehmonxona",0],["kit","Oshxona",0],["bed1","Yotoqxona",0],["bed2","Ikkinchi yotoqxona",0],["hall","Yo'lak",0],["bath","Hammom",0]]},"3-1":{"dir":"pano/b3x1/","rooms":[["liv","Mehmonxona",0],["kit","Oshxona",0],["bed1","Yotoqxona",0],["bed2","Ikkinchi yotoqxona",0],["hall","Yo'lak",0],["bath","Hammom",0]]},"3-2":{"dir":"pano/b3x2/","rooms":[["liv","Mehmonxona",0],["kit","Oshxona",0],["bed","Yotoqxona",0],["hall","Yo'lak",0],["bath","Hammom",0]]},"3-3":{"dir":"pano/b3x3/","rooms":[["liv","Mehmonxona",0],["kit","Oshxona",0],["bed1","Yotoqxona",0],["bed2","Ikkinchi yotoqxona",0],["hall","Yo'lak",0],["bath","Hammom",0]]},"3-4":{"dir":"pano/b3x4/","rooms":[["liv","Yashash xonasi",0],["kit","Oshxona",0],["bath","Hammom",0]]},"3-5":{"dir":"pano/b3x5/","rooms":[["liv","Mehmonxona",0],["kit","Oshxona",0],["bed","Yotoqxona",0],["hall","Yo'lak",0],["bath","Hammom",0]]},"3-6":{"dir":"pano/b3x6/","rooms":[["liv","Mehmonxona",0],["kit","Oshxona",0],["bed","Yotoqxona",0],["hall","Yo'lak",0],["bath","Hammom",0]]},"1-4":{"dir":"pano/b1x1/","rooms":[["liv","Mehmonxona",0],["kit","Oshxona",0],["bed","Yotoqxona",0],["hall","Yo'lak",0],["bath","Hammom",0]],"flip":1},"1-6":{"dir":"pano/b1x5/","rooms":[["liv","Mehmonxona",0],["kit","Oshxona",0],["bed","Yotoqxona",0],["hall","Yo'lak",0],["bath","Hammom",0]],"flip":1}};
@@ -782,14 +780,14 @@ function vStreet(id){
 /* ---------- router ---------- */
 function parse(){const h=location.hash.slice(1);let m;
   if(h=='parking')return{park:1};if(h=='aylana')return{ext:1};if(m=h.match(/^kocha(?:-(\w+))?$/))return{street:m[1]||''};
-  if(m=h.match(/^b([123])-lobbi$/))return{b:m[1],lobby:1};
+  if(m=h.match(/^b([123])-q1-([a-z0-9]+)$/))return{b:m[1],q1:m[2]};
   if(m=h.match(/^b(?:lok-)?([123])(?:-q([1-9]))?(?:-x([1-6]))?$/))return{b:m[1],f:m[2]?+m[2]:null,x:m[3]?+m[3]:null};
   return{}}
 function render(){
   if(!P)return;PV=null;document.body.classList.remove('look');route=parse();let {b,f,x}=route;
   if(x&&!P[b].apts.some(a=>a.n==x))x=route.x=null;
   if(x&&!f)f=route.f=5;
-  if(route.lobby)vLobby(route.b);else if(route.street!==undefined)vStreet(route.street);else if(route.ext)vExt();else if(route.park)vPark();else if(f==1)vShop(b);else if(x)vApt(b,f,x);else if(f)vFloor(b,f);else{route.ext=1;if(b){S.extb=b}vExt()}
+  if(route.q1)vQ1(route.b,route.q1);else if(route.street!==undefined)vStreet(route.street);else if(route.ext)vExt();else if(route.park)vPark();else if(f==1)vShop(b);else if(x)vApt(b,f,x);else if(f)vFloor(b,f);else{route.ext=1;if(b){S.extb=b}vExt()}
 }
 app.addEventListener('click',e=>{
   const t=e.target,q=s=>t.closest(s);let z;
@@ -801,6 +799,8 @@ app.addEventListener('click',e=>{
   if((z=q('[data-v]'))){S.view=+z.dataset.v;render();return}
   if((z=q('[data-fm]'))){S.fmode=z.dataset.fm;render();return}
   if((z=q('[data-rot]'))){S.fv=(S.fv+ +z.dataset.rot+4)%4;render();return}
+  if((z=q('[data-q1h]'))){location.hash=z.dataset.q1h;return}
+  if((z=q('[data-u]'))&&route.f==1&&!route.q1){location.hash=`b${route.b}-q1-${SHOPS.find(u=>u.id==z.dataset.u).k=='cafe'?z.dataset.u+'a':z.dataset.u}`;return}
   if((z=q('polygon.ap'))){if(z.dataset.x&&!z.classList.contains('sold'))location.hash=`b${route.b}-q${route.f}-x${z.dataset.x}`;return}
   if((z=q('#rA [data-r]'))){V.ren=z.dataset.r;if(V.ren2==V.ren){V.ren2='';$('cmp').value=''}loadPano();return}
   if((z=q('[data-room]'))){V.room=z.dataset.room;const r=(route.park?PARK:TOURS[route.b+'-'+route.x]).rooms.find(k=>k[0]==V.room);V.yaw=r[2];V.pitch=0;loadPano();return}
