@@ -291,6 +291,7 @@ body.clean .tour~.tb,body.clean .tour~.bar>:not(.ico){display:none}
   .fbox img{max-height:calc(100dvh - 210px)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.xsea .xstage .xs{transition:opacity .55s ease,filter .55s ease,transform .7s cubic-bezier(.2,.7,.2,1)!important;animation:none!important}.xsea .xstage .xs.xbo{filter:blur(16px) brightness(.96)!important;transform:translateX(calc(var(--xd)*2.5%)) scale(1.05)}.xsea .xstage .xs.xbi{filter:blur(16px) brightness(.96)!important;transform:translateX(calc(var(--xd)*-2.5%)) scale(1.05)}.xsea .xtint{opacity:0!important}
 </style>
 </head>
 <body>
@@ -499,7 +500,7 @@ function vExt(){
   const show=(b,done)=>{const [a]=layer();b.play().catch(()=>{});b.classList.remove('hid');a.classList.add('hid');a.pause();if(mob){a.removeAttribute('src');a.removeAttribute('poster');a.load()}a.id='xb';b.id='xa';$('xbg').style.backgroundImage=`url(${b.poster})`;done&&done()};
   let queue=0,pendM=null;
   const after=()=>{busy=false;warm();if(pendM!=null){const m=pendM;pendM=null;setMode(m);return}if(queue){const q=queue;queue=0;go(q)}};
-  const go=dir=>{if(busy){queue=dir;return}busy=true;const to=(cur+dir+N)%N,c=dir>0?`f${cur}`:`r${to}`;document.body.classList.add('xgo');
+  const go=dir=>{if(busy){queue=dir;return}busy=true;const to=(cur+dir+N)%N,c=dir>0?`f${cur}`:`r${to}`;document.body.classList.add('xgo');if(md!=1)return blurGo(dir,to);
     const nb=prep(to,md);let done=false,tm=null;
     const fin=()=>{if(done)return;done=true;clearTimeout(tm);vid.onended=vid.onerror=vid.oncanplay=null;cur=to;S.extp=cur;mark();show(nb,()=>{redraw();requestAnimationFrame(()=>{document.body.classList.remove('xmove','xgo');after()})})};
     tm=setTimeout(fin,3500);
@@ -507,6 +508,13 @@ function vExt(){
     vid.onended=fin;vid.onerror=fin;
     vid.src=getU(clipU(c));vid.load();
     if(vid.readyState>=2)st();else vid.oncanplay=()=>{vid.oncanplay=null;st()}};
+  /* fasl saqlanadigan o'tish: yozgi aylanish klipi o'rniga blur bilan almashish (Peshindan boshqa rejimlar) */
+  const blurGo=(dir,to)=>{const [a]=layer(),nb=prep(to,md),t0=performance.now();let ok=false;
+    document.body.classList.add('xsea');document.body.style.setProperty('--xd',dir>0?'-1':'1');a.classList.add('xbo');
+    const fin=()=>{if(ok)return;ok=true;nb.oncanplay=nb.onplaying=null;const w=Math.max(0,380-(performance.now()-t0));
+      setTimeout(()=>{nb.classList.add('xbi');cur=to;S.extp=cur;mark();show(nb,()=>{redraw();requestAnimationFrame(()=>requestAnimationFrame(()=>nb.classList.remove('xbi')));
+        setTimeout(()=>{a.classList.remove('xbo');document.body.classList.remove('xsea','xmove','xgo');after()},620)})},w)};
+    nb.oncanplay=fin;nb.onplaying=fin;nb.play().catch(()=>{});if(nb.readyState>=2)fin();setTimeout(fin,1800)};
   $('xl').onclick=()=>go(1);$('xr').onclick=()=>go(-1);
   const setMode=m=>{if(mob&&!document.body.classList.contains('xgo')){if(m==md)return;md=m;S.extm=md;pendM=null;mark();tint();const nb=prep(cur,md);show(nb,()=>{redraw();warm()});return}
     if(busy){pendM=m;document.querySelectorAll('.xmodes button').forEach(b=>b.classList.toggle('on',+b.dataset.xm==m));return}if(m==md)return;md=m;S.extm=md;mark();tint();busy=true;const nb=prep(cur,md);let ok=false;
