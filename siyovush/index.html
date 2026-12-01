@@ -508,13 +508,25 @@ function vExt(){
     vid.onended=fin;vid.onerror=fin;
     vid.src=getU(clipU(c));vid.load();
     if(vid.readyState>=2)st();else vid.oncanplay=()=>{vid.oncanplay=null;st()}};
-  /* fasl saqlanadigan o'tish: yozgi aylanish klipi o'rniga blur bilan almashish (Peshindan boshqa rejimlar) */
-  const blurGo=(dir,to)=>{const [a]=layer(),nb=prep(to,md),t0=performance.now();let ok=false;
-    document.body.classList.add('xsea');document.body.style.setProperty('--xd',dir>0?'-1':'1');a.classList.add('xbo');
-    const fin=()=>{if(ok)return;ok=true;nb.oncanplay=nb.onplaying=null;const w=Math.max(0,380-(performance.now()-t0));
-      setTimeout(()=>{nb.classList.add('xbi');cur=to;S.extp=cur;mark();show(nb,()=>{redraw();requestAnimationFrame(()=>requestAnimationFrame(()=>nb.classList.remove('xbi')));
-        setTimeout(()=>{a.classList.remove('xbo');document.body.classList.remove('xsea','xmove','xgo');after()},620)})},w)};
-    nb.oncanplay=fin;nb.onplaying=fin;nb.play().catch(()=>{});if(nb.readyState>=2)fin();setTimeout(fin,1800)};
+  /* fasl saqlanadigan o'tish: yozgi klip o'rniga yo'nalishli harakat-blur (whip pan), kreditsiz, canvasda */
+  const blurGo=(dir,to)=>{const [a]=layer(),nb=prep(to,md),st=$('xst');let ready=false,done=false;
+    const W=Math.max(320,Math.round(st.clientWidth*.6)),H=Math.max(180,Math.round(st.clientHeight*.6));
+    const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transition:opacity .25s ease';
+    st.appendChild(cv);const g=cv.getContext('2d');
+    const snap=v=>{const c=document.createElement('canvas');c.width=W;c.height=H;try{c.getContext('2d').drawImage(v,0,0,W,H)}catch(e){}return c};
+    const A=snap(a);let B=null;const S=24,ei=t=>t*t*t,eo=t=>1-Math.pow(1-t,3);
+    const draw=(im,off,spr,zm,al)=>{const w=W*zm,h=H*zm,x0=(W-w)/2+off,y0=(H-h)/2;for(let k=0;k<S;k++){g.globalAlpha=al/(k+1);g.drawImage(im,x0+(k/(S-1)-.5)*spr,y0,w,h)}g.globalAlpha=1};
+    const sh=(x)=>{g.fillStyle=`rgba(255,255,255,${x})`;g.fillRect(0,0,W,H)};
+    nb.oncanplay=nb.onplaying=()=>{ready=true};nb.play().catch(()=>{});if(nb.readyState>=2)ready=true;setTimeout(()=>ready=true,2200);
+    const T1=420,T2=560,X=.14,SP=.32;let t0=performance.now(),ph=1,t1=0;
+    const fr=now=>{if(done)return;g.clearRect(0,0,W,H);
+      if(ph==1){const p=Math.min(1,(now-t0)/T1),e=ei(p);draw(A,dir*-1*e*W*X,e*W*SP,1+e*.06,1);sh(e*.06);
+        if(p>=1&&ready){B=snap(nb);ph=2;t1=now;cur=to;S.extp=cur;mark();show(nb,()=>{redraw()})}}
+      else{const q=Math.min(1,(now-t1)/T2),e=eo(q),r=1-e;
+        draw(B,dir*r*W*X,r*W*SP,1+r*.06,1);if(q<.25)draw(A,dir*-1*W*X,W*SP,1.06,1-q/.25);sh(r*.06);
+        if(q>=1){done=true;cv.style.opacity='0';setTimeout(()=>{cv.remove();document.body.classList.remove('xsea','xmove','xgo');after()},260);return}}
+      requestAnimationFrame(fr)};
+    requestAnimationFrame(fr)};
   $('xl').onclick=()=>go(1);$('xr').onclick=()=>go(-1);
   const setMode=m=>{if(mob&&!document.body.classList.contains('xgo')){if(m==md)return;md=m;S.extm=md;pendM=null;mark();tint();const nb=prep(cur,md);show(nb,()=>{redraw();warm()});return}
     if(busy){pendM=m;document.querySelectorAll('.xmodes button').forEach(b=>b.classList.toggle('on',+b.dataset.xm==m));return}if(m==md)return;md=m;S.extm=md;mark();tint();busy=true;const nb=prep(cur,md);let ok=false;
