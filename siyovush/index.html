@@ -568,7 +568,7 @@ function vQ1(b,id){
   const us=SHOPS.filter(u=>u.id[1]==b),pts=us.flatMap(Q1P);if(!pts.some(p=>p[0]==id))id=pts[0][0];
   const u=us.find(x=>id.startsWith(x.id)&&Q1P(x).some(p=>p[0]==id)),K={shop:"Do'kon",cafe:'Kafe',lobby:'Kirish lobbisi'};
   V.room=id;V.ren2='';V.pitch=0;V.yaw=0;
-  app.innerHTML=`<div class="tour" id="tour" data-dir="pano/q1/" data-flip="0" data-one="1"><canvas></canvas><div class="load" id="load">Yuklanmoqda…</div>
+  app.innerHTML=`<div class="tour" id="tour" data-dir="pano/q1r/" data-flip="0" data-one="1"><canvas></canvas><div class="load" id="load">Yuklanmoqda…</div>
      <div class="split" id="split" hidden></div><span class="pill glass cl" id="clA" hidden></span><span class="pill glass cl" id="clB" hidden></span></div>
    <header class="bar"><a class="pill glass ico" href="#b${b}-q1" aria-label="1-qavatga qaytish">${IC.b}</a><button class="pill glass ico" id="clean" aria-label="Panellarni yashirish yoki ko'rsatish" aria-pressed="${document.body.classList.contains('clean')}">${IC.full}</button>
      <div class="pill glass info"><b>${u.t}</b><span class="x mute">${b}-blok · 1-qavat · ${K[u.k]} · ${ar(u.a)} m²</span></div><span class="sp"></span></header>
