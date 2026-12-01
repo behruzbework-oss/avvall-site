@@ -2,9 +2,12 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
+<script>if(/(^|\.)avvall\.uz$/.test(location.hostname))location.replace('https://siyovushhouse.uz/'+location.hash)</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Siyovush House</title>
 <meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://siyovushhouse.uz/">
 <meta name="description" content="Siyovush House turar joy majmuasi: bloklar, qavatlar va xonadonlar.">
 <meta name="theme-color" content="#161a18">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -323,7 +326,7 @@ const legend=()=>`<div class="legend">${Object.values(ST).map(o=>`<span><i class
 
 /* ---------- data ---------- */
 /* narx va holatlar: boshqaruv panelidan (siyovush.avvall.uz/api/config); ishlamasa status.json */
-const API=location.host=='siyovush.avvall.uz'?'/api/config':'https://siyovush.avvall.uz/api/config';
+const API=location.host=='siyovushhouse.uz'?'/api/config':'https://siyovushhouse.uz/api/config';
 function applyCfg(c){status={};PRICE={};CUR=c.currency=='USD'?'USD':'UZS';for(const [k,u] of Object.entries(c.units||{})){status[k]=u.s;if(u.p)PRICE[k]=u.p}}
 function count(b,f){const c={free:0,hold:0,sold:0};for(const q of (f?[f]:FLOORS))for(const a of P[b].apts)c[st(key(b,q,a.n))]++;return c}
 
@@ -640,10 +643,10 @@ function pano(el,t,pts,a,span){
 }
 
 /* ---------- ko'cha 360: 15 nuqta, ko'chadan blok/qavat tanlash ---------- */
-const STR={pts:{s1:[-28,-39],s2:[-10,-39],s3:[10,-39],s4:[30,-39.5],c0:[-34,-40.5],w1:[-31,5],w2:[-31,-22],n1:[30,21],n2:[8,21],n3:[-15,21],e1:[35,-28],e2:[39.5,-8],e3:[43,12],h1:[5,-15],h2:[22,-12]},
+const STR={pts:{s2:[-10,-39],s3:[10,-39],s4:[30,-39.5],w2:[-31,-22],n1:[30,21],n2:[8,21],e1:[35,-28],h1:[5,-15],h2:[22,-12]},
   names:{s1:"Janubiy ko'cha · 1",s2:"Janubiy ko'cha · 2",s3:"Janubiy ko'cha · 3",s4:"Janubiy ko'cha · 4",c0:"Janubi-g'arbiy burchak",w1:"G'arbiy ko'cha · 1",w2:"G'arbiy ko'cha · 2",n1:"Shimoliy ko'cha · 1",n2:"Shimoliy ko'cha · 2",n3:"Shimoliy ko'cha · 3",e1:"Sharqiy ko'cha · 1",e2:"Sharqiy ko'cha · 2",e3:"Sharqiy ko'cha · 3",h1:"Hovli · 1",h2:"Hovli · 2"},
   blk:{'3':[[-23.85,-10.05],[2.45,16.15]],'1':[[2.85,-2.25],[33.85,15.15]],'2':[[-24.05,-33.85],[-5.45,-10.45]]},
-  park:[[[7.7,-33.3],[29.5,-25.1]],[[14.1,22.9],[35.9,28.9]]],v:'1'};
+  park:[[[7.7,-33.3],[29.5,-25.1]],[[14.1,22.9],[35.9,28.9]]],v:'2'};
 function vStreet(id){
   if(!STR.pts[id])id=S.strp&&STR.pts[S.strp]?S.strp:'s3';S.strp=id;
   const P0=STR.pts[id],C=[2.95,-6.8],nm=STR.names[id];
@@ -683,7 +686,7 @@ function vStreet(id){
   let H=[0,-1,0],mk=null,raf=0;
   const enc=l=>Math.round(255*(l<=.0031308?12.92*l:1.055*Math.pow(l,1/2.4)-.055)),FG=[0,...[1,2,3,4,5,6,7,8,9].map(f=>enc(f*20/255))];
   const BR={137:'3',188:'1',225:'2'};
-  const dec=px=>{if(!px)return null;if(px[2]>128)return{park:1};let b=null;for(const r in BR)if(Math.abs(px[0]-r)<5)b=BR[r];if(!b)return null;
+  const dec=px=>{if(!px)return null;if(px[2]>128)return null;let b=null;for(const r in BR)if(Math.abs(px[0]-r)<5)b=BR[r];if(!b)return null;
     let f=0,bd=99;FG.forEach((g,i)=>{const e=Math.abs(px[1]-g);if(e<bd){bd=e;f=i}});return bd<5&&f>0?{b,f,r:+Object.keys(BR).find(r=>BR[r]==b),g:FG[f]}:{b,f:0,r:+Object.keys(BR).find(r=>BR[r]==b),g:-1}};
   const dirAt=(cx,cy)=>{const R=cv.getBoundingClientRect(),w=R.width,h=R.height;let px=((cx-R.left)/w*2-1)*(w/h),py=(1-(cy-R.top)/h)*2-1;
     let d=[px,py,1/Math.tan(V2.fov/2)];const n=Math.hypot(...d);d=d.map(x=>x/n);
@@ -696,7 +699,7 @@ function vStreet(id){
     const cyy=Math.cos(V2.yaw),syy=Math.sin(V2.yaw);d=[d[0]*cyy-d[2]*syy,d[1],d[0]*syy+d[2]*cyy];
     const cp=Math.cos(V2.pitch),sp=Math.sin(V2.pitch);d=[d[0],d[1]*cp-d[2]*sp,d[1]*sp+d[2]*cp];
     if(d[2]<=.05)return null;const F=1/Math.tan(V2.fov/2);return [((d[0]/d[2]*F)/(w/h)+1)/2*w,(1-(d[1]/d[2]*F+1)/2)*h]};
-  const nb=Object.entries(STR.pts).filter(([k,p])=>k!=id).map(([k,p])=>{const dx=p[0]-P0[0],dy=p[1]-P0[1],dist=Math.hypot(dx,dy);return{k,dist,az:Math.atan2(dx,dy),el:-Math.atan(1.75/dist)}}).filter(o=>o.dist<34).sort((a,b)=>a.dist-b.dist).slice(0,4);
+  const nb=Object.entries(STR.pts).filter(([k,p])=>k!=id).map(([k,p])=>{const dx=p[0]-P0[0],dy=p[1]-P0[1],dist=Math.hypot(dx,dy);return{k,dist,az:Math.atan2(dx,dy),el:-Math.atan(1.75/dist)}}).filter(o=>o.dist<42).sort((a,b)=>a.dist-b.dist).slice(0,4);
   const hot=$('sthot');hot.innerHTML=nb.map(o=>`<a class="sgo" href="#kocha-${o.k}" data-k="${o.k}" aria-label="${STR.names[o.k]} nuqtasiga o'tish"><i></i><span class="pill glass">${STR.names[o.k]}</span></a>`).join('');
   const cone=$('scone');
   const draw=()=>{raf=0;if(!document.body.contains(cv))return;const dpr=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);
