@@ -1,0 +1,79 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Yangi O'zbekiston — 360° showroom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101417;--card:#182026;--line:#27323a;--tx:#e9eef0;--mu:#93a2ab;--ac:#4f8fd6;--ac2:#f0b23a}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Geologica,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{padding:28px 20px 8px;max-width:1180px;margin:0 auto}
+.kick{color:var(--ac2);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+h1{font-weight:500;font-size:clamp(28px,5vw,46px);margin:6px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mu);font-size:15px;max-width:60ch;line-height:1.5}
+main{max-width:1180px;margin:0 auto;padding:10px 20px 60px}
+h2{font-weight:500;font-size:18px;margin:34px 0 12px}
+.plan{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0c0f11}
+.plan img{display:block;width:100%;height:auto}
+.planwrap{overflow-x:auto;border-radius:14px}.planin{position:relative;min-width:900px}
+.dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:0;background:var(--ac);color:#fff;cursor:pointer;box-shadow:0 0 0 5px rgba(79,143,214,.28),0 2px 8px rgba(0,0,0,.5);display:grid;place-items:center;font:600 10px Geologica,sans-serif;transition:transform .15s}
+.dot:hover{transform:scale(1.2)}.dot.off{background:#56636b;box-shadow:none;cursor:default;opacity:.6}
+.dot span{position:absolute;left:50%;top:-28px;transform:translateX(-50%);white-space:nowrap;background:rgba(10,13,15,.9);padding:3px 8px;border-radius:6px;font-weight:400;font-size:11px;opacity:0;pointer-events:none;transition:opacity .15s}.dot:hover span{opacity:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:2/1;background:#0c0f11 center/cover;cursor:pointer;position:relative}
+.thumb:after{content:"360°";position:absolute;right:10px;top:10px;background:rgba(10,13,15,.7);backdrop-filter:blur(6px);padding:4px 9px;border-radius:999px;font-size:11px;letter-spacing:.06em}
+.cb{padding:14px 14px 16px}.cb b{font-weight:500;font-size:15px;display:block;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--tx);padding:7px 11px;border-radius:999px;font:400 13px Geologica,sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--ac);color:#fff}.chip.off{opacity:.35;cursor:default}
+.note{color:var(--mu);font-size:13px;margin-top:26px;line-height:1.5}
+#v{position:fixed;inset:0;background:#000;display:none;z-index:10}#v.on{display:block}
+#gl{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#gl:active{cursor:grabbing}
+.vt{position:absolute;left:0;right:0;top:0;padding:calc(14px + env(safe-area-inset-top)) 16px 30px;display:flex;justify-content:space-between;align-items:flex-start;background:linear-gradient(#000a,#0000);pointer-events:none}
+.vt div{font-size:13px;color:#cfd8dc}.vt b{display:block;font-weight:500;font-size:18px;color:#fff}
+.x{pointer-events:auto;border:0;background:rgba(20,26,30,.7);backdrop-filter:blur(8px);color:#fff;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer}
+.vb{position:absolute;left:0;right:0;bottom:0;padding:30px 12px calc(14px + env(safe-area-inset-bottom));display:flex;gap:6px;justify-content:center;flex-wrap:wrap;background:linear-gradient(#0000,#000b)}
+.vb .chip{background:rgba(20,26,30,.7);backdrop-filter:blur(8px)}.vb .chip.cur{background:var(--ac);border-color:var(--ac)}
+#ld{position:absolute;inset:0;display:grid;place-items:center;color:#cfd8dc;font-size:14px;pointer-events:none}
+</style></head><body>
+<header><div class="kick">Xorazm · Bog'ot · Nurafshon</div><h1>Yangi O'zbekiston</h1>
+<div class="sub">7 qavatli uchta turar joy binosi. Xonani tanlang va ichini 360° aylantirib ko'ring: sichqoncha yoki barmoq bilan suring, g'ildirak bilan yaqinlashtiring.</div></header>
+<main>
+<h2>Tipik qavat (2–7) · 1-1 bino</h2>
+<div class="planwrap"><div class="plan planin"><img src="pano/plan_QAV11.jpg" alt="Tipik qavat rejasi" loading="lazy"><div id="pA"></div></div></div>
+<h2>1-qavat · do'konlar va kafe</h2>
+<div class="planwrap"><div class="plan planin"><img src="pano/plan_QAV11F1.jpg" alt="1-qavat rejasi" loading="lazy"><div id="pF"></div></div></div>
+<h2>Xonadonlar va xonalar</h2><div class="grid" id="g"></div>
+<div class="note">Bu ishchi versiya: ko'rinishlar 3D modeldan olingan, pardoz va mebel taxminiy. 49 xonadonli bloklar (2-1, 3-1) keyin qo'shiladi.</div>
+</main>
+<div id="v"><canvas id="gl"></canvas><div id="ld">Yuklanmoqda…</div><div class="vt"><div><b id="vn"></b><span id="vg"></span></div><button class="x" id="vx" aria-label="Yopish">×</button></div><div class="vb" id="vb"></div></div>
+<script>
+const P=[{"group": "x2", "group_title": "2 xonali xonadon · 61,27 m²", "id": "x2_umumiy", "title": "Umumiy xona", "root": "QAV11", "x": 19.9, "y": 11.4}, {"group": "x2", "group_title": "2 xonali xonadon · 61,27 m²", "id": "x2_yotoq", "title": "Yotoqxona", "root": "QAV11", "x": 16.4, "y": 12.95}, {"group": "x2", "group_title": "2 xonali xonadon · 61,27 m²", "id": "x2_oshxona", "title": "Oshxona", "root": "QAV11", "x": 13.2, "y": 14.6}, {"group": "x2", "group_title": "2 xonali xonadon · 61,27 m²", "id": "x2_kirish", "title": "Kirish", "root": "QAV11", "x": 13.0, "y": 10.9}, {"group": "x2", "group_title": "2 xonali xonadon · 61,27 m²", "id": "x2_sanuzel", "title": "Sanuzel", "root": "QAV11", "x": 16.3, "y": 10.2}, {"group": "x3a", "group_title": "3 xonali xonadon · 73,76 m²", "id": "x3a_umumiy", "title": "Umumiy xona", "root": "QAV11", "x": 6.96, "y": 13.6}, {"group": "x3a", "group_title": "3 xonali xonadon · 73,76 m²", "id": "x3a_yotoq", "title": "Yotoqxona", "root": "QAV11", "x": 3.6, "y": 13.6}, {"group": "x3a", "group_title": "3 xonali xonadon · 73,76 m²", "id": "x3a_xona2", "title": "Ikkinchi xona", "root": "QAV11", "x": 3.4, "y": 16.9}, {"group": "x3a", "group_title": "3 xonali xonadon · 73,76 m²", "id": "x3a_xona3", "title": "Uchinchi xona", "root": "QAV11", "x": 1.6, "y": 10.5}, {"group": "x3a", "group_title": "3 xonali xonadon · 73,76 m²", "id": "x3a_kirish", "title": "Kirish", "root": "QAV11", "x": 7.64, "y": 10.4}, {"group": "x3a", "group_title": "3 xonali xonadon · 73,76 m²", "id": "x3a_sanuzel", "title": "Sanuzel", "root": "QAV11", "x": 4.67, "y": 10.4}, {"group": "x3b", "group_title": "3 xonali xonadon · 71,66 m²", "id": "x3b_umumiy", "title": "Umumiy xona", "root": "QAV11", "x": 19.66, "y": 5.0}, {"group": "x3b", "group_title": "3 xonali xonadon · 71,66 m²", "id": "x3b_xona2", "title": "Ikkinchi xona", "root": "QAV11", "x": 16.26, "y": 5.0}, {"group": "x3b", "group_title": "3 xonali xonadon · 71,66 m²", "id": "x3b_yotoq", "title": "Yotoqxona", "root": "QAV11", "x": 10.47, "y": 4.2}, {"group": "x3b", "group_title": "3 xonali xonadon · 71,66 m²", "id": "x3b_kirish", "title": "Kirish", "root": "QAV11", "x": 13.06, "y": 7.4}, {"group": "x3b", "group_title": "3 xonali xonadon · 71,66 m²", "id": "x3b_sanuzel", "title": "Sanuzel", "root": "QAV11", "x": 13.36, "y": 3.76}, {"group": "kafe", "group_title": "Kafe · 1-qavat", "id": "kafe_zal", "title": "Zal", "root": "QAV11F1", "x": 24.0, "y": 4.6}, {"group": "kafe", "group_title": "Kafe · 1-qavat", "id": "kafe_oyna", "title": "Oyna oldi", "root": "QAV11F1", "x": 28.6, "y": 3.6}, {"group": "dokon", "group_title": "Do'konlar · 1-qavat", "id": "dokon_2", "title": "Do'kon №2", "root": "QAV11F1", "x": 18.2, "y": 4.4}, {"group": "dokon", "group_title": "Do'konlar · 1-qavat", "id": "dokon_1", "title": "Do'kon №1", "root": "QAV11F1", "x": 11.8, "y": 3.6}];const HAVE=new Set(["x2_umumiy", "x2_yotoq"]);
+const G={};P.forEach(p=>{(G[p.group]=G[p.group]||{t:p.group_title,r:[]}).r.push(p)});
+const $=s=>document.querySelector(s);
+function chip(p,cur){const b=document.createElement('button');b.className='chip'+(HAVE.has(p.id)?'':' off')+(cur?' cur':'');b.textContent=p.title;if(HAVE.has(p.id))b.onclick=()=>open360(p.id);return b}
+for(const k in G){const g=G[k],c=document.createElement('div');c.className='card';const f=g.r.find(p=>HAVE.has(p.id));
+ const t=document.createElement('div');t.className='thumb';if(f){t.style.backgroundImage=`url(pano/t_${f.id}.jpg)`;t.onclick=()=>open360(f.id)}
+ const b=document.createElement('div');b.className='cb';b.innerHTML=`<b>${g.t}</b>`;const ch=document.createElement('div');ch.className='chips';g.r.forEach(p=>ch.appendChild(chip(p)));b.appendChild(ch);c.append(t,b);$('#g').appendChild(c)}
+P.forEach((p,i)=>{const d=document.createElement('button');d.className='dot'+(HAVE.has(p.id)?'':' off');d.style.left=((p.x+3.6)/96*100)+'%';d.style.top=((21.1-p.y)/24*100)+'%';d.innerHTML='360<span>'+p.title+'</span>';if(HAVE.has(p.id))d.onclick=()=>open360(p.id);(p.root==='QAV11'?$('#pA'):$('#pF')).appendChild(d)});
+// --- WebGL equirect viewer (no libraries)
+const cv=$('#gl'),gl=cv.getContext('webgl',{antialias:false});let yaw=0,pit=0,fov=1.5,vy=0,vp=0,tex=null,cur=null,raf=0,drag=null;
+const vs='attribute vec2 a;varying vec2 v;void main(){v=a;gl_Position=vec4(a,0.,1.);}';
+const fs='precision highp float;varying vec2 v;uniform sampler2D t;uniform vec3 r;uniform float as;void main(){float f=tan(r.z*.5);vec3 d=normalize(vec3(v.x*f*as,v.y*f,-1.));float cp=cos(r.y),sp=sin(r.y),cy=cos(r.x),sy=sin(r.x);d=vec3(d.x,d.y*cp-d.z*sp,d.y*sp+d.z*cp);d=vec3(d.x*cy+d.z*sy,d.y,-d.x*sy+d.z*cy);float u=atan(d.x,-d.z)/6.2831853+.5;float w=asin(clamp(d.y,-1.,1.))/3.14159265+.5;gl_FragColor=texture2D(t,vec2(u,1.-w));}';
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+const ur=gl.getUniformLocation(pr,'r'),ua=gl.getUniformLocation(pr,'as');
+function size(){const d=Math.min(2,devicePixelRatio||1);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;gl.viewport(0,0,cv.width,cv.height)}
+function draw(){if(!drag){yaw+=vy;pit+=vp;vy*=.93;vp*=.93}pit=Math.max(-1.45,Math.min(1.45,pit));gl.uniform3f(ur,yaw,pit,fov);gl.uniform1f(ua,cv.width/cv.height);if(tex)gl.drawArrays(gl.TRIANGLE_STRIP,0,4);raf=requestAnimationFrame(draw)}
+function load(id){$('#ld').style.display='grid';const im=new Image();im.onload=()=>{if(cur!==id)return;const mx=gl.getParameter(gl.MAX_TEXTURE_SIZE);let src=im;if(im.width>mx){const c=document.createElement('canvas');c.width=mx;c.height=mx/2;c.getContext('2d').drawImage(im,0,0,c.width,c.height);src=c}
+ if(tex)gl.deleteTexture(tex);tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);$('#ld').style.display='none'};im.src='pano/'+id+'.jpg'}
+function open360(id){const p=P.find(q=>q.id===id);cur=id;$('#v').classList.add('on');document.body.style.overflow='hidden';$('#vn').textContent=p.title;$('#vg').textContent=p.group_title;const vb=$('#vb');vb.innerHTML='';G[p.group].r.forEach(q=>vb.appendChild(chip(q,q.id===id)));yaw=0;pit=0;fov=1.5;size();load(id);cancelAnimationFrame(raf);draw();history.replaceState(null,'','#'+id)}
+function close360(){$('#v').classList.remove('on');document.body.style.overflow='';cancelAnimationFrame(raf);cur=null;history.replaceState(null,'',location.pathname)}
+$('#vx').onclick=close360;addEventListener('keydown',e=>{if(e.key==='Escape')close360()});addEventListener('resize',()=>{if(cur)size()});
+const pts=new Map();let pd=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag=[e.clientX,e.clientY];vy=vp=0});
+cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const a=[...pts.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pd)fov=Math.max(.6,Math.min(1.9,fov*pd/d));pd=d;return}
+ const k=fov/cv.clientHeight,dx=(e.clientX-drag[0])*k,dy=(e.clientY-drag[1])*k;yaw-=dx;pit+=dy;vy=-dx;vp=dy;drag=[e.clientX,e.clientY]});
+const up=e=>{pts.delete(e.pointerId);pd=0;if(!pts.size)drag=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();fov=Math.max(.6,Math.min(1.9,fov*(1+e.deltaY*.001)))},{passive:false});
+if(location.hash&&HAVE.has(location.hash.slice(1)))open360(location.hash.slice(1));
+</script></body></html>

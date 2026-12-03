@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /zumrad/
 Disallow: /siyovush/
+Disallow: /yangi-uzbekiston/
 Disallow: /bot/
 Disallow: /tools/
 
