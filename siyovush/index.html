@@ -138,7 +138,10 @@ h1,h2,h3,p{margin:0}
 .xar2{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:0;color:#fff;cursor:pointer;transition:transform .15s,background .2s}
 .xar2:hover{transform:scale(1.06)}.xar2:active{transform:scale(.94)}
 .xar2 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:1100px){.xnav:not(.m){bottom:72px}}
+@media (max-width:1100px){.xnav:not(.m){bottom:72px}
+.xhint{position:absolute;z-index:6;left:50%;transform:translateX(-50%);bottom:136px;height:30px;font-size:12px;pointer-events:none;opacity:.9;white-space:nowrap}
+.mob .xhint{bottom:78px}
+.xstage{cursor:grab}.xdrag,.xdrag *{cursor:grabbing!important}}
 .xnav.m{bottom:14px}.xnav.m .xar2{width:46px;height:46px}.xnav.m .xnc{min-width:130px}
 .xbg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.7);transform:scale(1.1)}
 .xstage{position:absolute}
@@ -444,7 +447,7 @@ function vExt(){
     app.innerHTML=`<div class="xwrap mob"><div class="xview" id="xview"><div class="xbg" id="xbg" style="background-image:url(${PO(cur,md)})"></div>${stageH}
       <div class="xvtop"></div><div class="xvbot"></div>
       <header class="xmhead"><span class="xmlogo pill glass ico" aria-hidden="true"><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20.5V3.5h15v6.5h-8v10.5z"/><path d="M4.5 8.5h7M4.5 13.5h7M15.5 3.5v6.5" opacity=".55"/></svg></span><span class="xmt"><b>Siyovush House</b><small>360° ko'rish</small></span><a class="pill glass" id="x360" style="margin-left:auto;height:34px;font-size:12px;text-decoration:none" href="#kocha" aria-label="360 ko'rishni ochish"><b style="color:var(--gold);margin-right:4px">360°</b>ko'rish</a></header>
-      <div class="xnav m"><button class="xar2 glass" id="xl" aria-label="Chapga aylanish"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="xnc"><b id="xn">${EXT.names[cur]}</b>${dotsH}</div><button class="xar2 glass" id="xr" aria-label="O'ngga aylanish"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+      ${S.xh?'':`<span class="pill glass xhint" id="xhint">Erkin aylantirish uchun suring</span>`}<div class="xnav m"><button class="xar2 glass" id="xl" aria-label="Chapga aylanish"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="xnc"><b id="xn">${EXT.names[cur]}</b>${dotsH}</div><button class="xar2 glass" id="xr" aria-label="O'ngga aylanish"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
       <section class="xsheet"><div class="xsec"><h3>Vaqt va ob-havo</h3>${modesH}</div>
         <div class="xsec"><h3>Blokni tanlang</h3><div class="xblk xbcards">${BL.map(b=>{const c=count(b);return `<button data-xb="${b}" class="${b==blk?'on':''}"><b>${b}-blok</b><small>${c.free} bo'sh</small></button>`}).join('')}</div></div>
         <div class="xsec" id="xmf"></div></section>
@@ -454,7 +457,7 @@ function vExt(){
     ${stageH}
     <div class="xfade"></div>
     <header class="bar">${BRAND}<a class="pill glass" href="#parking">Parking</a><a class="pill glass" href="#kocha">Ko'chadan ko'rish</a><span class="sp"></span>${modesH}</header>
-    <div class="xnav"><button class="xar2 glass" id="xl" aria-label="Chapga aylanish"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="xnc"><b id="xn">${EXT.names[cur]}</b>${dotsH}</div><button class="xar2 glass" id="xr" aria-label="O'ngga aylanish"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    ${S.xh?'':`<span class="pill glass xhint" id="xhint">Erkin aylantirish uchun suring</span>`}<div class="xnav"><button class="xar2 glass" id="xl" aria-label="Chapga aylanish"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="xnc"><b id="xn">${EXT.names[cur]}</b>${dotsH}</div><button class="xar2 glass" id="xr" aria-label="O'ngga aylanish"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <div class="xfoot"><a class="pill glass x360" id="x360" href="#kocha" aria-label="360 ko'rishni ochish"><b>360°</b> ko'rish</a>
       <div class="seg glass xblk" role="group" aria-label="Blok">${BL.map(b=>`<button data-xb="${b}" class="${b==blk?'on':''}">${b}-blok</button>`).join('')}</div>
 </div>
@@ -491,7 +494,7 @@ function vExt(){
   const CV='?v=6',cache={},getU=u=>cache[u]||u;
   const pre=u=>{if(u in cache)return;cache[u]=null;fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{cache[u]=URL.createObjectURL(b)}).catch(()=>{delete cache[u]})};
   const clipU=c=>`ext/${c}${SM}_${md}.mp4${CV}`;
-  const warm=()=>{const nx=(cur+1)%N,pv=(cur+N-1)%N;(mob?[clipU('f'+cur),clipU('r'+pv)]:[clipU('f'+cur),clipU('r'+pv),L(nx,md),L(pv,md)]).forEach(pre);[nx,pv].forEach(k=>{const im=new Image();im.src=PO(k,md)})};
+  const warm=()=>{const nx=(cur+1)%N,pv=(cur+N-1)%N;(mob?[clipU('f'+cur),clipU('r'+cur)]:[clipU('f'+cur),clipU('r'+cur),L(nx,md),L(pv,md)]).forEach(pre);[nx,pv].forEach(k=>{const im=new Image();im.src=PO(k,md)})};
   const warmAll=()=>{for(let k=0;k<N;k++){pre(clipU('f'+k));pre(clipU('r'+k))}};
   warm();if(!mob)setTimeout(warmAll,2500);
   const tint=()=>{const t=$('xtint');if(t)t.dataset.m=md};tint();
@@ -506,8 +509,8 @@ function vExt(){
     requestAnimationFrame(()=>requestAnimationFrame(()=>{b.classList.remove('hid');b.style.filter='blur(0px)'}));
     setTimeout(()=>{drop();b.style.filter='';done&&done()},dur+40)};
   let queue=0,pendM=null;
-  const after=()=>{busy=false;warm();if(pendM!=null){const m=pendM;pendM=null;setMode(m);return}if(queue){const q=queue;queue=0;go(q)}};
-  const go=dir=>{if(busy){queue=dir;return}busy=true;const to=(cur+dir+N)%N,c=dir>0?`f${cur}`:`r${to}`;document.body.classList.add('xgo');
+  const after=()=>{busy=false;warm();if(!mob)preS();if(pendM!=null){const m=pendM;pendM=null;setMode(m);return}if(queue){const q=queue;queue=0;go(q)}};
+  const go=dir=>{if(busy){queue=dir;return}busy=true;const to=(cur+dir+N)%N,c=dir>0?`f${cur}`:`r${cur}`;document.body.classList.add('xgo');
     const nb=prep(to,md);let done=false,tm=null;
     const fin=()=>{if(done)return;done=true;clearTimeout(tm);vid.onended=vid.onerror=vid.oncanplay=null;cur=to;S.extp=cur;mark();show(nb,()=>{redraw();requestAnimationFrame(()=>{document.body.classList.remove('xmove','xgo');after()})})};
     tm=setTimeout(fin,3500);
@@ -545,9 +548,27 @@ function vExt(){
     nb.oncanplay=fin;nb.onplaying=fin;nb.play().catch(()=>{});if(nb.readyState>=3)fin();setTimeout(fin,2000)};
   document.querySelectorAll('.xmodes button').forEach(b=>b.onclick=()=>setMode(+b.dataset.xm));
   document.querySelectorAll('.xdots button').forEach(b=>b.onclick=()=>{const t=+b.dataset.xp;if(t==cur||busy)return;const d=((t-cur+N)%N)<=N/2?1:-1;const step=()=>{if(cur==t)return;go(d);const w=setInterval(()=>{if(!busy){clearInterval(w);step()}},60)};step()});
-  let sx=null;const wrap=document.querySelector('.xwrap');
-  (mob?$('xview'):wrap).addEventListener('pointerdown',e=>{if(e.target.closest('button,a,.side,.xhot,.xfl'))return;sx=e.clientX});
-  (mob?$('xview'):wrap).addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50)go(dx<0?1:-1)});
+  /* erkin 360 aylantirish: to'rtta o'tish klipi bitta videoda (240 kadr, har kadr kalit), surish bilan boshqariladi */
+  const SCD=2.5,scU=()=>`ext/s${SM}_${md}.mp4?v=1`,preS=()=>pre(scU());if(!mob)setTimeout(preS,1800);
+  let dg=null,dragged=false;const wrap=document.querySelector('.xwrap'),zone=mob?$('xview'):wrap;
+  const seekS=th=>{dg.want=Math.min(N*SCD-.03,(((th%N)+N)%N)*SCD);if(vid.readyState>=1&&!vid.seeking)vid.currentTime=dg.want};
+  const endS=to=>{vid.onseeked=vid.onloadedmetadata=null;const fin=()=>{document.body.classList.remove('xmove','xgo');dg=null;after()};
+    if(to==cur){fin();return}const nb=prep(to,md);cur=to;S.extp=cur;mark();show(nb,()=>{redraw();requestAnimationFrame(fin)})};
+  const mvS=e=>{if(!dg||dg.fb||dg.rel)return;const dx=e.clientX-dg.x0;
+    if(!dg.on){if(Math.abs(dx)<8)return;dragged=true;const u=cache[scU()];if(!u||busy){dg.fb=true;preS();return}
+      dg.on=true;busy=true;S.xh=1;const h=$('xhint');if(h)h.remove();document.body.classList.add('xgo');zone.classList.add('xdrag');
+      vid.pause();vid.onended=vid.onerror=vid.oncanplay=null;
+      vid.onloadedmetadata=()=>{if(dg)vid.currentTime=dg.want};
+      vid.onseeked=()=>{if(!dg)return;if(Math.abs(vid.currentTime-dg.want)>.03)vid.currentTime=dg.want;document.body.classList.add('xmove')};
+      vid.src=u;vid.load()}
+    const now=performance.now();dg.th=cur-dx/(zone.clientWidth*.6);dg.vx=(e.clientX-dg.lx)/Math.max(8,now-dg.lt);dg.lx=e.clientX;dg.lt=now;seekS(dg.th)};
+  const upS=e=>{removeEventListener('pointermove',mvS);removeEventListener('pointerup',upS);removeEventListener('pointercancel',upS);if(!dg||dg.rel)return;
+    const dx=e.clientX-dg.x0;if(!dg.on){const fb=dg.fb;dg=null;if(fb&&Math.abs(dx)>50)go(dx<0?1:-1);return}
+    zone.classList.remove('xdrag');dg.rel=true;const a=dg.th,b=Math.round(a-(performance.now()-dg.lt<90?Math.max(-.45,Math.min(.45,dg.vx*.3)):0)),T=260+320*Math.abs(b-a),t0=performance.now();
+    const an=now=>{if(!dg)return;const p=Math.min(1,(now-t0)/T),q=1-Math.pow(1-p,3);seekS(a+(b-a)*q);if(p<1)requestAnimationFrame(an);else setTimeout(()=>endS(((b%N)+N)%N),60)};requestAnimationFrame(an)};
+  zone.addEventListener('pointerdown',e=>{if(e.button||dg||e.target.closest('button,a,.side'))return;dragged=false;dg={x0:e.clientX,lx:e.clientX,lt:performance.now(),th:cur,vx:0,want:cur*SCD};if(mob)preS();
+    addEventListener('pointermove',mvS);addEventListener('pointerup',upS);addEventListener('pointercancel',upS)});
+  zone.addEventListener('click',e=>{if(dragged){dragged=false;e.stopPropagation();e.preventDefault()}},true);
   onkeydown=e=>{if(!route.ext)return;if(e.key=='ArrowRight')go(-1);if(e.key=='ArrowLeft')go(1)};
 }
 /* ---------- 1-qavat: do'konlar (konseptual) ---------- */
