@@ -475,9 +475,28 @@ async function tick(env) {
   if (d.getUTCHours() === 9 && (await kget(env, 'report')) !== day) { await kset(env, 'report', day); await post(env, 'rep', (await stats(env, 1)).replace('Oxirgi 1 kun', 'Oxirgi 24 soat') + '\n\n' + await today(env)); }
 }
 
+// O'zgidromet (data.meteo.uz) rasmiy kuzatuvi: showroom jonli ob-havosi uchun. /wx?c=urgench
+async function wx(req, ctx) {
+  const H = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=120' };
+  const c = (new URL(req.url).searchParams.get('c') || 'urgench').toLowerCase().replace(/[^a-z]/g, '').slice(0, 20);
+  const key = new Request('https://wx.avvall/' + c), cache = caches.default;
+  const hit = await cache.match(key); if (hit) return hit;
+  try {
+    const r = await fetch('https://data.meteo.uz/map/getcurrent?regionid=1', { headers: { 'user-agent': 'avvall-showroom' }, signal: AbortSignal.timeout(12000) });
+    const u = (await r.json()).find(i => i.city && i.city.name === c);
+    if (!u) return new Response(JSON.stringify({ ok: false }), { status: 404, headers: H });
+    const body = JSON.stringify({ ok: true, src: 'uzhydromet', city: c, code: u.weather_code, t: u.air_t, obs: u.datetime, obs_ms: u.datetime_ms, tod: u.time_of_day, checked: Date.now() });
+    const res = new Response(body, { headers: { ...H, 'cache-control': 'public, max-age=180' } });
+    if (ctx) ctx.waitUntil(cache.put(key, res.clone()));
+    return res;
+  } catch (e) { return new Response(JSON.stringify({ ok: false }), { status: 502, headers: { ...H, 'cache-control': 'no-store' } }); }
+}
+
 export default {
-  async fetch(req, env) {
-    const url = new URL(req.url); await schema(env);
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url);
+    if (url.pathname === '/wx' && req.method === 'GET') return wx(req, ctx);
+    await schema(env);
     const origin = req.headers.get('origin') || '';
     const okOrigin = ORIGINS.includes(origin) || /^https:\/\/[a-z0-9-]+\.netlify\.app$/.test(origin);
     const cors = { 'access-control-allow-origin': okOrigin ? origin : 'https://avvall.uz', 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type', vary: 'origin' };
